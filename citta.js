@@ -13,7 +13,7 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   const D = await (await fetch('citta.json', { cache: 'no-store' })).json()
   // la regia: le poche manopole con cui il redattore impagina la città. Ogni giro prova qualche variante, la fotografa
   // dall'alto e la fa giudicare agli stessi occhi delle tavole; tiene la migliore (D.regia). ?regia={...} per provare.
-  const REGIA = Object.assign({ maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900 }, D.regia ?? {}, (() => { try { return JSON.parse(new URLSearchParams(location.search).get('regia') ?? '{}') } catch { return {} } })())
+  const REGIA = Object.assign({ quartieri: 0.02, maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900 }, D.regia ?? {}, (() => { try { return JSON.parse(new URLSearchParams(location.search).get('regia') ?? '{}') } catch { return {} } })())
   window.__regia = REGIA
   if (D.vita?.popolo?.length) D.abitanti = [...D.abitanti, ...D.vita.popolo] // il popolo: tutti gli abitanti, non solo chi discute in piazza
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -803,19 +803,30 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     for (const p of D.punti) { const k = Math.round(p.x / 40) + ',' + Math.round(p.y / 40); if (!perB.has(k)) perB.set(k, []); perB.get(k).push(p) }
     for (const ps of perB.values()) { let x = 0, y = 0; for (const p of ps) { x += p.x; y += p.y } const [cx, cz] = W(x / ps.length, y / ps.length); CAMPI.push({ x: cx, z: cz, ps, r: Math.sqrt(ps.length * AREA / Math.PI) + 6, campo: true }) }
     URB.campi = CAMPI
+    // i quartieri: le famiglie di parole (propagazione delle etichette sui legami). Ogni campo appartiene alla famiglia
+    // della parola che le sue tavole nominano di più; ogni famiglia ha il suo concetto cardine (la parola più pesante)
+    { const fam = new Map(PW.map(P => [P.w, P.w])); for (let it = 0; it < 14; it++) for (const P of PW) { const c = new Map(); const conta = Q => c.set(fam.get(Q.w), (c.get(fam.get(Q.w)) ?? 0) + 1 + Q.peso); for (const v of P.q.vicini ?? []) { const Q = perW.get(v); if (Q) conta(Q) } for (const Q of PW) if ((Q.q.vicini ?? []).includes(P.w)) conta(Q); let b = fam.get(P.w), bv = 0; for (const [k, v] of c) if (v > bv) { bv = v; b = k } fam.set(P.w, b) }
+      const FAM = new Map(); for (const P of PW) { const f = fam.get(P.w); if (!FAM.has(f)) FAM.set(f, { parole: [], campi: [] }); FAM.get(f).parole.push(P); P.fam = FAM.get(f) }
+      for (const F of FAM.values()) { F.parole.sort((a, b) => b.peso - a.peso); F.capo = F.parole[0]; F.capo.capo = true; F.capo.r = Math.max(F.capo.r, 38) }
+      const RAD = PW.map(P => ({ P, r: radiceP(P.w) }))
+      for (const C of CAMPI) { const c = new Map(); for (const p of C.ps) { const t = (p.t ?? '').toLowerCase(); for (const { P, r } of RAD) if (t.includes(r)) c.set(P.fam, (c.get(P.fam) ?? 0) + 1) } const f = [...c].sort((a, b) => b[1] - a[1])[0]?.[0]; if (f) { C.fam = f; f.campi.push(C) } }
+      URB.quartieri = [...FAM.values()].filter(F => F.campi.length || F.parole.length > 1) }
     // si fanno spazio a vicenda, senza allontanarsi troppo da dove sono nati
     const CORPI = [piazzaL, ...LOT, ...SALE_R, ...PW, ...CAMPI], raggio = C => C.campo ? C.r + 8 : C.radura ? C.r + 16 : Math.hypot(C.lx, C.lz) / 2 + 18
     for (const C of CORPI) { C.x0 = C.x; C.z0 = C.z }
     const CG = 330, cellaC = new Map(); for (let it = 0; it < 120; it++) { cellaC.clear(); CORPI.forEach((C, i) => { const k = Math.floor(C.x / CG) + ',' + Math.floor(C.z / CG); if (!cellaC.has(k)) cellaC.set(k, []); cellaC.get(k).push(i) })
       for (let i = 0; i < CORPI.length; i++) { const Ci = CORPI[i], gi = Math.floor(Ci.x / CG), gj = Math.floor(Ci.z / CG); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (const j of cellaC.get((gi + a) + ',' + (gj + b)) ?? []) { if (j <= i) continue; const A = CORPI[i], B = CORPI[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 0.1, m = raggio(A) + raggio(B)
       if (d < m) { const k = (m - d) / d * 0.5, fa = A.fisso ? 0 : B.fisso ? 2 : 1, fb = B.fisso ? 0 : A.fisso ? 2 : 1; A.x -= dx * k * fa; A.z -= dz * k * fa; B.x += dx * k * fb; B.z += dz * k * fb } } }
-      for (const C of CAMPI) { C.x += (C.x0 - C.x) * 0.01; C.z += (C.z0 - C.z) * 0.01 } }
+      for (const C of CAMPI) { C.x += (C.x0 - C.x) * 0.01; C.z += (C.z0 - C.z) * 0.01 }
+      // ogni famiglia si raccoglie: campi e parole tirati verso il centro del loro quartiere
+      if (REGIA.quartieri > 0) for (const F of URB.quartieri) { const M = [...F.campi, ...F.parole]; if (M.length < 2) continue; let x = 0, z = 0; for (const C of M) { x += C.x; z += C.z } x /= M.length; z /= M.length; for (const C of M) { C.x += (x - C.x) * REGIA.quartieri; C.z += (z - C.z) * REGIA.quartieri } } }
     // dopo che i campi si sono fatti spazio, ogni parola torna in mezzo ai campi delle tavole che la nominano
     { const campoDi = new Map(); for (const C of CAMPI) for (const p of C.ps) campoDi.set(p.id, C)
       for (const P of PW) { const r = radiceP(P.w); let x = 0, z = 0, n = 0; for (const p of D.punti) if ((p.t ?? '').toLowerCase().includes(r)) { const C = campoDi.get(p.id); if (C) { x += C.x; z += C.z; n++ } } let xs = 0, zs = 0, ws = 0; (P.q.vett ?? []).forEach((v, k) => { const L = URB.lotti.get('sala:' + D.quartieri[k]?.id); if (L && v > 0) { const w = v * v; xs += L.x * w; zs += L.z * w; ws += w } }) // dove la pensano le sale
         if (n >= 2 && ws) { const f = Math.min(0.7, n / 10); P.x = (x / n) * f + (xs / ws) * (1 - f); P.z = (z / n) * f + (zs / ws) * (1 - f) } else if (ws) { P.x = xs / ws; P.z = zs / ws } else if (n >= 2) { P.x = x / n; P.z = z / n } }
       const fermi = [piazzaL, ...LOT, ...SALE_R]; for (let it = 0; it < 60; it++) for (const P of PW) { for (const C of fermi) { const dx = P.x - C.x, dz = P.z - C.z, d = Math.hypot(dx, dz) || 0.1, m = raggio(C) + P.r + 10; if (d < m) { P.x += dx / d * (m - d); P.z += dz / d * (m - d) } }
         for (const Q of PW) { if (Q === P) continue; const dx = P.x - Q.x, dz = P.z - Q.z, d = Math.hypot(dx, dz) || 0.1, m = P.r + Q.r + 24; if (d < m) { P.x += dx / d * (m - d) * 0.5; P.z += dz / d * (m - d) * 0.5 } } } }
+    for (const F of URB.quartieri) { if (!F.campi.length) continue; const P = F.capo; let x = 0, z = 0; for (const C of F.campi) { x += C.x; z += C.z } P.x = P.x * 0.4 + x / F.campi.length * 0.6; P.z = P.z * 0.4 + z / F.campi.length * 0.6 }
     // 2. i viaggi: le vie della vita, le parole che si chiamano, le parole e la sala che le pensa
     // un punto di strada non è una meta: chi ci va, va al luogo vero più vicino (così non nascono strade che finiscono nel nulla)
     const METE = [piazzaL, ...LOT, ...SALE_R, ...PW], piuVicino = Pt => { let b = null, bd = Infinity; for (const C of METE) { const d = Math.hypot(C.x - Pt.x, C.z - Pt.z); if (d < bd) { bd = d; b = C } } return b }
@@ -1316,7 +1327,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     // ogni parola è scritta per terra sul suo incrocio, grande quanto pesa: i corsi che ne partono sono le sue relazioni
     lista.forEach((P, i) => {
       const imp = 1 - i / lista.length, U = URB.parole.get(P.w); if (!U || URB.pagina) return
-      const [x, z] = URB.forma === 'viva' ? [U.x, U.z + 14 + imp * 6] : URB.nodoXZ(U.n), sc = scritta(P.w, 5 + imp * 7, URB.forma === 'viva' ? '#3a3036' : '#f1ece2', 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
+      const [x, z] = URB.forma === 'viva' ? [U.x, U.z + (U.capo ? 0 : 14 + imp * 6)] : URB.nodoXZ(U.n), sc = scritta(U.capo ? P.w.toUpperCase() : P.w, U.capo ? 16 + imp * 10 : 5 + imp * 7, URB.forma === 'viva' ? (U.capo ? '#2a2228' : '#3a3036') : '#f1ece2', U.capo ? 800 : 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
       const anello = new THREE.Mesh(new THREE.RingGeometry(9 + imp * 4, 9.8 + imp * 4, 48), new THREE.MeshBasicMaterial({ color: 0xf1ece2, transparent: true, opacity: 0.5, depthWrite: false })); anello.rotation.x = -Math.PI / 2; anello.position.set(x, 0.25, z); if (URB.forma !== 'viva') scena.add(anello)
       sc.userData = { tipo: 'parola', P }; cliccabili.push(sc); P.mesh = sc; P.base = new THREE.Vector3(x, 0, z)
     })
@@ -1398,6 +1409,14 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
         alone.visible = luce.visible = fili.visible = griglia.visible = a > 0.02; for (const o of aloni) { if (o.e) o.e.lontano = a > 0.5 ? 1e6 : 0; else { o.visible = a > 0.02; o.material.opacity = a } } for (const pt of punti) { pt.visible = a > 0.02; pt.material.opacity = a } fili.material.opacity = 0.45 * a
         for (const { e, N } of nomi) e.lontano = a < 0.25 ? 0 : N.prin ? 1e6 : a > 0.75 && U_.uFuoco.value < 0 ? 0 : 1e6 }
     }
+    // i nomi delle strade: le relazioni più forti tra le parole danno il nome al tratto più lungo della strada che le unisce,
+    // scritto per terra lungo la strada (corso «arte» e «opera»)
+    if (URB.forma === 'viva' && URB.relazioni) { const usati = new Set()
+      for (const Rl of URB.relazioni.slice().sort((a, b) => b.peso - a.peso).slice(0, 18)) { let best = null
+        for (let k = 1; k < (Rl.via?.length ?? 0); k++) { const S0 = URB.lati.get(URB.latoK(Rl.via[k - 1], Rl.via[k])); if (S0 && !usati.has(S0) && S0.Lp > 70 && (!best || S0.Lp > best.Lp)) best = S0 }
+        if (!best) continue; usati.add(best); const nome = `${best.largo > 9 ? 'corso' : 'via'} «${Rl.A}» e «${Rl.B}»`, i = Math.floor(best.pts.length / 2), a = best.pts[Math.max(0, i - 1)], b = best.pts[Math.min(best.pts.length - 1, i + 1)]
+        let ang = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); if (Math.cos(ang) < 0) ang += Math.PI
+        const sc = scritta(nome, Math.max(3, best.largo * 0.42), '#4a4038', 600); sc.rotation.set(-Math.PI / 2, 0, ang, 'XYZ'); sc.rotation.order = 'YXZ'; sc.rotation.set(-Math.PI / 2, ang, 0); sc.position.set((a[0] + b[0]) / 2, 0.34, (a[1] + b[1]) / 2); sc.renderOrder = 4; if ((sc.userData.largo ?? 0) < best.Lp * 0.9) scena.add(sc) } }
     // la pagina: i fondi delle sezioni, i filetti, i titoli composti per terra
     if (URB.pagina) { const inch = '#1a1620'
       for (const S0 of URB.sezioni) { const W0 = S0.x1 - S0.x0 + 16, H0 = S0.z1 - S0.z0 + 16, fo = new THREE.Mesh(new THREE.PlaneGeometry(W0, H0), new THREE.MeshStandardMaterial({ color: 0xf7f3ea, roughness: 1 })); fo.rotation.x = -Math.PI / 2; fo.position.set((S0.x0 + S0.x1) / 2, 0.12, (S0.z0 + S0.z1) / 2); fo.receiveShadow = true; scena.add(fo)
@@ -1731,6 +1750,10 @@ vec3 prato9(vec3 base, vec2 p){
       g.lineWidth = 1.3; for (let k = 0; k < 160; k++) { let x = rr() * N, y = rr() * N; g.strokeStyle = pal[k % 3]; g.globalAlpha = 0.75; g.beginPath(); g.moveTo(x, y); for (let s = 0; s < 60; s++) { const a = fbm(x / 70, y / 70) * 9; x += Math.cos(a) * 2.4; y += Math.sin(a) * 2.4; if (bordo(x / N, y / N) < 0.5) break; g.lineTo(x, y) } g.stroke() }
       g.globalAlpha = 1; if (d.parola && d.strumento === 'scrivi' && !libero) { g.fillStyle = '#16121b'; g.font = `italic 600 ${Math.min(44, 300 / Math.max(4, d.parola.length))}px Georgia, serif`; g.textAlign = 'center'; g.fillText(d.parola, 128, 140) } }
     const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy(); return tx }
+  if (URB.forma === 'viva' && URB.pittura && URB.quartieri) { // il colore dei quartieri: ogni famiglia di parole tinge appena la terra dei suoi campi
+    const PT = URB.pittura, TINTE = ['#c98f6e', '#7f9fc4', '#b7a35a', '#9c7fb8', '#6fa58c', '#c47f8f', '#8a8f6a', '#5f8fa0']
+    URB.quartieri.forEach((F, i) => { if (!F.campi.length) return; const col = TINTE[(hashN0(F.capo.w)) % TINTE.length]; PT.g.save(); PT.g.globalAlpha = 0.16; PT.g.fillStyle = col; PT.g.filter = `blur(${Math.round(18 * PT.k)}px)`
+      for (const C of F.campi) { const [px, pz] = PT.px(C.x, C.z); PT.g.beginPath(); PT.g.arc(px, pz, (C.r + 26) * PT.k, 0, 7); PT.g.fill() } PT.g.restore(); F.tinta = col }); PT.sporca = true }
   if (URB.forma === 'viva' && URB.pittura) { const PT = URB.pittura, PARg = [...URB.parole.values()].map(P => ({ P, r: radiceP(P.w) }))
     // la pittura del suolo: tutto quello che gli abitanti fanno per terra si posa su una sola grande tela stesa sotto la
     // città (prato, strade, sotto le tavole). Ogni gesto resta: con i giorni il colore si allarga un poco e sbiadisce, e i
@@ -2357,4 +2380,4 @@ vec3 prato9(vec3 base, vec2 p){
     for (const t of tutte) R.initTexture(t)
     for (const t of LIBERABILI) { const c = t.image; if (c && c.tagName === 'CANVAS' && tutte.has(t)) { c.width = c.height = 1 } } } catch (e) { console.warn('[memoria]', e) }
   window.__R = R; window.__scena = scena; window.__citta = true; CARTELLO.via()
-})().catch(e => { console.error(e); window.__cittaErrore = String(e); CARTELLO.errore(e) })
+})().catch(e => { console.error(e); window.__cittaErrore = String(e) + " @ " + String(e.stack).split("\n")[1]; CARTELLO.errore(e) })

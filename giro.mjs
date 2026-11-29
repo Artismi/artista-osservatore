@@ -214,8 +214,8 @@ try {
   // agli stessi occhi delle tavole; tiene la migliore (regia.json, che entra in citta.json)
   try {
     const fR = join(MEM, 'regia.json'), R0 = existsSync(fR) ? JSON.parse(readFileSync(fR, 'utf8')) : { regia: {}, voto: null, storia: [] }
-    const LIM = { maglia: [22, 40], scala: [1.8, 3.6], respiro: [0.8, 1.8], passo: [8, 13], storto: [0, 1.2], strade: [0.6, 1.6], gesti: [0.6, 2], pittura: [0.5, 1.4], alberi: [100, 1400] }
-    const BASE = { maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900, ...R0.regia }
+    const LIM = { quartieri: [0, 0.05], maglia: [22, 40], scala: [1.8, 3.6], respiro: [0.8, 1.8], passo: [8, 13], storto: [0, 1.2], strade: [0.6, 1.6], gesti: [0.6, 2], pittura: [0.5, 1.4], alberi: [100, 1400] }
+    const BASE = { quartieri: 0.02, maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900, ...R0.regia }
     const muta = () => { const v = { ...BASE }, k = Object.keys(LIM).sort(() => Math.random() - 0.5).slice(0, 2); for (const x of k) { const [a, b] = LIM[x]; v[x] = +Math.min(b, Math.max(a, v[x] * (0.72 + Math.random() * 0.6))).toFixed(3) } return { v, cosa: k.join(' e ') } }
     const http = await import('node:http'), tipi = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css' }
     const sv = http.createServer((q, w) => { const f = join(MEM, decodeURIComponent(q.url.split('?')[0])); if (!existsSync(f) || statSync(f).isDirectory()) { w.writeHead(404); w.end(); return } w.writeHead(200, { 'content-type': tipi[f.slice(f.lastIndexOf('.'))] ?? 'application/octet-stream' }); w.end(readFileSync(f)) }).listen(PORT + 7)
