@@ -109,16 +109,16 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   // i comandi a vista: ruotare di un quarto di giro, avvicinarsi, allontanarsi, tornare all'insieme (anche coi tasti Q E + -)
   { const pan = document.createElement('div'); pan.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:44px;display:flex;gap:6px;z-index:6'
     const bt = (t, tit, fn) => { const b = document.createElement('button'); b.textContent = t; b.title = tit; b.style.cssText = 'width:38px;height:38px;border:1px solid rgba(232,226,214,.35);background:rgba(12,13,16,.8);color:#e8e2d6;font:16px Inter,sans-serif;cursor:pointer'; b.onclick = e => { e.stopPropagation(); O.auto = false; volo = null; fn() }; pan.appendChild(b) }
-    const gira = k => { O.yawT = (O.yawT ?? O.yaw) + k * Math.PI / 4 }, zoom = k => { O.distT = Math.min(2600, Math.max(40, (O.distT ?? O.dist) * k)) }
-    bt('⟲', 'ruota a sinistra (Q)', () => gira(1)); bt('⟳', 'ruota a destra (E)', () => gira(-1)); bt('+', 'avvicina (+)', () => zoom(0.7)); bt('−', 'allontana (−)', () => zoom(1.4)); bt('◇', "torna all'insieme", () => vola(PZ.clone(), 1700, 0.615, Math.PI / 4))
+    const gira = k => { O.yawT = (O.yawT ?? O.yaw) + k * Math.PI / 4 }, zoom = k => { O.distT = Math.min(4800, Math.max(40, (O.distT ?? O.dist) * k)) }
+    bt('⟲', 'ruota a sinistra (Q)', () => gira(1)); bt('⟳', 'ruota a destra (E)', () => gira(-1)); bt('+', 'avvicina (+)', () => zoom(0.7)); bt('−', 'allontana (−)', () => zoom(1.4)); bt('◇', "torna all'insieme", () => vola(PZ.clone(), URB.giro ?? 1700, 0.615, Math.PI / 4))
     document.body.appendChild(pan)
     addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'q' || e.key === 'Q') gira(1); else if (e.key === 'e' || e.key === 'E') gira(-1); else if (e.key === '+' || e.key === '=') zoom(0.8); else if (e.key === '-') zoom(1.25) })
     let prima = null
     cv.addEventListener('touchmove', e => { if (e.touches.length !== 2) { prima = null; return } e.preventDefault(); const [a, b] = e.touches, d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), an = Math.atan2(b.clientY - a.clientY, b.clientX - a.clientX)
-      if (prima) { O.dist = Math.min(2600, Math.max(40, O.dist * prima.d / d)); O.distT = null; O.yaw += (an - prima.an) } prima = { d, an } }, { passive: false })
+      if (prima) { O.dist = Math.min(4800, Math.max(40, O.dist * prima.d / d)); O.distT = null; O.yaw += (an - prima.an) } prima = { d, an } }, { passive: false })
     cv.addEventListener('touchend', () => { prima = null }) }
   // la rotella avvicina verso il punto sotto il cursore, con dolcezza; il doppio clic ci vola sopra
-  cv.addEventListener('wheel', e => { e.preventDefault(); O.auto = false; volo = null; const prima = O.distT ?? O.dist, dopo = Math.min(2600, Math.max(40, prima * Math.exp(e.deltaY * 0.0014))), [ox, oz] = sottoCursore(e.clientX, e.clientY), f = 1 - dopo / prima
+  cv.addEventListener('wheel', e => { e.preventDefault(); O.auto = false; volo = null; const prima = O.distT ?? O.dist, dopo = Math.min(4800, Math.max(40, prima * Math.exp(e.deltaY * 0.0014))), [ox, oz] = sottoCursore(e.clientX, e.clientY), f = 1 - dopo / prima
     O.t.x += ox * f; O.t.z += oz * f; O.distT = dopo }, { passive: false })
   cv.addEventListener('dblclick', e => { const [ox, oz] = sottoCursore(e.clientX, e.clientY); vola(new THREE.Vector3(O.t.x + ox, 20, O.t.z + oz), Math.max(120, O.dist * 0.45), O.pitch) })
   const metti = () => {
@@ -694,7 +694,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     for (const P of PW) for (const v of P.q.vicini ?? []) { const Q = perW.get(v); if (!Q) continue; const k = [P.w, Q.w].sort().join('|'); if (visti.has(k)) continue; visti.add(k); rel.push([P, Q]) }
     // i lobi: un poco di fisica (le parole legate si attirano, tutte si scostano, ognuna resta vicina al suo punto)
     const mx = PW.reduce((a, P) => a + P.x, 0) / (PW.length || 1), mz = PW.reduce((a, P) => a + P.z, 0) / (PW.length || 1)
-    for (const P of PW) { P.x = cx0 + (P.x - mx) * 2.4; P.z = cz0 + (P.z - mz) * 2.4; P.x0 = P.x; P.z0 = P.z }
+    for (const P of PW) { P.x = cx0 + (P.x - mx) * 4; P.z = cz0 + (P.z - mz) * 4; P.x0 = P.x; P.z0 = P.z }
     for (let it = 0; it < 260; it++) { const f = 1 - it / 300
       for (let i = 0; i < PW.length; i++) for (let j = i + 1; j < PW.length; j++) { const A = PW[i], B = PW[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 1, m = 250; if (d < m) { const k = (m - d) / d * 0.5 * f; A.x -= dx * k; A.z -= dz * k; B.x += dx * k; B.z += dz * k } }
       for (const [A, B] of rel) { const dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 1, k = (d - 300) / d * 0.04 * f; A.x += dx * k; A.z += dz * k; B.x -= dx * k; B.z -= dz * k }
@@ -1102,7 +1102,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity
       for (const L of URB.lotti.values()) { const r = (L.r ?? Math.max(L.lx, L.lz) / 2); x0 = Math.min(x0, L.x - r); x1 = Math.max(x1, L.x + r); z0 = Math.min(z0, L.z - r); z1 = Math.max(z1, L.z + r) }
       for (const s of URB.strade) for (const [x, z] of s.pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z) }
-      const cxS = (x0 + x1) / 2, czS = (z0 + z1) / 2, LS = Math.max(x1 - x0, z1 - z0) + 700, N = LEGGERA ? 1024 : 1536, k = N / LS
+      const cxS = (x0 + x1) / 2, czS = (z0 + z1) / 2, LS = Math.max(x1 - x0, z1 - z0) + 700, N = LEGGERA ? 1536 : 2560, k = N / LS
       const cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, N, N)
       const P = ([x, z]) => [(x - cxS + LS / 2) * k, (z - czS + LS / 2) * k]
       const traccia = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = Math.max(1.5, w * k); g.beginPath(); const p0 = P(pts[0]); g.moveTo(...p0)
@@ -1211,7 +1211,7 @@ vec3 prato9(vec3 base, vec2 p){
     const gruppi = new Map()
     for (const p of sciolte) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0], k = m ? 'w:' + m.P.w : 'q:' + p.q
       if (!gruppi.has(k)) gruppi.set(k, { k, P: m?.P, q: p.q, ps: [] }); gruppi.get(k).ps.push(p) }
-    const QUANTE = 6, DX = 30, DZ = 36, prese = new Set(), kc = (i, j) => i + ',' + j
+    const QUANTE = 3, DX = 30, DZ = 36, prese = new Set(), kc = (i, j) => i + ',' + j
     URB.pileOcc = (x, z) => prese.has(kc(Math.round(x / DX), Math.round(z / DZ)))
     const libera = (i, j) => { if (prese.has(kc(i, j))) return false; const x = i * DX, z = j * DZ; if (Math.hypot(x - PZ.x, z - PZ.z) < 130) return false; for (const [a, b] of [[0, 0], [-13, -16], [13, -16], [-13, 16], [13, 16], [0, -20], [0, 20]]) if (!URB.suoloLibero(x + a, z + b)) return false; return true }
     const gruppiOrd = [...gruppi.values()].sort((a, b) => b.ps.length - a.ps.length)
@@ -1220,7 +1220,7 @@ vec3 prato9(vec3 base, vec2 p){
       const anc = G.P ? URB.nodoXZ(G.P.n) : (() => { const L = URB.lotti.get('sala:' + G.q); return L ? [L.x, L.z] : [PZ.x, PZ.z] })()
       const i0 = Math.round(anc[0] / DX), j0 = Math.round(anc[1] / DZ)
       for (let s = 0; s < G.ps.length; s += QUANTE) { const pila = G.ps.slice(s, s + QUANTE); let posto = null
-        for (let r = 1; r < 70 && !posto; r++) { const cand = []; for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (Math.max(Math.abs(a), Math.abs(b)) === r) cand.push([i0 + a, j0 + b]); cand.sort((p, q) => Math.hypot(p[0] - i0, (p[1] - j0) * 1.2) - Math.hypot(q[0] - i0, (q[1] - j0) * 1.2)); for (const [i, j] of cand) if (libera(i, j)) { posto = [i, j]; break } }
+        for (let r = 1; r < 160 && !posto; r++) { const cand = []; for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (Math.max(Math.abs(a), Math.abs(b)) === r) cand.push([i0 + a, j0 + b]); cand.sort((p, q) => Math.hypot(p[0] - i0, (p[1] - j0) * 1.2) - Math.hypot(q[0] - i0, (q[1] - j0) * 1.2)); for (const [i, j] of cand) if (libera(i, j)) { posto = [i, j]; break } }
         if (!posto) continue; prese.add(kc(...posto)); PILE.push({ x: posto[0] * DX, z: posto[1] * DZ, pila, G }) } }
     // la carta delle pile: una sola geometria ripetuta (spessore secondo quante tavole ha)
     const carta = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0xece6d8, roughness: 0.9 }), PILE.length), mtx = new THREE.Matrix4()
@@ -1247,7 +1247,7 @@ vec3 prato9(vec3 base, vec2 p){
         const u0 = cx / 2048, u1 = (cx + CW) / 2048, v0 = 1 - (cy + CH) / 1920, v1 = 1 - cy / 1920; uv.push(u0, v0, u1, v0, u1, v1, u0, v1); ind.push(b, b + 1, b + 2, b, b + 2, b + 3) })
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind)
       const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy(); LIBERABILI.add(tx); scena.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx }))) }
-    window.__pile = PILE.length
+    window.__pile = PILE.length; URB.giro = Math.min(4800, Math.max(1700, 2.3 * Math.max(...PILE.map(Q => Math.hypot(Q.x - PZ.x, Q.z - PZ.z)))))
   }
   URB.alberi?.()
   // ── gli abitanti: le figure di Porto Vecchio, vestite coi capi del guardaroba, che camminano per le strade ────
