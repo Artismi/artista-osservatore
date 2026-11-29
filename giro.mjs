@@ -210,6 +210,24 @@ try {
   // i gesti per terra resi con gli strumenti veri: restano per sempre anche loro
   try { mkdirSync(join(MEM, 'gesti'), { recursive: true }); for (const t of await pg.evaluate(() => window.__artista.gestiNuovi?.() ?? [])) writeFileSync(join(MEM, 'gesti', `${t.id}.jpg`), Buffer.from(t.url.split(',')[1], 'base64')) } catch (e) { log('gesti non salvati:', e.message) }
   try { scriviCitta(MEM, await pg.evaluate(() => window.__artista.perLaCitta()), tenere, s) } catch (e) { console.error('città non scritta:', e) }
+  // la regia della città: il redattore prova qualche variante dell'impaginazione, la fotografa dall'alto e la fa giudicare
+  // agli stessi occhi delle tavole; tiene la migliore (regia.json, che entra in citta.json)
+  try {
+    const fR = join(MEM, 'regia.json'), R0 = existsSync(fR) ? JSON.parse(readFileSync(fR, 'utf8')) : { regia: {}, voto: null, storia: [] }
+    const LIM = { scala: [1.8, 3.6], respiro: [0.8, 1.8], passo: [8, 13], storto: [0, 1.2], strade: [0.6, 1.6], gesti: [0.6, 2], pittura: [0.5, 1.4], alberi: [100, 1400] }
+    const BASE = { scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900, ...R0.regia }
+    const muta = () => { const v = { ...BASE }, k = Object.keys(LIM).sort(() => Math.random() - 0.5).slice(0, 2); for (const x of k) { const [a, b] = LIM[x]; v[x] = +Math.min(b, Math.max(a, v[x] * (0.72 + Math.random() * 0.6))).toFixed(3) } return { v, cosa: k.join(' e ') } }
+    const http = await import('node:http'), tipi = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css' }
+    const sv = http.createServer((q, w) => { const f = join(MEM, decodeURIComponent(q.url.split('?')[0])); if (!existsSync(f) || statSync(f).isDirectory()) { w.writeHead(404); w.end(); return } w.writeHead(200, { 'content-type': tipi[f.slice(f.lastIndexOf('.'))] ?? 'application/octet-stream' }); w.end(readFileSync(f)) }).listen(PORT + 7)
+    const foto = async regia => { const pc = await browser.newPage({ viewport: { width: 1200, height: 900 } }); try { await pc.goto(`http://127.0.0.1:${PORT + 7}/citta.html?vista=insieme&ora=11&regia=${encodeURIComponent(JSON.stringify(regia))}`); await pc.waitForFunction(() => window.__citta === true, null, { timeout: 180000 }); await pc.addStyleTag({ content: 'body>*:not(canvas){display:none!important}#etichette{display:none!important}' }); await pc.waitForTimeout(9000); return 'data:image/jpeg;base64,' + (await pc.screenshot({ type: 'jpeg', quality: 85 })).toString('base64') } finally { await pc.close() } }
+    const nome = JSON.parse(readFileSync(join(MEM, 'citta.json'), 'utf8')).nome ?? 'città', voto = async regia => (await pg.evaluate(([u, n]) => window.__artista.giudicaCitta(u, n), [await foto(regia), nome]))
+    const ora = await voto(BASE); let meglio = { v: BASE, g: ora, cosa: 'com\'era' }
+    for (let i = 0; i < Number(process.env.REGIA_PROVE ?? 3); i++) { const m = muta(), g = await voto(m.v); log(`regia: provo ${m.cosa} → ${g.voto} (ora ${ora.voto})`); if (g.voto > meglio.g.voto + 0.004) meglio = { v: m.v, g, cosa: m.cosa } }
+    sv.close()
+    const R1 = { regia: meglio.v, voto: meglio.g.voto, parti: meglio.g.parti, storia: [...(R0.storia ?? []), { quando: new Date().toISOString(), voto: meglio.g.voto, cambiato: meglio.cosa }].slice(-60) }
+    writeFileSync(fR, JSON.stringify(R1, null, 1)); log(`regia: ${meglio.cosa === 'com\'era' ? 'resta com\'era' : 'cambia ' + meglio.cosa} (voto ${meglio.g.voto})`)
+  } catch (e) { log('regia saltata:', e.message) }
+  try { const fR = join(MEM, 'regia.json'), fC = join(MEM, 'citta.json'); if (existsSync(fR) && existsSync(fC)) { const C = JSON.parse(readFileSync(fC, 'utf8')); C.regia = JSON.parse(readFileSync(fR, 'utf8')).regia; writeFileSync(fC, JSON.stringify(C)) } } catch (e) { log('regia non scritta:', e.message) }
   writeFileSync(join(MEM, '.nojekyll'), '')
   if (process.env.DOMINIO) writeFileSync(join(MEM, 'CNAME'), process.env.DOMINIO + '\n') // il suo indirizzo su artismi, se c'è
   // il token rinnovato, cifrato
