@@ -950,6 +950,15 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     const quote = formaS === 'corridoio' ? [1, 1] : formaS === 'abside' ? [2, 1, 1] : [1]
     const perParete = pareti.map(() => []); if (ALL) { const riserva = (perQ.get(c.q) ?? []).filter(p => !ALL.voci.some(v => v.id === p.id)).sort((a, b) => b.i - a.i); for (const vo of ALL.voci) { let p = posDi.get(vo.id); if (!p?.img) p = riserva.shift() /* la tavola scelta non ha immagine sul sito: al suo posto la più amata tra quelle che ce l'hanno */; if (p?.img && perParete[vo.parete]) perParete[vo.parete].push({ ...p, voce: vo }) } } else { let k = 0; const tot = quote.reduce((a, b) => a + b, 0); ord.forEach((p, i) => { const slot = i === 0 ? 0 : (() => { let acc = 0, x = (k++ * 0.618) % 1 * tot; for (let j = 0; j < quote.length; j++) { acc += quote[j]; if (x < acc) return j } return 0 })(); perParete[slot].push(p) }) }
     const piano = [80, 60]
+    // nella città viva le tavole della sala stanno stese sul suo pavimento, in file ordinate come una mostra vista dall'alto:
+    // la più amata in testa e più grande, nessuna in piedi, nessuna sopra l'altra
+    if (URB.stese) { const tutte = perParete.flat().sort((a, b) => b.i - a.i), n0 = tutte.length, LX = (LS?.lx ?? 118) - 12, LZ = (LS?.lz ?? 96) - 12
+      if (n0) { const col = Math.max(1, Math.round(Math.sqrt(n0 * LX / LZ * (h / w)))), righe = Math.ceil(n0 / col), cw = LX / col, ch = LZ / righe, sc = Math.min(cw / (w + 7), ch / (h + 7))
+        tutte.forEach((p, i) => { const W = w * sc, H = h * sc, cc = i % col, rr2 = Math.floor(i / col), lx = -LX / 2 + cw * (cc + 0.5), lz = LZ / 2 - ch * (rr2 + 0.5), [x, z] = aMondo(lx, lz)
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), tavolaMat(p.id)); m.rotation.set(-Math.PI / 2, ax, 0, 'YXZ'); m.position.set(x, cy + 0.5, z)
+          const cornice = new THREE.Mesh(new THREE.PlaneGeometry(W + 1.6, H + 1.6), new THREE.MeshBasicMaterial({ color: 0xf2ece0 })); cornice.rotation.copy(m.rotation); cornice.position.set(x, cy + 0.42, z); scena.add(cornice)
+          scena.add(m); m.userData = { tipo: 'tavola', p }; cliccabili.push(m); meshDi.set(p.id, { m, w: W, h: H, aTerra: true, cornice }) }) }
+      perParete.length = 0; piano[0] = LX + 12; piano[1] = LZ + 12 }
     perParete.forEach((lista, pi) => {
       const P = pareti[pi], messe = []
       lista.forEach((p, i) => {
@@ -1080,7 +1089,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; return tx }
   for (const c of costr.filter(c => c.tipo === 'intervento' && c.nome === 'suolo' && c.stato !== 'tolto' && c.pos?.x != null).slice(-120)) {
     // il segno per terra sta nel lotto più vicino a dove è stato fatto, sul suo pavimento nero (mai in mezzo alla strada)
-    const d = c.dati ?? {}, x0 = X(c.pos.x), z0 = Z(c.pos.y); let Lg = null, bd = Infinity; for (const L of URB.lotti.values()) { if (L.tipo === 'strada' || L.tipo === 'sala') continue; const dd = Math.hypot(L.x - x0, L.z - z0); if (dd < bd) { bd = dd; Lg = L } }
+    const d = c.dati ?? {}, [x0, z0] = URB.W ? URB.W(c.pos.x, c.pos.y) : [X(c.pos.x), Z(c.pos.y)]; let Lg = null, bd = Infinity; for (const L of URB.lotti.values()) { if (L.tipo === 'strada' || L.tipo === 'sala') continue; const dd = Math.hypot(L.x - x0, L.z - z0); if (dd < bd) { bd = dd; Lg = L } }
     if (!Lg) continue; const nG = (Lg.segni = (Lg.segni ?? 0) + 1) - 1, aG = nG * 2.39996 + 0.4, rG = Math.min(Lg.lx, Lg.lz) * (0.18 + 0.05 * (nG % 4)), x = Lg.x + Math.cos(aG) * rG, z = Lg.z + Math.sin(aG) * rG, lato = 9 + (c.id.length % 4) * 2
     const m = new THREE.Mesh(toppa(x - lato / 2, z - lato / 2, lato, lato, 0.35, 16), new THREE.MeshBasicMaterial({ map: gestoTela(d), transparent: true, depthWrite: false }))
     m.geometry.attributes.uv && m.geometry.computeBoundingBox(); m.renderOrder = 2; scena.add(m)
@@ -1090,8 +1099,8 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     const base = meshDi.get(d.su ?? d.tavola), chi = nomeDi(c.chi)
     if (d.tipo === 'rilievo') { const p = posDi.get(d.tavola); if (!p?.img) continue; const m = rilievo(p.id, 22, 27.5, 6); m.rotation.x = -Math.PI / 2; m.rotation.z = R.verso; const [x, z] = R.aMondo(0, R.piano[1] / 2 + 22); m.position.set(x, altezza(x, z) + 1.5, z); scena.add(m); m.userData = { tipo: 'tavola', p, nota: `Sollevata in rilievo da ${chi}.` }; cliccabili.push(m) }
     else if (d.tipo === 'parola' && base) { const m = scritta(d.parola ?? '', 5); m.position.copy(base.m.position); m.rotation.copy(base.m.rotation); m.translateX(base.w / 2 + m.userData.largo / 2 + 2); m.translateY(base.aTerra ? 0 : -base.h / 2 + 3); m.translateZ(base.aTerra ? 0.3 : 0.1); scena.add(m) }
-    else if (d.tipo === 'ritaglio' && base) { const p = posDi.get(d.tavola); if (!p?.img) continue; const t = d.taglio ?? [0.25, 0.25, 0.5, 0.5], m = new THREE.Mesh(new THREE.PlaneGeometry(base.w * t[2] * 1.2, base.h * t[3] * 1.2), tavolaMat(p.id, t)); m.position.copy(base.m.position); m.rotation.copy(base.m.rotation); m.translateX(-(base.w / 2 + base.w * t[2] * 0.6 + 2)); m.translateY(base.h * 0.18); m.translateZ(0.2); scena.add(m); m.userData = { tipo: 'tavola', p, nota: `Ritaglio incollato qui da ${chi}: viene da un'altra area.` }; cliccabili.push(m) }
-    else if (d.tipo === 'ologramma' && base) {
+    else if (d.tipo === 'ritaglio' && base && !URB.stese) { const p = posDi.get(d.tavola); if (!p?.img) continue; const t = d.taglio ?? [0.25, 0.25, 0.5, 0.5], m = new THREE.Mesh(new THREE.PlaneGeometry(base.w * t[2] * 1.2, base.h * t[3] * 1.2), tavolaMat(p.id, t)); m.position.copy(base.m.position); m.rotation.copy(base.m.rotation); m.translateX(-(base.w / 2 + base.w * t[2] * 0.6 + 2)); m.translateY(base.h * 0.18); m.translateZ(0.2); scena.add(m); m.userData = { tipo: 'tavola', p, nota: `Ritaglio incollato qui da ${chi}: viene da un'altra area.` }; cliccabili.push(m) }
+    else if (d.tipo === 'ologramma' && base && !URB.stese) {
       const p = posDi.get(d.tavola); if (!p?.img) continue
       const mat = new THREE.ShaderMaterial({ uniforms: { mappa: { value: null }, t: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
         vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -1123,8 +1132,9 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
   for (const c of costr.filter(c => c.tipo === 'piano' && c.stato !== 'tolto')) {
     const R = sale.find(s => s.c.id === c.a), d = c.dati ?? {}; if (!R) continue
     if (d.contenuto === 'cornici') { for (const id of d.tavole ?? []) { const t = meshDi.get(id); if (t?.cornice) t.cornice.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(d.colore ?? '#e3361b') }) } continue }
-    const lz = d.avanti === 1 ? R.piano[1] * 0.5 + 6 : d.avanti === -1 ? -R.piano[1] * 0.5 - 6 : 0, [x, z] = R.aMondo(0, lz), y = R.centro.y + (d.quota ?? 30)
-    const L = d.largo ?? 60, H = d.alto ?? 40, g = new THREE.PlaneGeometry(L, H)
+    if (URB.stese && d.contenuto === 'tavola') continue
+    const lz = URB.stese ? 0 : d.avanti === 1 ? R.piano[1] * 0.5 + 6 : d.avanti === -1 ? -R.piano[1] * 0.5 - 6 : 0, [x, z] = R.aMondo(0, lz), y = URB.stese ? R.centro.y + 0.25 : R.centro.y + (d.quota ?? 30)
+    const LSo = URB.lotti.get('capsula:' + R.c.id), L = URB.stese ? (LSo?.lx ?? 118) - 4 : d.largo ?? 60, H = URB.stese ? (LSo?.lz ?? 96) - 4 : d.alto ?? 40, g = new THREE.PlaneGeometry(L, H)
     let mat
     // niente lastre di vetro: il piano è solo il gesto che ci sta sopra (uno strumento, una macchia di colore, una parola, una tavola)
     if (d.contenuto === 'parola') { if (!d.parola) continue; const sc = scritta(d.parola, 7, '#f1ece2', 600), o2 = new THREE.Group(); o2.position.set(x, y, z); o2.rotation.y = R.verso; o2.add(sc); scena.add(o2); continue }
@@ -1135,7 +1145,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     else if (d.contenuto === 'tavola') { const p = posDi.get(d.tavola); if (p?.img) { mat = tavolaMat(p.id); mat.transparent = true; mat.opacity = d.opacita ?? 0.6; mat.depthWrite = false } }
     if (!mat) mat = new THREE.MeshBasicMaterial({ map: macchiaTx(d.colore ?? '#ff8fa8', c.id), transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })
     const m = new THREE.Mesh(g, mat), ordine = new THREE.Group(); ordine.position.set(x, y, z)
-    if (d.verso === 'orizzontale') { m.rotation.x = -Math.PI / 2; ordine.rotation.y = R.verso } else ordine.rotation.y = R.verso
+    if (d.verso === 'orizzontale' || URB.stese) { m.rotation.x = -Math.PI / 2; ordine.rotation.y = R.verso } else ordine.rotation.y = R.verso
     ordine.add(m)
     m.renderOrder = 3; scena.add(ordine)
     if (d.contenuto === 'tavola') { m.userData = { tipo: 'tavola', p: posDi.get(d.tavola), nota: `Sospesa su un piano da ${nomeDi(c.chi)}.` }; cliccabili.push(m) }
@@ -1204,8 +1214,13 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
   // i graffiti: una tavola di un altro quartiere stesa di notte vicino alla sala, appena storta
   for (const c of costr.filter(c => c.tipo === 'graffito')) {
     const A = sale.find(s => s.c.id === c.a), p = posDi.get(c.dati?.tavola); if (!A || !p?.img) continue
-    const x = A.centro.x + (caso() - 0.5) * 50, z = A.centro.z + (caso() - 0.5) * 50, y = altezza(x, z)
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(10, 12.5), tavolaMat(p.id)); m.position.set(x, y + 16, z); m.rotation.set(0, Math.floor(caso() * 2) * Math.PI / 2, (caso() - 0.5) * 0.15); scena.add(m)
+    let x, z, y, m
+    if (URB.stese) { // nella città viva il graffito sta per terra, in fila lungo il bordo della sala (dietro, lontano dalla porta)
+      const LA = URB.lotti.get('capsula:' + A.c.id), k = (A.graffiti = (A.graffiti ?? 0) + 1) - 1, lato = (LA?.lx ?? 118), per = Math.max(1, Math.floor(lato / 13)), fila = Math.floor(k / per), col = k % per
+      ;[x, z] = A.aMondo(-lato / 2 + 6.5 + col * 13, -(LA?.lz ?? 96) / 2 - 10 - fila * 15); y = altezza(x, z)
+      m = new THREE.Mesh(new THREE.PlaneGeometry(10, 12.5), tavolaMat(p.id)); m.position.set(x, y + 0.45, z); m.rotation.set(-Math.PI / 2, A.verso, 0, 'YXZ'); scena.add(m) }
+    else { x = A.centro.x + (caso() - 0.5) * 50; z = A.centro.z + (caso() - 0.5) * 50; y = altezza(x, z)
+      m = new THREE.Mesh(new THREE.PlaneGeometry(10, 12.5), tavolaMat(p.id)); m.position.set(x, y + 16, z); m.rotation.set(0, Math.floor(caso() * 2) * Math.PI / 2, (caso() - 0.5) * 0.15); scena.add(m) }
     m.userData = { tipo: 'tavola', p, graffito: nomeDi(c.chi) }; cliccabili.push(m)
   }
   // il monumento: la tavola più amata, stesa in piazza e sollevata in rilievo
