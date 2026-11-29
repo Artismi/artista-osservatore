@@ -80,7 +80,7 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   const nebbia = new THREE.Color(), cieloAlto = new THREE.Color(), fascia = new THREE.Color()
   const cv0 = document.createElement('canvas'); cv0.width = 2; cv0.height = 256; const g0 = cv0.getContext('2d'), cieloTx = new THREE.CanvasTexture(cv0); cieloTx.encoding = THREE.sRGBEncoding
   let ultimaLuce = -1
-  const PLASTICO = (new URLSearchParams(location.search).get('suolo') ?? ((new URLSearchParams(location.search).get('forma') ?? 'pagina') === 'pagina' ? 'plastico' : 'prato')) === 'plastico' // il fondo come un plastico di cartoncino: il colore resta alle tavole e agli abitanti
+  const PLASTICO = (new URLSearchParams(location.search).get('suolo') ?? ((new URLSearchParams(location.search).get('forma') ?? 'viva') === 'pagina' ? 'plastico' : 'prato')) === 'plastico' // il fondo come un plastico di cartoncino: il colore resta alle tavole e agli abitanti
   function luce(h) {
     const hh = h < 7 ? h + 24 : h; let i = 0; while (i < MOMENTI.length - 2 && hh > MOMENTI[i + 1][0]) i++
     const A = MOMENTI[i], B = MOMENTI[i + 1], t = Math.max(0, Math.min(1, (hh - A[0]) / (B[0] - A[0]))), e = t * t * (3 - 2 * t)
@@ -290,7 +290,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
   // ogni loro andare (le vie della vita) cerca il percorso più breve, preferendo le strade che ci sono già. Così le vie battute
   // diventano corsi larghi, le altre restano vie e sentieri. Lo costruiscono loro, giorno dopo giorno. ───────────────────────────
   const CELLA = 100, URB = { lotti: new Map(), lati: new Map(), strade: [], percorsi: new Map(), forma: 'griglia' }
-  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'pagina' // una città sola (griglia e muffa restano per le prove)
+  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'viva' // una città sola (griglia e muffa restano per le prove)
   function cittaGriglia() {
     const VIu = D.vita, occ = new Map(), k2 = (i, j) => i + ',' + j, mezze = []
     const libero = (i, j, w, h) => { for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) if (occ.has(k2(i + a, j + b))) return false; return true }
