@@ -288,7 +288,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
   // ogni loro andare (le vie della vita) cerca il percorso più breve, preferendo le strade che ci sono già. Così le vie battute
   // diventano corsi larghi, le altre restano vie e sentieri. Lo costruiscono loro, giorno dopo giorno. ───────────────────────────
   const CELLA = 100, URB = { lotti: new Map(), lati: new Map(), strade: [], percorsi: new Map(), forma: 'griglia' }
-  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'radiale' // una città sola (griglia e muffa restano per le prove)
+  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'cervello' // una città sola (griglia e muffa restano per le prove)
   function cittaGriglia() {
     const VIu = D.vita, occ = new Map(), k2 = (i, j) => i + ',' + j, mezze = []
     const libero = (i, j, w, h) => { for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) if (occ.has(k2(i + a, j + b))) return false; return true }
@@ -675,7 +675,98 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     for (const l of per('strada')) { const [x, z] = WP(l), s = viale(settore(x, z)), q = puntoSu(s, s.Lp * 0.6); URB.lotti.set(l.id, { id: l.id, tipo: 'strada', x: q[0], z: q[1], lx: 20, lz: 20, r: 10, w: 0, h: 0, porta: { p: [q[0], q[1]], s, l: s.Lp * 0.6, nodi: [s.n, s.m] } }) }
     URB.forma = 'radiale'; URB.stese = true
   }
-  if (FORMA_C === 'griglia') cittaGriglia(); else if (FORMA_C === 'muffa') cittaMuffa(); else if (FORMA_C === 'una') cittaUna(); else cittaRadiale()
+  // ── la città come un cervello: ogni parola del pensiero comune è un luogo (una piazzetta col suo nome scritto per terra),
+  // nel punto dove sta nello spazio dei concetti; le relazioni tra le parole sono le strade, larghe quanto pesano. I concetti
+  // legati si attirano, gli altri si scostano: si formano i lobi, i quartieri del pensiero. Attorno ai concetti, affacciati
+  // sulle loro strade, i luoghi della vita (mensa, biblioteca, case, sale). Gli abitanti curano le parole ogni giorno: la
+  // forma della città cambia con il loro pensiero. ─────────────────────────────────────────────────────────────────────────
+  function cittaCervello() {
+    const VIu = D.vita, luoghi = VIu?.luoghi ?? [], per = t => luoghi.filter(l => l.tipo === t), WP = l => [X(l.x), Z(l.y)]
+    const NODI = [], latoK = (n, m) => n < m ? n + '-' + m : m + '-' + n, adj = new Map()
+    const nodo = (x, z) => { NODI.push([x, z]); return NODI.length - 1 }
+    const cx0 = PZ.x, cz0 = PZ.z, RP = 105
+    const strada = (n, m, pts, rango, largo, uso) => { const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+      const S0 = { k: latoK(n, m), n, m, pts, vis: pts, cumP: cum, Lp: cum[cum.length - 1], a: pts[0], b: pts[pts.length - 1], uso, rango, largo, lati: [[], []], fronti: [[], []] }
+      URB.lati.set(S0.k, S0); URB.strade.push(S0); for (const [a, b] of [[n, m], [m, n]]) { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b) } return S0 }
+    // le parole e le loro relazioni
+    const KPu = D.costruito?.parole ?? {}, PW = Object.entries(KPu).map(([w, q]) => ({ w, x: X(q.x), z: Z(q.y), x0: X(q.x), z0: Z(q.y), q, peso: (q.vett ?? []).reduce((a, b) => a + b, 0) })).sort((a, b) => b.peso - a.peso)
+    const perW = new Map(PW.map(P => [P.w, P])), rel = [], visti = new Set()
+    for (const P of PW) for (const v of P.q.vicini ?? []) { const Q = perW.get(v); if (!Q) continue; const k = [P.w, Q.w].sort().join('|'); if (visti.has(k)) continue; visti.add(k); rel.push([P, Q]) }
+    // i lobi: un poco di fisica (le parole legate si attirano, tutte si scostano, ognuna resta vicina al suo punto)
+    const mx = PW.reduce((a, P) => a + P.x, 0) / (PW.length || 1), mz = PW.reduce((a, P) => a + P.z, 0) / (PW.length || 1)
+    for (const P of PW) { P.x = cx0 + (P.x - mx) * 1.6; P.z = cz0 + (P.z - mz) * 1.6; P.x0 = P.x; P.z0 = P.z }
+    for (let it = 0; it < 260; it++) { const f = 1 - it / 300
+      for (let i = 0; i < PW.length; i++) for (let j = i + 1; j < PW.length; j++) { const A = PW[i], B = PW[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 1, m = 170; if (d < m) { const k = (m - d) / d * 0.5 * f; A.x -= dx * k; A.z -= dz * k; B.x += dx * k; B.z += dz * k } }
+      for (const [A, B] of rel) { const dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 1, k = (d - 210) / d * 0.04 * f; A.x += dx * k; A.z += dz * k; B.x -= dx * k; B.z -= dz * k }
+      for (const P of PW) { P.x += (P.x0 - P.x) * 0.01; P.z += (P.z0 - P.z) * 0.01; const dx = P.x - cx0, dz = P.z - cz0, d = Math.hypot(dx, dz) || 1; if (d < RP + 120) { P.x = cx0 + dx / d * (RP + 120); P.z = cz0 + dz / d * (RP + 120) } } }
+    const nC = nodo(cx0, cz0); URB.parole = new Map(); URB.relazioni = []
+    for (const P of PW) { P.n = nodo(P.x, P.z); URB.parole.set(P.w, P) }
+    const curva = (n, m, piega = 0.12) => { const A = NODI[n], B = NODI[m], ex = B[0] - A[0], ez = B[1] - A[1], len = Math.hypot(ex, ez) || 1, h = ((n * 73856093) ^ (m * 19349663)) >>> 0, pg = (((h % 1000) / 1000) - 0.5) * 2 * piega * len
+      const cx = (A[0] + B[0]) / 2 - ez / len * pg, cz = (A[1] + B[1]) / 2 + ex / len * pg, pts = [], passi = Math.max(6, Math.ceil(len / 16)); for (let i = 0; i <= passi; i++) { const t = i / passi; pts.push([(1 - t) ** 2 * A[0] + 2 * (1 - t) * t * cx + t * t * B[0], (1 - t) ** 2 * A[1] + 2 * (1 - t) * t * cz + t * t * B[1]]) } return pts }
+    // le strade: le relazioni (le più pesanti sono corsi), i raggi dalla piazza alle parole più pesanti, e quanto serve perché tutto sia raggiungibile
+    const pesi = rel.map(([A, B]) => A.peso + B.peso).sort((a, b) => b - a), sC = pesi[Math.floor(pesi.length * 0.25)] ?? 0, sV = pesi[Math.floor(pesi.length * 0.6)] ?? 0
+    for (const [A, B] of rel) { const w = A.peso + B.peso, rango = w >= sC ? 'corso' : w >= sV ? 'via' : 'sentiero', S0 = strada(A.n, B.n, curva(A.n, B.n), rango, { corso: 14, via: 10, sentiero: 6 }[rango], w); S0.tipo = 'rel'; URB.relazioni.push({ A: A.w, B: B.w, via: [A.n, B.n], peso: w }) }
+    for (const P of PW.slice(0, 6)) { const S0 = strada(nC, P.n, curva(nC, P.n, 0.06), 'corso', 14, 999); S0.tipo = 'raggio' }
+    { const dentro = new Set([nC, ...PW.slice(0, 6).map(P => P.n)]); const trova = n => { const s = [n], v = new Set([n]); while (s.length) { const a = s.pop(); for (const b of adj.get(a) ?? []) if (!v.has(b)) { v.add(b); s.push(b) } } return v }
+      for (let giro = 0; giro < 200; giro++) { const comp = trova(nC); const fuori = PW.filter(P => !comp.has(P.n)); if (!fuori.length) break; let best = null
+        for (const P of fuori) for (const n of comp) { const d = Math.hypot(NODI[n][0] - P.x, NODI[n][1] - P.z); if (!best || d < best[0]) best = [d, P.n, n] }
+        const S0 = strada(best[1], best[2], curva(best[1], best[2]), 'sentiero', 6, 1); S0.tipo = 'rel' } }
+    // ── i lotti: ognuno affacciato su un lato di una strada, a filo coi vicini, girato verso la strada
+    const STRISCIA = 20 // il marciapiede dove stanno stese le tavole
+    const CS = 120, griglia = new Map(), kc = (i, j) => i + ',' + j
+    const messi = { push(L) { const i = Math.floor(L.x / CS), j = Math.floor(L.z / CS); if (!griglia.has(kc(i, j))) griglia.set(kc(i, j), []); griglia.get(kc(i, j)).push(L) }, vicini(L) { const i = Math.floor(L.x / CS), j = Math.floor(L.z / CS), out = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) out.push(...(griglia.get(kc(i + a, j + b)) ?? [])); return out } }
+    const angoli = L => { const c = Math.cos(L.ry), s = Math.sin(L.ry), hx = L.lx / 2, hz = L.lz / 2; return [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]].map(([a, b]) => [L.x + a * c + b * s, L.z - a * s + b * c]) }
+    const separati = (A, B) => { if (Math.hypot(A.x - B.x, A.z - B.z) > (Math.hypot(A.lx, A.lz) + Math.hypot(B.lx, B.lz)) / 2 + 2) return true; const pa = angoli(A), pb = angoli(B)
+      for (const P of [pa, pb]) for (let i = 0; i < 4; i++) { const [x1_, z1_] = P[i], [x2_, z2_] = P[(i + 1) % 4], nx = -(z2_ - z1_), nz = x2_ - x1_, ln = Math.hypot(nx, nz) || 1; const pr = Q => Q.map(([x, z]) => x * nx + z * nz), A1 = pr(pa), B1 = pr(pb); if (Math.max(...A1) + 4 * ln <= Math.min(...B1) || Math.max(...B1) + 4 * ln <= Math.min(...A1)) return true } return false }
+    const puntoSu = (s, l) => { let i = 1; while (i < s.pts.length - 1 && s.cumP[i] < l) i++; const a = s.pts[i - 1], b = s.pts[i], seg = (s.cumP[i] - s.cumP[i - 1]) || 1, t = (l - s.cumP[i - 1]) / seg; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (b[0] - a[0]) / seg, (b[1] - a[1]) / seg] }
+    const strade = URB.strade.slice(), latoDa = (s, verso) => { const [px, pz, ux, uz] = puntoSu(s, s.Lp / 2); return ((-uz) * (verso[0] - px) + ux * (verso[1] - pz)) > 0 ? 1 : 0 }
+    // la piazza e le strade stesse sono già «occupate» (dischi lungo le strade, perché nessun lotto ci finisca sopra)
+    const piazzaL = { id: 'piazza', tipo: 'piazza', x: cx0, z: cz0, lx: RP * 2, lz: RP * 2, r: RP, ry: 0, w: 1, h: 1 }; URB.lotti.set('piazza', piazzaL); messi.push(piazzaL)
+    for (const P of PW) { const r0 = 22 + 16 * (1 - PW.indexOf(P) / PW.length); P.r = r0; messi.push({ x: P.x, z: P.z, lx: r0 * 2, lz: r0 * 2, ry: 0, fittizio: true }) } // le piazzette delle parole
+    for (const s of strade) for (let l = 0; l <= s.Lp; l += 10) { const [px, pz] = puntoSu(s, l); messi.push({ x: px, z: pz, lx: s.largo + 4, lz: s.largo + 4, ry: 0, fittizio: true }) }
+    const cerca = (s, sd, F, Dp, l0) => { const marg = F / 2 + 14; for (let k = 0; k < 90; k++) { const l = l0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 6; if (l < marg || l > s.Lp - marg) continue
+        if (s.fronti[sd].some(([a, b]) => l + F / 2 > a - 3 && l - F / 2 < b + 3)) continue
+        const [px, pz, ux, uz] = puntoSu(s, l), nx = sd ? -uz : uz, nz = sd ? ux : -ux, off = s.largo / 2 + STRISCIA + Dp / 2
+        const L = { x: px + nx * off, z: pz + nz * off, lx: F, lz: Dp, ry: Math.atan2(-nx, -nz), w: 1, h: 1 }
+        if (!messi.vicini(L).every(M2 => separati(L, M2))) continue
+        return { L, l, px, pz } } return null }
+    const affaccia = (id, tipo, cands, F, Dp, verso) => {
+      for (const s of cands) { for (const sd of [latoDa(s, verso), 1 - latoDa(s, verso)]) { const q = cerca(s, sd, F, Dp, s.Lp / 2); if (!q) continue
+          const L = Object.assign(q.L, { id, tipo, r: Math.min(F, Dp) / 2, porta: { p: [q.px, q.pz], s, l: q.l, nodi: [s.n, s.m] } }); s.fronti[sd].push([q.l - F / 2, q.l + F / 2]); messi.push(L); URB.lotti.set(id, L); return L } }
+      const L = { id, tipo, x: verso[0], z: verso[1], lx: F, lz: Dp, ry: 0, w: 1, h: 1, r: Math.min(F, Dp) / 2, porta: { p: NODI[nC], nodi: [nC] } }; messi.push(L); URB.lotti.set(id, L); return L }
+    const misure = l => { if (l.tipo === 'fontana') return [52, 52]; if (l.tipo === 'giardino') return [74, 62]; if (l.tipo === 'piazza') return [40, 36]; const S = stanzaDi(l); return S ? [S.W + 4, S.H + 4] : [44, 40] }
+    const settore = (x, z) => { const a = Math.atan2(x - cx0, z - cz0); let best = 0, bd = Infinity; for (let k = 0; k < N; k++) { const d = Math.abs(Math.atan2(Math.sin(a - ang(k)), Math.cos(a - ang(k)))); if (d < bd) { bd = d; best = k } } return best }
+    const vicini = k => Array.from({ length: N }, (_, i) => i).sort((p, q) => Math.min(Math.abs(p - k), N - Math.abs(p - k)) - Math.min(Math.abs(q - k), N - Math.abs(q - k)))
+    const pressoA = (x, z, lista) => lista.map(s => { let d = Infinity; for (const q of s.pts) d = Math.min(d, Math.hypot(q[0] - x, q[1] - z)); return [d, s] }).sort((a, b) => a[0] - b[0]).map(a => a[1])
+    const tutte = () => URB.strade.filter(s => s.Lp > 60)
+    // le sale vicino al loro tema; i luoghi comuni vicino alla piazza; le case e il resto vicino al loro punto della memoria
+    for (const c of costr.filter(c => c.tipo === 'capsula' && c.pos?.x != null)) { const x = cx0 + (X(c.pos.x) - mx) * 1.6, z = cz0 + (Z(c.pos.y) - mz) * 1.6, L = affaccia('capsula:' + c.id, 'sala', pressoA(x, z, tutte()), 118, 96, [x, z]); URB.lotti.set('sala:' + c.q, L) }
+    for (const l of luoghi.filter(l => ['mensa', 'biblioteca', 'bottega', 'officina', 'osservatorio', 'archivio', 'assemblea', 'guardaroba', 'fontana', 'giardino'].includes(l.tipo))) { const [F, Dp] = misure(l), [x, z] = WP(l), dx = x - mx, dz = z - mz, d = Math.hypot(dx, dz) || 1, px = cx0 + dx / d * 260, pz = cz0 + dz / d * 260; affaccia(l.id, l.tipo, pressoA(px, pz, tutte()), F, Dp, [px, pz]) }
+    for (const l of [...per('sala').filter(l => !URB.lotti.has(l.id)), ...per('confine'), ...per('piazza').filter(l => l.id !== 'piazza'), ...per('casa')]) { const [F, Dp] = l.tipo === 'sala' ? [118, 96] : misure(l), [x0, z0] = WP(l), x = cx0 + (x0 - mx) * 1.6, z = cz0 + (z0 - mz) * 1.6; affaccia(l.id, l.tipo === 'piazza' ? 'piazzetta' : l.tipo, pressoA(x, z, tutte()), F, Dp, [x, z]) }
+    // i passi
+    const dijkstra = (da, a, costo) => { const dist = new Map(), prev = new Map(), mete = new Set(a), H = []; const push = (n, d) => { H.push([d, n]); let i = H.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p } }
+      const pop = () => { const t = H[0], e = H.pop(); if (H.length) { H[0] = e; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < H.length && H[l][0] < H[m][0]) m = l; if (r < H.length && H[r][0] < H[m][0]) m = r; if (m === i) break; [H[m], H[i]] = [H[i], H[m]]; i = m } } return t }
+      for (const n of da) { dist.set(n, 0); push(n, 0) }
+      while (H.length) { const [d, n] = pop(); if (d > dist.get(n)) continue; if (mete.has(n)) { const via = [n]; let k = n; while (prev.has(k)) { k = prev.get(k); via.push(k) } return via.reverse() }
+        for (const m of adj.get(n) ?? []) { const c = costo(n, m); if (!isFinite(c)) continue; const nd = d + c; if (nd < (dist.get(m) ?? Infinity)) { dist.set(m, nd); prev.set(m, n); push(m, nd) } } }
+      return null }
+    const costoPiedi = (n, m) => { const S0 = URB.lati.get(latoK(n, m)); return S0 ? S0.Lp : Infinity }
+    const lungo = via => { const out = []; for (let k = 1; k < via.length; k++) { const S0 = URB.lati.get(latoK(via[k - 1], via[k])); if (!S0) continue; const p = S0.n === via[k - 1] ? S0.pts : S0.pts.slice().reverse(); out.push(...(out.length ? p.slice(1) : p)) } return out }
+    const tratto = (s, l, n) => { if (!s) return []; const out = []; if (n === s.n) { for (let i = s.pts.length - 1; i >= 0; i--) if (s.cumP[i] < l) out.push(s.pts[i]) } else { for (let i = 0; i < s.pts.length; i++) if (s.cumP[i] > l) out.push(s.pts[i]) } return out }
+    const rete = new Set(); for (const s of URB.strade) { rete.add(s.n); rete.add(s.m) }
+    URB.nodoXZ = n => NODI[n]; URB.latoK = latoK; URB.inRete = rete
+    URB.nodoVicino = (x, z) => { let best = null, bd = Infinity; for (const n of rete) { const d = Math.hypot(NODI[n][0] - x, NODI[n][1] - z); if (d < bd) { bd = d; best = n } } return best }
+    URB.traNodi = (a, b) => { const via = dijkstra([a], [b], costoPiedi); return via ? lungo(via) : [NODI[b]] }
+    URB.percorso = (A, B) => { const k = A.id + '>' + B.id; if (URB.percorsi.has(k)) return URB.percorsi.get(k); let pts
+      if (A === B) pts = [A.porta.p]
+      else if (A.porta.s && A.porta.s === B.porta.s) pts = [A.porta.p, B.porta.p]
+      else { const via = dijkstra(A.porta.nodi, B.porta.nodi, costoPiedi); pts = via ? [A.porta.p, ...tratto(A.porta.s, A.porta.l, via[0]), ...lungo(via), ...tratto(B.porta.s, B.porta.l, via[via.length - 1]).reverse(), B.porta.p] : [A.porta.p, B.porta.p] }
+      URB.percorsi.set(k, pts); return pts }
+    piazzaL.porta = { p: NODI[nC], nodi: [nC] }
+    for (const l of per('strada')) { const [x, z] = WP(l), s = pressoA(x, z, URB.strade.filter(q => q.tipo === 'rel'))[0] ?? URB.strade[0], q = puntoSu(s, s.Lp * 0.6); URB.lotti.set(l.id, { id: l.id, tipo: 'strada', x: q[0], z: q[1], lx: 20, lz: 20, r: 10, w: 0, h: 0, porta: { p: [q[0], q[1]], s, l: s.Lp * 0.6, nodi: [s.n, s.m] } }) }
+    URB.forma = 'cervello'; URB.stese = true
+  }
+  if (FORMA_C === 'griglia') cittaGriglia(); else if (FORMA_C === 'muffa') cittaMuffa(); else if (FORMA_C === 'una') cittaUna(); else if (FORMA_C === 'radiale') cittaRadiale(); else cittaCervello()
   { const L = URB.lotti.get('piazza'); if (L) PZ.set(L.x, 0, L.z) }
   // ── i disegni resi 3d dal motore: una tavola diventa rilievo, la luce dell'immagine diventa altezza ──────────
   function rilievo(id, w, h, alto) {
@@ -802,6 +893,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
         const [px, pz, ux, uz] = puntoSu(s, lungo), nx = sd ? -uz : uz, nz = sd ? ux : -ux
         if (URB.stese) { const o2 = s.largo / 2 + 2 + t.H / 2; t.wx = px + nx * o2; t.wz = pz + nz * o2; t.wy = 0.22; t.ry = Math.atan2(-nx, -nz); t.stesa = true; continue } // stesa sul marciapiede, la testa verso le case
         t.wx = px + nx * off; t.wz = pz + nz * off; t.wy = 1.4 + alto + t.H / 2; t.ry = Math.atan2(-nx, -nz) } }
+    window.__tavPosate = lista.filter(t => t.wx != null).length + '/' + lista.length + ' (con immagine ' + lista.filter(t => t.con && t.wx != null).length + '/' + lista.filter(t => t.con).length + ')'
     // le tavole con l'immagine: un piano e la sua cornice chiara
     for (const t of lista) { if (t.wx == null || !t.con || SENZA.includes('tavole')) continue; const { p, W, H } = t, x = t.wx, z = t.wz, y = t.wy, fronte = t.ry
       const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), tavolaMatDa(p.img ? `img/${p.id}.jpg` : `mini/${p.id}.jpg`)); m.position.set(x, y, z); m.rotation.y = fronte
@@ -1020,6 +1112,10 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       for (const s of URB.strade.slice().sort((a, b) => ORD[a.rango] - ORD[b.rango])) {
         traccia(s.pts, s.largo, s.rango === 'sentiero' ? 'rgb(110,0,0)' : 'rgb(255,0,0)')
         if (s.rango === 'corso') traccia(s.pts, s.largo * 0.45, 'rgb(0,255,0)') }
+      // sotto ogni lotto una piazzola di terra battuta che si lega ai sentieri; le piazzette delle parole e la piazza lastricate
+      g.globalCompositeOperation = 'lighter'
+      for (const L of new Set(URB.lotti.values())) { if (L.tipo === 'strada' || L.id === 'piazza') continue; const [qx, qz] = P([L.x, L.z]); g.save(); g.translate(qx, qz); g.rotate(-(L.ry ?? 0)); g.fillStyle = 'rgb(105,0,0)'; const w = (L.lx + 14) * k, h = (L.lz + 14) * k; g.beginPath(); g.roundRect ? g.roundRect(-w / 2, -h / 2, w, h, 6 * k) : g.rect(-w / 2, -h / 2, w, h); g.fill(); g.restore() }
+      g.fillStyle = 'rgb(0,0,255)'; for (const Pw of URB.parole?.values() ?? []) { if (!Pw.r) continue; const [qx, qz] = P(URB.nodoXZ(Pw.n)); g.beginPath(); g.arc(qx, qz, Pw.r * k, 0, 7); g.fill() }
       const cv2 = document.createElement('canvas'); cv2.width = cv2.height = N; const g2 = cv2.getContext('2d'); g2.filter = 'blur(1.2px)'; g2.drawImage(cv, 0, 0); cv.width = cv.height = 1
       const maschera = new THREE.CanvasTexture(cv2); maschera.minFilter = THREE.LinearFilter; maschera.generateMipmaps = false; maschera.flipY = false; // la riga 0 della tela è il nord, come nel mondo LIBERABILI.add(maschera)
       const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.96 })
@@ -1069,11 +1165,29 @@ vec3 prato9(vec3 base, vec2 p){
         float fugaL = smoothstep(.45, .49, max(abs(fl.x), abs(fl.y)));
         vec3 lastra = mix(vec3(.62,.58,.52), vec3(.72,.67,.60), hl) * (1. - .45*fugaL);
         vec3 c = mix(terra, battuta, sentiero);
-        c = mix(c, pietra, strada); c = mix(c, lastra, corso * strada);
+        float piazzola = smoothstep(.35, .7, mk.b); vec3 lastr = mix(vec3(.66,.62,.56), vec3(.76,.71,.64), hl) * (1. - .35*fugaL); // le piazzette delle parole
+        c = mix(c, pietra, strada); c = mix(c, lastra, corso * strada); c = mix(c, lastr, piazzola);
         float orlo = smoothstep(.18, .32, mk.r) * (1. - smoothstep(.32, .5, mk.r)); c *= 1. - .35*orlo;   // il bordo della strada, un poco in ombra
         diffuseColor.rgb = pow(c, vec3(2.2));`).replace('#include <fog_fragment>', `#include <fog_fragment>
         gl_FragColor.rgb = mix(gl_FragColor.rgb, uNebbia, smoothstep(uR.z, uR.w, length(vMondo.xz - uR.xy)));   // ai margini il prato sfuma nella foschia del cielo`)
       }
+      // gli alberi del prato (pini a ombrello, cipressi, ulivi), a boschetti, solo dove non ci sono strade, lotti o tavole
+      try { const dati = g2.getImageData(0, 0, N, N).data, libero = (x, z) => { const i = Math.floor((x - cxS + LS / 2) * k), j = Math.floor((z - czS + LS / 2) * k); if (i < 0 || j < 0 || i >= N || j >= N) return false; const o = (j * N + i) * 4; return dati[o] < 6 && dati[o + 2] < 6 }
+        const pos = [[], [], []], hs0 = s0 => { let h = s0 >>> 0; return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296 }, rr = hs0(4242)
+        const R0 = (LS - 700) * 0.62
+        for (let t = 0; t < 9000 && pos[0].length + pos[1].length + pos[2].length < 900; t++) { const a = rr() * 6.283, d = Math.sqrt(rr()) * R0, x = cxS + Math.cos(a) * d, z = czS + Math.sin(a) * d
+          const bosco = Math.sin(x * 0.011 + 1.3) * Math.sin(z * 0.009 - 0.7) + Math.sin((x + z) * 0.004) * 0.6; if (bosco < 0.35) continue
+          if (![[0, 0], [26, 0], [-26, 0], [0, 26], [0, -26]].every(([a2, b2]) => libero(x + a2, z + b2))) continue
+          pos[rr() < 0.55 ? 0 : rr() < 0.6 ? 2 : 1].push([x, z, 0.8 + rr() * 0.5, rr() * 6.28]) }
+        const MB = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })
+        const forme = [ // pino a ombrello, cipresso, ulivo
+          [new THREE.CylinderGeometry(1.1, 1.6, 26, 6).translate(0, 13, 0), MB(0x7a5a44), new THREE.SphereGeometry(16, 12, 8).scale(1, 0.42, 1).translate(0, 30, 0), MB(0x4f7a4a)],
+          [new THREE.CylinderGeometry(0.9, 1.2, 6, 6).translate(0, 3, 0), MB(0x6d5340), new THREE.ConeGeometry(5.5, 34, 10).translate(0, 22, 0), MB(0x3e6646)],
+          [new THREE.CylinderGeometry(1.4, 2, 9, 6).translate(0, 4.5, 0), MB(0x8a7766), new THREE.SphereGeometry(10, 12, 8).scale(1, 0.75, 1).translate(0, 15, 0), MB(0x8fa37a)]]
+        const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pp = new THREE.Vector3(), col = new THREE.Color()
+        forme.forEach(([gT, mT, gC, mC], ti) => { const L = pos[ti]; if (!L.length) return; for (const [gg, mm, chioma] of [[gT, mT, false], [gC, mC, true]]) { const im = new THREE.InstancedMesh(gg, mm, L.length); im.castShadow = true; im.receiveShadow = true
+            L.forEach(([x, z, s0, r0], i) => { q.setFromEuler(e.set(0, r0, 0)); mtx.compose(pp.set(x, 0, z), q, sc.set(s0, s0 * (0.9 + (i % 5) * 0.05), s0)); im.setMatrixAt(i, mtx); if (chioma) im.setColorAt(i, col.set(mm.color).multiplyScalar(0.85 + ((i * 37) % 30) / 100)) })
+            scena.add(im) } }) } catch (e) { console.warn('[alberi]', e) }
       const suolo = new THREE.Mesh(new THREE.CircleGeometry(LS * 2.2, 128), mat); suolo.rotation.x = -Math.PI / 2; suolo.position.set(cxS, -0.05, czS); suolo.receiveShadow = true; scena.add(suolo)
       scena.background = cieloTx // il cielo di Porto Vecchio, che cambia con l'ora (non più il buio)
     }
@@ -1496,6 +1610,7 @@ vec3 prato9(vec3 base, vec2 p){
   giro2()
   window.__dbg = id => { const L = URB.lotti.get(id), P = POSTI.get(id); return JSON.stringify({ L: L && { x: L.x, z: L.z, tipo: L.tipo, ry: L.ry, lx: L.lx, lz: L.lz, st: L.porta?.s?.tipo, PZ: [PZ.x, PZ.z], vic: URB.strade.map(s => { let d = Infinity; for (let i = 1; i < s.pts.length; i++) { const A = s.pts[i - 1], B = s.pts[i], ex = B[0] - A[0], ez = B[1] - A[1], L2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((L.x - A[0]) * ex + (L.z - A[1]) * ez) / L2)); d = Math.min(d, Math.hypot(A[0] + ex * t - L.x, A[1] + ez * t - L.z)) } return [Math.round(d), s.tipo, s.k] }).sort((a, b) => a[0] - b[0]).slice(0, 3) }, posti: P && { s: P.sedie.length, b: P.banchi.length, l: P.liberi.length }, qui: gente.filter(p => p.meta === id).map(p => [p.a.id, p.posa, Math.round(p.g.position.x), Math.round(p.g.position.z), p.g.visible, !!p.via]) }) }
   window.__muovi = muoviGente
+  window.__tav = () => ({ punti: D.punti.length, meshDi: meshDi.size })
   window.__vai = (id, d = 260) => { const L = URB.lotti.get(id); if (L) vola(new THREE.Vector3(L.x, 0, L.z), d, 0.615) }; window.__gente = () => gente.map(p => [p.a.id, p.meta, p.posa, !!p.via, p.posto?.tipo])
   // tutte le trame vanno sulla scheda grafica subito; poi le tele che non cambieranno più si svuotano (centinaia di MB in meno:
   // sul telefono e nel browser di Instagram è la differenza tra una pagina che si apre e una che si chiude da sola)
