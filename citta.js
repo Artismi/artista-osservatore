@@ -288,7 +288,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
   // ogni loro andare (le vie della vita) cerca il percorso più breve, preferendo le strade che ci sono già. Così le vie battute
   // diventano corsi larghi, le altre restano vie e sentieri. Lo costruiscono loro, giorno dopo giorno. ───────────────────────────
   const CELLA = 100, URB = { lotti: new Map(), lati: new Map(), strade: [], percorsi: new Map(), forma: 'griglia' }
-  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'cervello' // una città sola (griglia e muffa restano per le prove)
+  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'viva' // una città sola (griglia e muffa restano per le prove)
   function cittaGriglia() {
     const VIu = D.vita, occ = new Map(), k2 = (i, j) => i + ',' + j, mezze = []
     const libero = (i, j, w, h) => { for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) if (occ.has(k2(i + a, j + b))) return false; return true }
@@ -766,7 +766,131 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     for (const l of per('strada')) { const [x, z] = WP(l), s = pressoA(x, z, URB.strade.filter(q => q.tipo === 'rel'))[0] ?? URB.strade[0], q = puntoSu(s, s.Lp * 0.6); URB.lotti.set(l.id, { id: l.id, tipo: 'strada', x: q[0], z: q[1], lx: 20, lz: 20, r: 10, w: 0, h: 0, porta: { p: [q[0], q[1]], s, l: s.Lp * 0.6, nodi: [s.n, s.m] } }) }
     URB.forma = 'cervello'; URB.stese = true; URB.pile = true
   }
-  if (FORMA_C === 'griglia') cittaGriglia(); else if (FORMA_C === 'muffa') cittaMuffa(); else if (FORMA_C === 'una') cittaUna(); else if (FORMA_C === 'radiale') cittaRadiale(); else cittaCervello()
+  // ── la città viva: niente forma imposta. Ogni luogo sta dove la vita dei cittadini l'ha messo (il territorio della
+  // memoria), le strade sono i sentieri che i loro passi hanno consumato: ogni andata e ritorno (le «vie» della vita,
+  // pesate da quante volte sono state fatte) cerca il cammino più comodo, e il comodo è dove altri sono già passati.
+  // Così i sentieri si raccolgono in vie e le vie in corsi, si piegano attorno alle case, e cambiano ogni giorno con loro. ──
+  function cittaViva() {
+    const VIu = D.vita, luoghi = VIu?.luoghi ?? [], F = 2.6, t0 = performance.now()
+    const ax = D.piazza.x, ay = D.piazza.y, W = (x, y) => [PZ.x + (X(x) - X(ax)) * F, PZ.z + (Z(y) - Z(ay)) * F]; URB.W = W
+    const NODI = [], latoK = (n, m) => n < m ? n + '-' + m : m + '-' + n, adj = new Map()
+    const strada = (n, m, pts, rango, largo, uso) => { const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+      const S0 = { k: latoK(n, m), n, m, pts, vis: pts, cumP: cum, Lp: cum[cum.length - 1], a: pts[0], b: pts[pts.length - 1], uso, rango, largo, lati: [[], []], fronti: [[], []], tipo: 'rel' }
+      const prima = URB.lati.get(S0.k); if (!prima || prima.Lp > S0.Lp) URB.lati.set(S0.k, S0); URB.strade.push(S0); for (const [a, b] of [[n, m], [m, n]]) { if (!adj.has(a)) adj.set(a, new Set()); adj.get(a).add(b) } return S0 }
+    // 1. i luoghi, ognuno al suo posto
+    const misure = l => { if (l.tipo === 'fontana') return [52, 52]; if (l.tipo === 'giardino') return [74, 62]; if (l.tipo === 'piazza') return [40, 36]; if (l.tipo === 'confine') return [36, 30]; const S = stanzaDi(l); return S ? [S.W + 4, S.H + 4] : [44, 40] }
+    const RP = 105, piazzaL = { id: 'piazza', tipo: 'piazza', x: PZ.x, z: PZ.z, lx: RP * 2, lz: RP * 2, r: RP, ry: 0, w: 1, h: 1, fisso: true, radura: true }; URB.lotti.set('piazza', piazzaL)
+    const LOT = [], PUNTI = new Map()
+    for (const c of costr.filter(c => c.tipo === 'capsula' && c.pos?.x != null)) { const [x, z] = W(c.pos.x, c.pos.y), L = { id: 'capsula:' + c.id, tipo: 'sala', x, z, lx: 118, lz: 96, ry: 0, w: 1, h: 1, r: 48 }; LOT.push(L); URB.lotti.set(L.id, L); URB.lotti.set('sala:' + c.q, L) }
+    for (const l of luoghi) { if (l.id === 'piazza' || URB.lotti.has(l.id)) continue; const [x, z] = W(l.x, l.y)
+      if (l.tipo === 'strada') { PUNTI.set(l.id, { id: l.id, x, z, radura: true, r: 4 }); continue }
+      const [lx, lz] = l.tipo === 'sala' ? [118, 96] : misure(l), L = { id: l.id, tipo: l.tipo === 'piazza' ? 'piazzetta' : l.tipo, x, z, lx, lz, ry: 0, w: 1, h: 1, r: Math.min(lx, lz) / 2 }; LOT.push(L); URB.lotti.set(l.id, L) }
+    const KPu = D.costruito?.parole ?? {}, PW = Object.entries(KPu).map(([w, q]) => { const [x, z] = W(q.x, q.y); return { w, x, z, q, peso: (q.vett ?? []).reduce((a, b) => a + b, 0), radura: true } }).sort((a, b) => b.peso - a.peso)
+    PW.forEach((P, i) => { P.r = 20 + 14 * (1 - i / PW.length) }); const perW = new Map(PW.map(P => [P.w, P]))
+    // si fanno spazio a vicenda, senza allontanarsi troppo da dove sono nati
+    const CORPI = [piazzaL, ...LOT, ...PW], raggio = C => C.radura ? C.r + 16 : Math.hypot(C.lx, C.lz) / 2 + 18
+    for (const C of CORPI) { C.x0 = C.x; C.z0 = C.z }
+    for (let it = 0; it < 90; it++) for (let i = 0; i < CORPI.length; i++) for (let j = i + 1; j < CORPI.length; j++) { const A = CORPI[i], B = CORPI[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 0.1, m = raggio(A) + raggio(B)
+      if (d < m) { const k = (m - d) / d * 0.5, fa = A.fisso ? 0 : B.fisso ? 2 : 1, fb = B.fisso ? 0 : A.fisso ? 2 : 1; A.x -= dx * k * fa; A.z -= dz * k * fa; B.x += dx * k * fb; B.z += dz * k * fb } }
+    // 2. i viaggi: le vie della vita, le parole che si chiamano, le parole e la sala che le pensa
+    const corpo = id => URB.lotti.get(id) ?? PUNTI.get(id), VIAGGI = []
+    for (const [a, b, n] of VIu?.vie ?? []) { const A = corpo(a), B = corpo(b); if (A && B && A !== B) VIAGGI.push({ A, B, w: Math.sqrt(n) }) }
+    const vis = new Set(); for (const P of PW) for (const v of P.q.vicini ?? []) { const Q = perW.get(v); if (!Q) continue; const k = [P.w, Q.w].sort().join('|'); if (vis.has(k)) continue; vis.add(k); VIAGGI.push({ A: P, B: Q, w: 2 + 3 * (P.peso + Q.peso), parole: true }) }
+    for (const q of D.quartieri) { const L = URB.lotti.get('sala:' + q.id); if (L) for (const w of q.concetti ?? []) { const P = perW.get(w); if (P) VIAGGI.push({ A: L, B: P, w: 3 }) } }
+    // chi è rimasto isolato si lega a quello che ha più vicino, finché la città è una sola
+    { const tutti = [piazzaL, ...LOT, ...PW, ...PUNTI.values()], idx = new Map(tutti.map((C, i) => [C, i])), pa = tutti.map((_, i) => i), su = i => pa[i] === i ? i : (pa[i] = su(pa[i]))
+      for (const V of VIAGGI) pa[su(idx.get(V.A))] = su(idx.get(V.B))
+      for (let giro = 0; giro < 400; giro++) { const r0 = su(0), fuori = tutti.filter((_, i) => su(i) !== r0); if (!fuori.length) break; const dentro = tutti.filter((_, i) => su(i) === r0); let best = null
+        for (const A of fuori) for (const B of dentro) { const d = Math.hypot(A.x - B.x, A.z - B.z); if (!best || d < best[0]) best = [d, A, B] }
+        VIAGGI.push({ A: best[1], B: best[2], w: 1 }); pa[su(idx.get(best[1]))] = su(idx.get(best[2])) } }
+    // ogni casa guarda verso chi la frequenta: lì apre la porta
+    for (const L of LOT) { let fx = 0, fz = 0; for (const V of VIAGGI) { const O = V.A === L ? V.B : V.B === L ? V.A : null; if (!O) continue; const dx = O.x - L.x, dz = O.z - L.z, d = Math.hypot(dx, dz) || 1; fx += dx / d * V.w; fz += dz / d * V.w }
+      if (Math.hypot(fx, fz) < 1e-6) { fx = PZ.x - L.x; fz = PZ.z - L.z } const d = Math.hypot(fx, fz) || 1; fx /= d; fz /= d; L.ry = Math.atan2(fx, fz); L.porta = { p: [L.x + fx * (L.lz / 2 + 10), L.z + fz * (L.lz / 2 + 10)] } }
+    const portaDi = C => C.porta?.p ?? [C.x, C.z]
+    // 3. il terreno a celle, le case sono ostacoli
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const C of [...CORPI, ...PUNTI.values()]) { x0 = Math.min(x0, C.x); x1 = Math.max(x1, C.x); z0 = Math.min(z0, C.z); z1 = Math.max(z1, C.z) }
+    const CE = 15, M = 260; x0 -= M; z0 -= M; x1 += M; z1 += M; const NX = Math.ceil((x1 - x0) / CE), NZ = Math.ceil((z1 - z0) / CE), NN = NX * NZ
+    const cella = (x, z) => Math.max(0, Math.min(NZ - 1, Math.floor((z - z0) / CE))) * NX + Math.max(0, Math.min(NX - 1, Math.floor((x - x0) / CE))), centro = c => [x0 + (c % NX + 0.5) * CE, z0 + (Math.floor(c / NX) + 0.5) * CE]
+    const muro = new Uint8Array(NN)
+    for (const L of LOT) { const c = Math.cos(L.ry), s = Math.sin(L.ry), R0 = Math.hypot(L.lx, L.lz) / 2 + CE; for (let z = L.z - R0; z <= L.z + R0; z += CE / 2) for (let x = L.x - R0; x <= L.x + R0; x += CE / 2) { const dx = x - L.x, dz = z - L.z, a = dx * c - dz * s, b = dx * s + dz * c; if (Math.abs(a) < L.lx / 2 + 4 && Math.abs(b) < L.lz / 2 + 4) muro[cella(x, z)] = 1 } }
+    for (const V of VIAGGI) for (const C of [V.A, V.B]) muro[cella(...portaDi(C))] = 0
+    // 4. i passi: ognuno cerca il cammino più comodo, e consuma il terreno dove passa
+    const usura = new Float32Array(NN), traffico = new Float32Array(NN), gg = new Float32Array(NN), da = new Int32Array(NN), timbro = new Int32Array(NN), chiusa = new Int32Array(NN); let T = 0
+    const ws = VIAGGI.map(V => V.w).sort((a, b) => a - b), KU = (ws[Math.floor(ws.length / 2)] ?? 1) * 3
+    const costo = c => Math.max(0.2, 1 / (1 + usura[c] / KU))
+    const DIR = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]]
+    const H = [], push = (f, c) => { H.push([f, c]); let i = H.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p } }
+    const pop = () => { const t = H[0], e = H.pop(); if (H.length) { H[0] = e; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < H.length && H[l][0] < H[m][0]) m = l; if (r < H.length && H[r][0] < H[m][0]) m = r; if (m === i) break; [H[m], H[i]] = [H[i], H[m]]; i = m } } return t }
+    const cammina = (a, b) => { T++; H.length = 0; const [bx, bz] = [b % NX, Math.floor(b / NX)], hh = c => Math.hypot(c % NX - bx, Math.floor(c / NX) - bz) * 0.42
+      timbro[a] = T; gg[a] = 0; da[a] = -1; push(hh(a), a)
+      while (H.length) { const [, c] = pop(); if (chiusa[c] === T) continue; chiusa[c] = T; if (c === b) break; const cx = c % NX, cz = Math.floor(c / NX)
+        for (const [dx, dz, l] of DIR) { const nx = cx + dx, nz = cz + dz; if (nx < 0 || nz < 0 || nx >= NX || nz >= NZ) continue; const n = nz * NX + nx; if (muro[n] && n !== b) continue
+          if (dx && dz && (muro[cz * NX + nx] || muro[nz * NX + cx])) continue
+          const g = gg[c] + l * (costo(c) + costo(n)) / 2; if (timbro[n] !== T || g < gg[n]) { timbro[n] = T; gg[n] = g; da[n] = c; push(g + hh(n), n) } } }
+      if (timbro[b] !== T) return null; const via = [b]; let k = b; while (da[k] >= 0) { k = da[k]; via.push(k) } return via.reverse() }
+    VIAGGI.sort((a, b) => b.w - a.w)
+    for (let giro = 0; giro < 2; giro++) { if (giro) for (let i = 0; i < NN; i++) usura[i] *= 0.5
+      for (const V of VIAGGI) { const via = cammina(cella(...portaDi(V.A)), cella(...portaDi(V.B))); if (!via) continue; V.via = via
+        for (const c of via) { usura[c] += V.w; const cx = c % NX, cz = Math.floor(c / NX); for (const [dx, dz] of DIR.slice(0, 4)) { const n = (cz + dz) * NX + cx + dx; if (n >= 0 && n < NN) usura[n] += V.w * 0.25 } } } }
+    for (const V of VIAGGI) if (V.via) for (const c of V.via) traffico[c] += V.w
+    // 5. dai passi alle strade: dove i sentieri si incontrano c'è un incrocio, tra due incroci una strada
+    // le celle fini si raccolgono in celle tre volte più larghe: i sentieri paralleli e vicini diventano una strada sola;
+    // ogni incrocio sta nel baricentro dei passi che ci sono passati (niente griglia)
+    const G3 = 4, NX3 = Math.ceil(NX / G3), grossa = c => Math.floor(Math.floor(c / NX) / G3) * NX3 + Math.floor((c % NX) / G3)
+    const bar = new Map(); for (let c = 0; c < NN; c++) if (traffico[c] > 0) { const g = grossa(c), [x, z] = centro(c), w = traffico[c], B = bar.get(g) ?? [0, 0, 0]; B[0] += x * w; B[1] += z * w; B[2] += w; bar.set(g, B) }
+    const centroG = g => { const B = bar.get(g); return B ? [B[0] / B[2], B[1] / B[2]] : [0, 0] }, trafG = new Map(); for (const [g, B] of bar) trafG.set(g, B[2])
+    const vicine = new Map(), lega = (a, b) => { if (a === b) return; if (!vicine.has(a)) vicine.set(a, new Set()); if (!vicine.has(b)) vicine.set(b, new Set()); vicine.get(a).add(b); vicine.get(b).add(a) }
+    // ogni passo tra due celle grosse pesa quanto i viaggi che l'hanno fatto; poi si tiene l'ossatura (l'albero dei passi
+    // più battuti, che tiene insieme tutto) e le scorciatoie solo dove fanno davvero risparmiare strada
+    const capi = new Set(), pesoE = new Map(), ekG = (a, b) => a < b ? a + ':' + b : b + ':' + a
+    for (const V of VIAGGI) if (V.via) { const gv = []; for (const c of V.via) { const g = grossa(c); if (gv[gv.length - 1] !== g) gv.push(g) } capi.add(gv[0]); capi.add(gv[gv.length - 1]); for (let i = 1; i < gv.length; i++) { const k = ekG(gv[i - 1], gv[i]); pesoE.set(k, (pesoE.get(k) ?? 0) + V.w) } }
+    const archi = [...pesoE].map(([k, w]) => { const [a, b] = k.split(':').map(Number), [ax_, az_] = centroG(a), [bx_, bz_] = centroG(b); return { a, b, w, l: Math.hypot(ax_ - bx_, az_ - bz_) } }).sort((p, q) => q.w - p.w)
+    { const pa = new Map(), su = i => { let r = i; while (pa.has(r) && pa.get(r) !== r) r = pa.get(r); return r }, resto = []
+      for (const E of archi) { const ra = su(E.a), rb = su(E.b); if (ra !== rb) { pa.set(ra, rb); if (!pa.has(rb)) pa.set(rb, rb); lega(E.a, E.b) } else resto.push(E) }
+      const wMin = (archi[Math.floor(archi.length * 0.3)]?.w ?? 0)
+      const giro = (a, b, lim) => { const dist = new Map([[a, 0]]), Hq = [[0, a]]; while (Hq.length) { Hq.sort((p, q) => q[0] - p[0]); const [d, n] = Hq.pop(); if (n === b) return d; if (d > dist.get(n) || d > lim) continue; for (const m of vicine.get(n) ?? []) { const [nx_, nz_] = centroG(n), [mx_, mz_] = centroG(m), nd = d + Math.hypot(nx_ - mx_, nz_ - mz_); if (nd < (dist.get(m) ?? Infinity)) { dist.set(m, nd); Hq.push([nd, m]) } } } return Infinity }
+      for (const E of resto) { if (E.w < wMin) continue; if (giro(E.a, E.b, E.l * 3.2) > E.l * 3) lega(E.a, E.b) } }
+    // i triangoli si sciolgono: se due celle legate hanno anche un vicino comune, il lato più lungo se ne va
+    for (let giro = 0; giro < 3; giro++) for (const [a, S] of vicine) for (const b of [...S]) { if (a > b || !S.has(b)) continue; const [ax_, az_] = centroG(a), [bx_, bz_] = centroG(b), dab = Math.hypot(ax_ - bx_, az_ - bz_)
+      for (const c of S) if (c !== b && vicine.get(b)?.has(c)) { const [cx_, cz_] = centroG(c); if (dab > Math.hypot(ax_ - cx_, az_ - cz_) && dab > Math.hypot(bx_ - cx_, bz_ - cz_)) { S.delete(b); vicine.get(b).delete(a); break } } }
+    // i rami morti (che non portano a nessuno) seccano
+    for (let cambiato = true; cambiato;) { cambiato = false; for (const [c, S] of vicine) if (S.size <= 1 && !capi.has(c)) { for (const n of S) vicine.get(n)?.delete(c); vicine.delete(c); cambiato = true } }
+    const nodoDi = new Map(), nodo = g => { if (!nodoDi.has(g)) { nodoDi.set(g, NODI.length); NODI.push(centroG(g)) } return nodoDi.get(g) }
+    const eNodo = c => capi.has(c) || (vicine.get(c)?.size ?? 0) !== 2
+    const fatti = new Set(), ek = (a, b) => a < b ? a + ':' + b : b + ':' + a, catene = []
+    for (const [c] of vicine) if (eNodo(c)) for (const n of vicine.get(c)) { if (fatti.has(ek(c, n))) continue; const ch = [c]; let p = c, q = n; fatti.add(ek(p, q))
+      while (!eNodo(q)) { ch.push(q); const nx = [...vicine.get(q)].find(r => r !== p); if (nx == null || fatti.has(ek(q, nx))) break; fatti.add(ek(q, nx)); p = q; q = nx } ch.push(q); catene.push(ch) }
+    for (const [c] of vicine) for (const n of vicine.get(c)) if (!fatti.has(ek(c, n))) { capi.add(c); const ch = [c]; let p = c, q = n; fatti.add(ek(p, q)); while (q !== c && !capi.has(q)) { ch.push(q); const nx = [...vicine.get(q)].find(r => r !== p && !fatti.has(ek(q, r))); if (nx == null) break; fatti.add(ek(q, nx)); p = q; q = nx } ch.push(q); catene.push(ch) }
+    const morbida = pts => { let P = pts; for (let k = 0; k < 3; k++) { if (P.length < 3) break; const Q = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1]; Q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]) } Q.push(P[P.length - 1]); P = Q } return P }
+    const tr = catene.map(ch => ch.reduce((a, c) => a + (trafG.get(c) ?? 0), 0) / ch.length / G3), ord = tr.slice().sort((a, b) => a - b), q85 = ord[Math.floor(ord.length * 0.85)] ?? 0, q55 = ord[Math.floor(ord.length * 0.55)] ?? 0, tmax = ord[ord.length - 1] || 1
+    catene.forEach((ch, i) => { const t = tr[i], rango = t >= q85 ? 'corso' : t >= q55 ? 'via' : 'sentiero', largo = rango === 'sentiero' ? 5 + 3 * Math.sqrt(t / tmax) : 7 + 12 * Math.sqrt(t / tmax)
+      strada(nodo(ch[0]), nodo(ch[ch.length - 1]), morbida(ch.map(centroG)), rango, largo, t) })
+    // 6. porte, parole, piazza agganciate ai loro incroci
+    const rete = new Set(); for (const s of URB.strade) { rete.add(s.n); rete.add(s.m) }
+    const aggancia = C => { const c = grossa(cella(...portaDi(C))); return nodoDi.has(c) ? nodoDi.get(c) : null }
+    URB.nodoXZ = n => NODI[n]; URB.latoK = latoK; URB.inRete = rete
+    URB.nodoVicino = (x, z) => { let best = null, bd = Infinity; for (const n of rete) { const d = Math.hypot(NODI[n][0] - x, NODI[n][1] - z); if (d < bd) { bd = d; best = n } } return best }
+    for (const L of [piazzaL, ...LOT]) { const n = aggancia(L) ?? URB.nodoVicino(...portaDi(L)); L.porta = { p: portaDi(L), nodi: [n] } }
+    URB.parole = new Map(); for (const P of PW) { P.n = aggancia(P) ?? URB.nodoVicino(P.x, P.z); URB.parole.set(P.w, P) }
+    for (const [id, Pt] of PUNTI) { const n = aggancia(Pt) ?? URB.nodoVicino(Pt.x, Pt.z); URB.lotti.set(id, { id, tipo: 'strada', x: NODI[n][0], z: NODI[n][1], lx: 20, lz: 20, r: 10, w: 0, h: 0, porta: { p: NODI[n], nodi: [n] } }) }
+    // i cammini degli abitanti, sulla rete che hanno consumato
+    const dijkstra = (daN, aN, cst) => { const dist = new Map(), prev = new Map(), mete = new Set(aN), Hq = []; const pu = (n, d) => { Hq.push([d, n]); let i = Hq.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (Hq[p][0] <= Hq[i][0]) break; [Hq[p], Hq[i]] = [Hq[i], Hq[p]]; i = p } }
+      const po = () => { const t = Hq[0], e = Hq.pop(); if (Hq.length) { Hq[0] = e; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < Hq.length && Hq[l][0] < Hq[m][0]) m = l; if (r < Hq.length && Hq[r][0] < Hq[m][0]) m = r; if (m === i) break; [Hq[m], Hq[i]] = [Hq[i], Hq[m]]; i = m } } return t }
+      for (const n of daN) { dist.set(n, 0); pu(n, 0) }
+      while (Hq.length) { const [d, n] = po(); if (d > dist.get(n)) continue; if (mete.has(n)) { const via = [n]; let k = n; while (prev.has(k)) { k = prev.get(k); via.push(k) } return via.reverse() }
+        for (const m of adj.get(n) ?? []) { const c = cst(n, m); if (!isFinite(c)) continue; const nd = d + c; if (nd < (dist.get(m) ?? Infinity)) { dist.set(m, nd); prev.set(m, n); pu(m, nd) } } }
+      return null }
+    const costoPiedi = (n, m) => { const S0 = URB.lati.get(latoK(n, m)); return S0 ? S0.Lp : Infinity }
+    const lungo = via => { const out = []; for (let k = 1; k < via.length; k++) { const S0 = URB.lati.get(latoK(via[k - 1], via[k])); if (!S0) continue; const p = S0.n === via[k - 1] ? S0.pts : S0.pts.slice().reverse(); out.push(...(out.length ? p.slice(1) : p)) } return out }
+    URB.traNodi = (a, b) => { const via = dijkstra([a], [b], costoPiedi); return via ? lungo(via) : [NODI[b]] }
+    URB.percorso = (A, B) => { const k = A.id + '>' + B.id; if (URB.percorsi.has(k)) return URB.percorsi.get(k); let pts
+      if (A === B) pts = [A.porta.p]; else { const via = dijkstra(A.porta.nodi, B.porta.nodi, costoPiedi); pts = via ? [A.porta.p, ...lungo(via), B.porta.p] : [A.porta.p, B.porta.p] }
+      URB.percorsi.set(k, pts); return pts }
+    URB.relazioni = VIAGGI.filter(V => V.parole).map(V => ({ A: V.A.w, B: V.B.w, via: dijkstra([V.A.n], [V.B.n], costoPiedi) ?? [V.A.n, V.B.n], peso: V.w }))
+    URB.forma = 'viva'; URB.stese = true; URB.pile = true
+    console.log('[viva]', LOT.length, 'luoghi', VIAGGI.length, 'viaggi', URB.strade.length, 'strade', NX + '×' + NZ, Math.round(performance.now() - t0) + 'ms')
+  }
+  if (FORMA_C === 'griglia') cittaGriglia(); else if (FORMA_C === 'muffa') cittaMuffa(); else if (FORMA_C === 'una') cittaUna(); else if (FORMA_C === 'radiale') cittaRadiale(); else if (FORMA_C === 'cervello') cittaCervello(); else cittaViva()
   { const L = URB.lotti.get('piazza'); if (L) PZ.set(L.x, 0, L.z) }
   // ── i disegni resi 3d dal motore: una tavola diventa rilievo, la luce dell'immagine diventa altezza ──────────
   function rilievo(id, w, h, alto) {
@@ -1209,30 +1333,32 @@ vec3 prato9(vec3 base, vec2 p){
   if (URB.pile && URB.suoloLibero) {
     const sciolte = D.punti.filter(p => !meshDi.has(p.id)), PAR = [...URB.parole.values()].map(P => ({ P, r: radiceP(P.w) }))
     const gruppi = new Map()
-    for (const p of sciolte) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0], k = m ? 'w:' + m.P.w : 'q:' + p.q
+    for (const p of sciolte) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0], k = (m ? 'w:' + m.P.w : 'q:' + p.q) + (URB.W ? '@' + Math.round(p.x / 70) + ',' + Math.round(p.y / 70) : '')
       if (!gruppi.has(k)) gruppi.set(k, { k, P: m?.P, q: p.q, ps: [] }); gruppi.get(k).ps.push(p) }
-    const QUANTE = 3, DX = 30, DZ = 36, prese = new Set(), kc = (i, j) => i + ',' + j
-    URB.pileOcc = (x, z) => prese.has(kc(Math.round(x / DX), Math.round(z / DZ)))
-    const libera = (i, j) => { if (prese.has(kc(i, j))) return false; const x = i * DX, z = j * DZ; if (Math.hypot(x - PZ.x, z - PZ.z) < 130) return false; for (const [a, b] of [[0, 0], [-13, -16], [13, -16], [-13, 16], [13, 16], [0, -20], [0, 20]]) if (!URB.suoloLibero(x + a, z + b)) return false; return true }
+    const QUANTE = 3, HC = 40, hash = new Map(), hk = (i, j) => i + ',' + j
+    const vicino = (x, z, d) => { const i = Math.floor(x / HC), j = Math.floor(z / HC); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const Q of hash.get(hk(i + a, j + b)) ?? []) if (Math.hypot(Q.x - x, Q.z - z) < d) return true; return false }
+    URB.pileOcc = (x, z) => vicino(x, z, 24)
+    const libera = (x, z) => { if (vicino(x, z, 36)) return false; if (Math.hypot(x - PZ.x, z - PZ.z) < 130) return false; for (const [a, b] of [[0, 0], [-14, -17], [14, -17], [-14, 17], [14, 17], [0, -21], [0, 21], [-15, 0], [15, 0]]) if (!URB.suoloLibero(x + a, z + b)) return false; return true }
     const gruppiOrd = [...gruppi.values()].sort((a, b) => b.ps.length - a.ps.length)
     for (const G of gruppiOrd) {
       G.ps.sort((a, b) => ((b.img || b.mini ? 1 : 0) - (a.img || a.mini ? 1 : 0)) || (b.g - a.g))
-      const anc = G.P ? URB.nodoXZ(G.P.n) : (() => { const L = URB.lotti.get('sala:' + G.q); return L ? [L.x, L.z] : [PZ.x, PZ.z] })()
-      const i0 = Math.round(anc[0] / DX), j0 = Math.round(anc[1] / DZ)
+      // le tavole stanno dove sono nate (il loro punto nel territorio); senza territorio, attorno alla loro parola
+      const anc = URB.W ? (() => { let x = 0, z = 0; for (const p of G.ps) { const q = URB.W(p.x, p.y); x += q[0]; z += q[1] } return [x / G.ps.length, z / G.ps.length] })() : G.P ? URB.nodoXZ(G.P.n) : (() => { const L = URB.lotti.get('sala:' + G.q); return L ? [L.x, L.z] : [PZ.x, PZ.z] })()
       for (let s = 0; s < G.ps.length; s += QUANTE) { const pila = G.ps.slice(s, s + QUANTE); let posto = null
-        for (let r = 1; r < 160 && !posto; r++) { const cand = []; for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (Math.max(Math.abs(a), Math.abs(b)) === r) cand.push([i0 + a, j0 + b]); cand.sort((p, q) => Math.hypot(p[0] - i0, (p[1] - j0) * 1.2) - Math.hypot(q[0] - i0, (q[1] - j0) * 1.2)); for (const [i, j] of cand) if (libera(i, j)) { posto = [i, j]; break } }
-        if (!posto) continue; prese.add(kc(...posto)); PILE.push({ x: posto[0] * DX, z: posto[1] * DZ, pila, G }) } }
+        for (let k = 0; k < 6000 && !posto; k++) { const a = k * 2.39996, r = 7 * Math.sqrt(k), x = anc[0] + Math.cos(a) * r, z = anc[1] + Math.sin(a) * r; if (libera(x, z)) posto = [x, z] }
+        if (!posto) continue; const h = hashN0(pila[0].id), Q = { x: posto[0], z: posto[1], ry: ((h % 1000) / 1000 - 0.5) * 0.7, pila, G }; PILE.push(Q)
+        const kk = hk(Math.floor(Q.x / HC), Math.floor(Q.z / HC)); if (!hash.has(kk)) hash.set(kk, []); hash.get(kk).push(Q) } }
     // la carta delle pile: una sola geometria ripetuta (spessore secondo quante tavole ha)
     const carta = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0xece6d8, roughness: 0.9 }), PILE.length), mtx = new THREE.Matrix4()
     const W = 24, H = 30
-    PILE.forEach((Q, i) => { Q.h = 0.5 + 0.55 * Q.pila.length; mtx.makeScale(W + 0.8, Q.h, H + 0.8); mtx.setPosition(Q.x, 0, Q.z); carta.setMatrixAt(i, mtx) }); carta.castShadow = true; carta.receiveShadow = true; scena.add(carta)
+    PILE.forEach((Q, i) => { Q.h = 0.5 + 0.55 * Q.pila.length; mtx.compose(new THREE.Vector3(Q.x, 0, Q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Q.ry), new THREE.Vector3(W + 0.8, Q.h, H + 0.8)); carta.setMatrixAt(i, mtx) }); carta.castShadow = true; carta.receiveShadow = true; scena.add(carta)
     // sotto la prima, un paio di fogli storti che sporgono (si vede che è una pila)
-    { const pos = []; for (const Q of PILE) if (Q.pila.length > 1) for (const [rot, dx, dz] of [[0.07, 1.6, -1.2], [-0.05, -1.4, 1.5]]) { const c = Math.cos(rot), s = Math.sin(rot), y = Q.h * 0.55; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { const lx = a * W / 2, lz = b * H / 2; pos.push(Q.x + dx + lx * c + lz * s, y, Q.z + dz - lx * s + lz * c) } }
+    { const pos = []; for (const Q of PILE) if (Q.pila.length > 1) for (const [rot, dx, dz] of [[0.07, 1.6, -1.2], [-0.05, -1.4, 1.5]]) { const c = Math.cos(rot + Q.ry), s = Math.sin(rot + Q.ry), y = Q.h * 0.55; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { const lx = a * W / 2, lz = b * H / 2; pos.push(Q.x + dx + lx * c + lz * s, y, Q.z + dz - lx * s + lz * c) } }
       const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.computeVertexNormals(); scena.add(new THREE.Mesh(gg, new THREE.MeshStandardMaterial({ color: 0xd9d2c2, roughness: 0.9, side: THREE.DoubleSide }))) }
     // la tavola di sopra: l'immagine se c'è, se no il titolo stampato (su poche tele grandi)
     const senzaImm = []
     for (const Q of PILE) { const p = Q.pila[0], y = Q.h + 0.06
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), p.img || p.mini ? tavolaMatDa(p.img ? `img/${p.id}.jpg` : `mini/${p.id}.jpg`) : new THREE.MeshBasicMaterial({ visible: false })); m.rotation.x = -Math.PI / 2; m.position.set(Q.x, y, Q.z)
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), p.img || p.mini ? tavolaMatDa(p.img ? `img/${p.id}.jpg` : `mini/${p.id}.jpg`) : new THREE.MeshBasicMaterial({ visible: false })); m.rotation.set(-Math.PI / 2, Q.ry, 0, 'YXZ'); m.position.set(Q.x, y, Q.z)
       m.userData = { tipo: 'pila', Q }; cliccabili.push(m); scena.add(m); if (!(p.img || p.mini)) senzaImm.push(Q) }
     const CW = 128, CH = 160, PER = 16 * 12
     for (let tt = 0; tt * PER < senzaImm.length; tt++) { const parte = senzaImm.slice(tt * PER, (tt + 1) * PER), cv = document.createElement('canvas'), mz = LEGGERA ? 0.5 : 1; cv.width = 2048 * mz; cv.height = 1920 * mz; const g = cv.getContext('2d'); g.scale(mz, mz)
@@ -1243,7 +1369,7 @@ vec3 prato9(vec3 base, vec2 p){
         for (const w of (p.t || 'senza titolo').split(/\s+/)) { if (g.measureText(riga + ' ' + w).width > CW - 20) { g.fillText(riga, cx + 10, yy); riga = w; yy += 18; if (yy > cy + CH - 30) break } else riga = riga ? riga + ' ' + w : w }
         if (yy <= cy + CH - 30) g.fillText(riga, cx + 10, yy)
         g.fillStyle = 'rgba(22,18,27,.55)'; g.font = '11px JetBrains Mono, monospace'; g.fillText(`giorno ${p.g}${Q.pila.length > 1 ? ' · ' + Q.pila.length + ' tavole' : ''}`, cx + 10, cy + CH - 12)
-        const b = pos.length / 3, y = Q.h + 0.07; pos.push(Q.x - W / 2, y, Q.z + H / 2, Q.x + W / 2, y, Q.z + H / 2, Q.x + W / 2, y, Q.z - H / 2, Q.x - W / 2, y, Q.z - H / 2)
+        const b = pos.length / 3, y = Q.h + 0.07; const c = Math.cos(Q.ry), sn = Math.sin(Q.ry); for (const [a, bb] of [[-W / 2, H / 2], [W / 2, H / 2], [W / 2, -H / 2], [-W / 2, -H / 2]]) pos.push(Q.x + a * c + bb * sn, y, Q.z - a * sn + bb * c)
         const u0 = cx / 2048, u1 = (cx + CW) / 2048, v0 = 1 - (cy + CH) / 1920, v1 = 1 - cy / 1920; uv.push(u0, v0, u1, v0, u1, v1, u0, v1); ind.push(b, b + 1, b + 2, b, b + 2, b + 3) })
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind)
       const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy(); LIBERABILI.add(tx); scena.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx }))) }
