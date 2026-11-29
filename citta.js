@@ -13,7 +13,7 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   const D = await (await fetch('citta.json', { cache: 'no-store' })).json()
   // la regia: le poche manopole con cui il redattore impagina la città. Ogni giro prova qualche variante, la fotografa
   // dall'alto e la fa giudicare agli stessi occhi delle tavole; tiene la migliore (D.regia). ?regia={...} per provare.
-  const REGIA = Object.assign({ scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900 }, D.regia ?? {}, (() => { try { return JSON.parse(new URLSearchParams(location.search).get('regia') ?? '{}') } catch { return {} } })())
+  const REGIA = Object.assign({ maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900 }, D.regia ?? {}, (() => { try { return JSON.parse(new URLSearchParams(location.search).get('regia') ?? '{}') } catch { return {} } })())
   window.__regia = REGIA
   if (D.vita?.popolo?.length) D.abitanti = [...D.abitanti, ...D.vita.popolo] // il popolo: tutti gli abitanti, non solo chi discute in piazza
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -1602,7 +1602,61 @@ vec3 prato9(vec3 base, vec2 p){
     for (const p of D.punti) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0], k = m ? 'w:' + m.P.w : 'q:' + p.q; if (!gruppi.has(k)) gruppi.set(k, { P: m?.P, q: p.q, pila: [] }); gruppi.get(k).pila.push(p) }
     const gruppoDi = new Map(); for (const G of gruppi.values()) { G.pila.sort((a, b) => b.g - a.g); G.G = G; for (const p of G.pila) gruppoDi.set(p.id, G) }
     if (URB.tavPosti) for (const p of D.punti) { const q = URB.tavPosti.get(p.id); if (!q) continue; const T = { x: q.x, z: q.z, ry: q.ry, p, i: TAV.length }; TAV.push(T); const kk = hk(Math.floor(T.x / HC), Math.floor(T.z / HC)); if (!hash.has(kk)) hash.set(kk, []); hash.get(kk).push(T) }
-    for (const C of URB.campi.slice().sort((a, b) => b.ps.length - a.ps.length)) {
+    // ── l'ossatura: una maglia irregolare (come in Townscaper): un reticolo esagonale, i triangoli uniti a caso in
+    // quadrilateri, tutto suddiviso in quadrilateri e rilassato finché ogni cella è quasi un quadrato. Le tavole stanno
+    // nelle celle, girate col lato della loro cella: così si allineano con le vicine senza una griglia rigida. Le regole di
+    // vicinato vengono dalla rete: le tavole della stessa parola stanno attaccate, due parole legate possono toccarsi,
+    // tra due parole che non si conoscono resta sempre una cella vuota (un vialetto). ─────────────────────────────────
+    const maglia = (bx0, bz0, bx1, bz1, S, seme) => { let h = seme >>> 0; const rr = () => ((h = (Math.imul(h, 1664525) + 1013904223) >>> 0) / 4294967296)
+      const H = S * Math.sqrt(3) / 2, nx = Math.ceil((bx1 - bx0) / S) + 2, nz = Math.ceil((bz1 - bz0) / H) + 2, V = [], vk = new Map(), vid = (x, z) => { const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (!vk.has(k)) { vk.set(k, V.length); V.push([x, z]) } return vk.get(k) }
+      const righe = []; for (let j = 0; j < nz; j++) { const r = []; for (let i = 0; i < nx + (j % 2 ? 0 : 0); i++) r.push(vid(bx0 + i * S + (j % 2) * S / 2, bz0 + j * H)); righe.push(r) }
+      const T = []; for (let j = 0; j < nz - 1; j++) { const A = righe[j], B = righe[j + 1]; let a = 0, b = 0; while (a < A.length - 1 || b < B.length - 1) { const pa = a < A.length - 1 ? V[A[a + 1]][0] : Infinity, pb = b < B.length - 1 ? V[B[b + 1]][0] : Infinity; if (pa <= pb) { T.push([A[a], A[a + 1], B[b]]); a++ } else { T.push([A[a], B[b + 1], B[b]]); b++ } } }
+      const ccw = t => { const [a, b, c] = t.map(i => V[i]); return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0 ? t : [t[0], t[2], t[1]] }
+      const tri = T.map(ccw), ek = (a, b) => a < b ? a + ':' + b : b + ':' + a, perE = new Map(); tri.forEach((t, i) => { for (let k = 0; k < 3; k++) { const e = ek(t[k], t[(k + 1) % 3]); if (!perE.has(e)) perE.set(e, []); perE.get(e).push(i) } })
+      const usato = new Uint8Array(tri.length), facce = [], ord = tri.map((_, i) => i).sort(() => rr() - 0.5)
+      for (const i of ord) { if (usato[i]) continue; const t = tri[i], vic = []; for (let k = 0; k < 3; k++) for (const j of perE.get(ek(t[k], t[(k + 1) % 3]))) if (j !== i && !usato[j]) vic.push([j, k])
+        if (vic.length && rr() < 0.85) { const [j, k] = vic[Math.floor(rr() * vic.length)], a = t[k], b = t[(k + 1) % 3], c = t[(k + 2) % 3], d = tri[j].find(x => x !== a && x !== b); facce.push([a, d, b, c]); usato[j] = 1 } else facce.push(t); usato[i] = 1 }
+      const mid = new Map(), mezzo = (a, b) => { const k = ek(a, b); if (!mid.has(k)) { mid.set(k, V.length); V.push([(V[a][0] + V[b][0]) / 2, (V[a][1] + V[b][1]) / 2]) } return mid.get(k) }
+      const Q = []; for (const f of facce) { let cx = 0, cz = 0; for (const i of f) { cx += V[i][0]; cz += V[i][1] } const c = V.length; V.push([cx / f.length, cz / f.length]); const n = f.length; for (let k = 0; k < n; k++) Q.push([f[k], mezzo(f[k], f[(k + 1) % n]), c, mezzo(f[(k + n - 1) % n], f[k])]) }
+      const conta = new Map(); for (const q of Q) for (let k = 0; k < 4; k++) { const e = ek(q[k], q[(k + 1) % 4]); conta.set(e, (conta.get(e) ?? 0) + 1) }
+      const bordo = new Uint8Array(V.length); for (const [e, n] of conta) if (n === 1) for (const i of e.split(':')) bordo[+i] = 1
+      for (let it = 0; it < 24; it++) { const F = new Float32Array(V.length * 2), N = new Float32Array(V.length)
+        for (const q of Q) { let cx = 0, cz = 0; for (const i of q) { cx += V[i][0]; cz += V[i][1] } cx /= 4; cz /= 4; let vx = 0, vz = 0, sz = 0
+          q.forEach((i, k) => { const dx = V[i][0] - cx, dz = V[i][1] - cz, a = -k * Math.PI / 2, c = Math.cos(a), s = Math.sin(a); vx += dx * c - dz * s; vz += dx * s + dz * c; sz += Math.hypot(dx, dz) })
+          const L = Math.hypot(vx, vz) || 1; vx = vx / L * sz / 4; vz = vz / L * sz / 4
+          q.forEach((i, k) => { const a = k * Math.PI / 2, c = Math.cos(a), s = Math.sin(a); F[i * 2] += cx + vx * c - vz * s - V[i][0]; F[i * 2 + 1] += cz + vx * s + vz * c - V[i][1]; N[i]++ }) }
+        for (let i = 0; i < V.length; i++) if (!bordo[i] && N[i]) { V[i][0] += F[i * 2] / N[i] * 0.4; V[i][1] += F[i * 2 + 1] / N[i] * 0.4 } }
+      const celle = Q.map((q, i) => { const P = q.map(k => V[k]); return { i, q, P, x: P.reduce((a, p) => a + p[0], 0) / 4, z: P.reduce((a, p) => a + p[1], 0) / 4, vic: [] } })
+      const perE2 = new Map(); celle.forEach(C => { for (let k = 0; k < 4; k++) { const e = ek(C.q[k], C.q[(k + 1) % 4]); if (!perE2.has(e)) perE2.set(e, []); perE2.get(e).push(C.i) } })
+      for (const L of perE2.values()) if (L.length === 2) { celle[L[0]].vic.push(L[1]); celle[L[1]].vic.push(L[0]) }
+      return celle }
+    if (!URB.tavPosti && REGIA.maglia > 0) {
+      let bx0 = Infinity, bz0 = Infinity, bx1 = -Infinity, bz1 = -Infinity; for (const C of URB.campi) { bx0 = Math.min(bx0, C.x - C.r * 1.6); bz0 = Math.min(bz0, C.z - C.r * 1.6); bx1 = Math.max(bx1, C.x + C.r * 1.6); bz1 = Math.max(bz1, C.z + C.r * 1.6) }
+      const t0 = performance.now(), CEL = maglia(bx0, bz0, bx1, bz1, REGIA.maglia * 2, hashN0(D.nome ?? 'citta') + (D.giorno ?? 0) * 0), libera = CEL.map(C => C.P.every(([x, z]) => URB.suoloLibero(x, z) && !URB.muro?.(x, z)) && URB.suoloLibero(C.x, C.z))
+      const G2 = 120, griglia = new Map(); CEL.forEach(C => { const k = Math.floor(C.x / G2) + ',' + Math.floor(C.z / G2); if (!griglia.has(k)) griglia.set(k, []); griglia.get(k).push(C.i) })
+      const piuVicina = (x, z) => { let b = -1, bd = Infinity; for (let r = 0; r < 12 && b < 0; r++) for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++) for (const i of griglia.get((Math.floor(x / G2) + a) + ',' + (Math.floor(z / G2) + c)) ?? []) { if (!libera[i] || occ[i] >= 0) continue; const d = Math.hypot(CEL[i].x - x, CEL[i].z - z); if (d < bd) { bd = d; b = i } } return b }
+      const occ = new Int32Array(CEL.length).fill(-1), gruppoCella = new Array(CEL.length).fill(null)
+      const legate = (a, b) => a === b || !a || !b || (a.P && b.P && ((a.P.q?.vicini ?? []).includes(b.P.w) || (b.P.q?.vicini ?? []).includes(a.P.w)))
+      const puo = (i, G) => libera[i] && occ[i] < 0 && CEL[i].vic.every(j => occ[j] < 0 || legate(gruppoCella[j], G))
+      // ogni campo cresce a macchia d'olio dalla cella più vicina al suo centro, una parola alla volta
+      for (const Cm of URB.campi.slice().sort((a, b) => b.ps.length - a.ps.length)) {
+        const perG = new Map(); for (const p of Cm.ps) { const G = gruppoDi.get(p.id); if (!perG.has(G)) perG.set(G, []); perG.get(G).push(p) }
+        let seme = piuVicina(Cm.x, Cm.z)
+        for (const [G, ps] of [...perG].sort((a, b) => b[1].length - a[1].length)) { ps.sort((a, b) => (b.i ?? 0) - (a.i ?? 0)); let fronte = [], visti = new Set(), messi = 0
+          const parti = s0 => { if (s0 < 0) return; fronte = [s0]; visti = new Set([s0]) }
+          parti(seme >= 0 && puo(seme, G) ? seme : piuVicina(Cm.x, Cm.z))
+          for (const p of ps) { let cella = -1
+            while (fronte.length && cella < 0) { fronte.sort((a, b) => Math.hypot(CEL[b].x - Cm.x, CEL[b].z - Cm.z) - Math.hypot(CEL[a].x - Cm.x, CEL[a].z - Cm.z)); const i = fronte.pop(); if (puo(i, G)) cella = i; for (const j of CEL[i].vic) if (!visti.has(j) && libera[j]) { visti.add(j); fronte.push(j) } }
+            if (cella < 0) { const s1 = piuVicina(Cm.x + (Math.random() - 0.5) * Cm.r, Cm.z + (Math.random() - 0.5) * Cm.r); if (s1 < 0 || !puo(s1, G)) continue; cella = s1; parti(s1); fronte.pop() }
+            occ[cella] = TAV.length; gruppoCella[cella] = G; messi++
+            const C = CEL[cella], [p0, p1, p2, p3] = C.P, ex = (p1[0] - p0[0] + p2[0] - p3[0]) / 2, ez = (p1[1] - p0[1] + p2[1] - p3[1]) / 2, fx = (p3[0] - p0[0] + p2[0] - p1[0]) / 2, fz = (p3[1] - p0[1] + p2[1] - p1[1]) / 2
+            const la = Math.hypot(ex, ez), lb = Math.hypot(fx, fz), ruota = lb > la * 1.05, w0 = ruota ? lb : la, h0 = ruota ? la : lb, dir = ruota ? [fx, fz] : [ex, ez], s = Math.min(w0 / 20, h0 / 25) * 0.84
+            const T = { x: C.x, z: C.z, ry: Math.atan2(-dir[1], dir[0]), w: 20 * s, h: 25 * s, p, i: TAV.length, cellaM: cella }; TAV.push(T); const kk = hk(Math.floor(T.x / HC), Math.floor(T.z / HC)); if (!hash.has(kk)) hash.set(kk, []); hash.get(kk).push(T) }
+          seme = fronte.length ? fronte[fronte.length - 1] : seme } }
+      URB.celle = CEL; URB.cellaOcc = occ
+      console.log('[maglia]', CEL.length, 'celle', TAV.length, 'tavole', Math.round(performance.now() - t0) + 'ms')
+    }
+    if (!URB.celle) for (const C of URB.campi.slice().sort((a, b) => b.ps.length - a.ps.length)) {
       const hc = hashN0(String(C.ps[0].id)), ry = ((hc % 1000) / 1000 - 0.5) * REGIA.storto, c = Math.cos(ry), s = Math.sin(ry)
       const ps = C.ps.slice().sort((a, b) => (b.i ?? 0) - (a.i ?? 0) || b.g - a.g); let k = 0
       for (const p of ps) { let posto = null
@@ -1616,7 +1670,7 @@ vec3 prato9(vec3 base, vec2 p){
     for (let a = 0; a * PER < TAV.length; a++) { const parte = TAV.slice(a * PER, (a + 1) * PER), cv = document.createElement('canvas'); cv.width = AW; cv.height = AH; const g = cv.getContext('2d'); g.fillStyle = '#f2ece0'; g.fillRect(0, 0, AW, AH)
       const pos = [], uv = [], ind = []
       parte.forEach((T, j) => { const cx = (j % COLS) * CWc, cy = Math.floor(j / COLS) * CHc; T.tela = a; T.cella = [cx, cy]; cartolina(g, T.p, cx + 1, cy + 1, CWc - 2, CHc - 2)
-        const b = pos.length / 3, c = Math.cos(T.ry), s = Math.sin(T.ry), y = 0.3; for (const [u, v] of [[-TW / 2, TH / 2], [TW / 2, TH / 2], [TW / 2, -TH / 2], [-TW / 2, -TH / 2]]) pos.push(T.x + u * c + v * s, y, T.z - u * s + v * c)
+        const b = pos.length / 3, c = Math.cos(T.ry), s = Math.sin(T.ry), y = 0.3; const tw = T.w ?? TW, th = T.h ?? TH; for (const [u, v] of [[-tw / 2, th / 2], [tw / 2, th / 2], [tw / 2, -th / 2], [-tw / 2, -th / 2]]) pos.push(T.x + u * c + v * s, y, T.z - u * s + v * c)
         const u0 = (cx + 1) / AW, u1 = (cx + CWc - 1) / AW, v0 = 1 - (cy + CHc - 1) / AH, v1 = 1 - (cy + 1) / AH; uv.push(u0, v0, u1, v0, u1, v1, u0, v1); ind.push(b, b + 1, b + 2, b, b + 2, b + 3) })
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind)
       const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy()
@@ -1638,7 +1692,7 @@ vec3 prato9(vec3 base, vec2 p){
       qui.sort((a, b) => a[0] - b[0]); const tieni = new Set(qui.slice(0, LEGGERA ? 60 : 160).map(a => a[1]))
       for (const T of [...VICINE.keys()]) if (!tieni.has(T)) via(T)
       for (const T of tieni) { if (VICINE.has(T)) continue
-        const mat = new THREE.MeshBasicMaterial({ visible: false }), m = new THREE.Mesh(new THREE.PlaneGeometry(TW, TH), mat); m.rotation.set(-Math.PI / 2, T.ry, 0, 'YXZ'); m.position.set(T.x, 0.36, T.z); m.userData = { tipo: 'tav', T }
+        const mat = new THREE.MeshBasicMaterial({ visible: false }), m = new THREE.Mesh(new THREE.PlaneGeometry(T.w ?? TW, T.h ?? TH), mat); m.rotation.set(-Math.PI / 2, T.ry, 0, 'YXZ'); m.position.set(T.x, 0.36, T.z); m.userData = { tipo: 'tav', T }
         if (T.p.img || T.p.mini) carica2.load(T.p.img ? `img/${T.p.id}.jpg` : `mini/${T.p.id}.jpg`, t => { if (!VICINE.has(T)) { t.dispose(); return } t.encoding = THREE.sRGBEncoding; t.anisotropy = R.capabilities.getMaxAnisotropy(); mat.map = t; mat.visible = true; mat.needsUpdate = true })
         else { mat.map = titoloTx(T.p); mat.visible = true }
         VICINE.set(T, m); scena.add(m); cliccabili.push(m) } }
@@ -1682,7 +1736,8 @@ vec3 prato9(vec3 base, vec2 p){
     // città (prato, strade, sotto le tavole). Ogni gesto resta: con i giorni il colore si allarga un poco e sbiadisce, e i
     // gesti nuovi si posano sopra i vecchi. Col tempo il pavimento diventa quasi tutto colorato.
     const smin = (ds, k) => { let s = 0; for (const d of ds) s += Math.exp(-d / k); return -k * Math.log(s || 1e-9) }
-    const dRett = (x, z, T) => { const c = Math.cos(T.ry), s = Math.sin(T.ry), dx = x - T.x, dz = z - T.z, u = Math.abs(dx * c - dz * s) - 10, v = Math.abs(dx * s + dz * c) - 12.5; return Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0) }
+    const dPoli = (x, z, P) => { let d = Infinity, dentro = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [ax, az] = P[j], [bx, bz] = P[i], ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); d = Math.min(d, Math.hypot(x - ax - ex * t, z - az - ez * t)); if ((az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * ex) dentro = !dentro } return dentro ? -d : d }
+    const dRett = (x, z, T) => { if (T.cellaM != null && URB.celle) return dPoli(x, z, URB.celle[T.cellaM].P); const c = Math.cos(T.ry), s = Math.sin(T.ry), dx = x - T.x, dz = z - T.z, u = Math.abs(dx * c - dz * s) - (T.w ?? 20) / 2, v = Math.abs(dx * s + dz * c) - (T.h ?? 25) / 2; return Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0) }
     const rumore = (() => { const P = Array.from({ length: 512 }, (_, i) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1); const f = (x, y) => P[((x & 31) + (y & 15) * 32) & 511]; return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, s = t => t * t * (3 - 2 * t); return (f(xi, yi) * (1 - s(u)) + f(xi + 1, yi) * s(u)) * (1 - s(v)) + (f(xi, yi + 1) * (1 - s(u)) + f(xi + 1, yi + 1) * s(u)) * s(v) } })()
     const forma = (seme, x0, z0, scala, parola, preferisci) => { let h = hashN0(seme); const rr = () => ((h = (Math.imul(h, 1664525) + 1013904223) >>> 0) / 4294967296), tipo = preferisci ?? rr()
       if (tipo < 0.42 && URB.tavVicine) { const radice = parola ? radiceP(parola) : null, vic = URB.tavVicine(x0, z0, 220 * scala), giuste = radice ? vic.filter(T => (T.p.t ?? '').toLowerCase().includes(radice)) : []
