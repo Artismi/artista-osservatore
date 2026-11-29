@@ -1212,33 +1212,62 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       const anello = new THREE.Mesh(new THREE.RingGeometry(9 + imp * 4, 9.8 + imp * 4, 48), new THREE.MeshBasicMaterial({ color: 0xf1ece2, transparent: true, opacity: 0.5, depthWrite: false })); anello.rotation.x = -Math.PI / 2; anello.position.set(x, 0.25, z); if (URB.forma !== 'viva') scena.add(anello)
       sc.userData = { tipo: 'parola', P }; cliccabili.push(sc); P.mesh = sc; P.base = new THREE.Vector3(x, 0, z)
     })
-    // la rete dei concetti, disegnata sopra la mappa come un grafico vettoriale: un filo d'inchiostro per ogni legame tra
-    // due parole (più spesso se il legame pesa), un riquadro su ogni parola, il nome che si legge da lontano per i concetti
-    // principali e da vicino per gli altri. Lo spessore resta lo stesso a ogni distanza: la rete si legge sempre.
+    // ── lo strato dei concetti: la rete delle parole non sta per terra a tagliare le strade, galleggia sopra la città come un
+    // secondo piano (un database vettoriale: griglia luminosa, riquadri, archi). Ogni parola sta sopra il suo posto in città,
+    // legata giù da un filo tratteggiato; i concetti principali stanno più in alto. Da lontano si vede la rete (e solo i legami
+    // più forti), avvicinandosi la rete si dissolve e resta la città. Cliccando un concetto si accendono i suoi legami e,
+    // per terra, le tavole che lo nominano.
     if (URB.forma === 'viva') {
-      const pesoMax = Math.max(1e-6, ...lista.map(P => P.peso)), rango = new Map(lista.map((P, i) => [P.w, i])), PRIMI = Math.max(6, Math.round(lista.length * 0.18))
-      const pos = [], lato = [], dir = [], larg = [], alfa = [], uniformi = { uWpp: { value: 1 }, uCol: { value: new THREE.Color(0x1c1626) } }
-      const filo = (a, b, w, al) => { const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, nx = -dz / L, nz = dx / L, mx = (a[0] + b[0]) / 2 - nz * L * 0.06, mz = (a[1] + b[1]) / 2 + nx * L * 0.06, P = []
-        for (let i = 0; i <= 16; i++) { const t = i / 16; P.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * mx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * mz + t * t * b[1]]) }
-        for (let i = 0; i < P.length - 1; i++) { const p0 = P[i], p1 = P[i + 1], ex = p1[0] - p0[0], ez = p1[1] - p0[1], l = Math.hypot(ex, ez) || 1, ux = -ez / l, uz = ex / l
-          for (const [q, s] of [[p0, -1], [p0, 1], [p1, -1], [p0, 1], [p1, 1], [p1, -1]]) { pos.push(q[0], 0.9, q[1]); lato.push(s); dir.push(ux, uz); larg.push(w); alfa.push(al) } } }
-      const visti = new Set()
-      for (const P of lista) { const A = URB.parole.get(P.w); if (!A) continue; for (const v of P.vicini ?? []) { const B = URB.parole.get(v); if (!B) continue; const k = [P.w, v].sort().join('|'); if (visti.has(k)) continue; visti.add(k)
-        const ra = rango.get(P.w), rb = rango.get(v) ?? 99, prin = ra < PRIMI && rb < PRIMI; filo([A.x, A.z], [B.x, B.z], prin ? 3.2 : ra < PRIMI || rb < PRIMI ? 2 : 1.2, prin ? 0.85 : 0.5) } }
-      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('lato', new THREE.Float32BufferAttribute(lato, 1)); geo.setAttribute('dir', new THREE.Float32BufferAttribute(dir, 2)); geo.setAttribute('larg', new THREE.Float32BufferAttribute(larg, 1)); geo.setAttribute('alfa', new THREE.Float32BufferAttribute(alfa, 1))
-      const mat = new THREE.ShaderMaterial({ uniforms: uniformi, transparent: true, depthWrite: false,
-        vertexShader: 'attribute float lato; attribute vec2 dir; attribute float larg; attribute float alfa; uniform float uWpp; varying float vA; void main(){ vA = alfa; vec3 p = position + vec3(dir.x, 0., dir.y) * lato * larg * uWpp * .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }',
-        fragmentShader: 'uniform vec3 uCol; varying float vA; void main(){ gl_FragColor = vec4(uCol, vA); }' })
-      const rete = new THREE.Mesh(geo, mat); rete.renderOrder = 6; rete.frustumCulled = false; scena.add(rete)
-      // i riquadri sulle parole (come in un database vettoriale), di dimensione costante sullo schermo
-      const riq = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); g.strokeStyle = '#1c1626'; g.lineWidth = 6; g.strokeRect(6, 6, 52, 52); g.fillStyle = 'rgba(242,236,224,.9)'; g.fillRect(9, 9, 46, 46); g.fillStyle = '#1c1626'; g.beginPath(); g.arc(32, 32, 7, 0, 7); g.fill(); const t = new THREE.CanvasTexture(cv); return t })()
-      for (const [quali, px] of [[lista.slice(0, PRIMI), 15], [lista.slice(PRIMI), 9]]) { const pp = []; for (const P of quali) { const U = URB.parole.get(P.w); if (U) pp.push(U.x, 1, U.z) } const gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3))
-        const pt = new THREE.Points(gp, new THREE.PointsMaterial({ map: riq, size: px, sizeAttenuation: false, transparent: true, depthWrite: false })); pt.renderOrder = 7; scena.add(pt) }
-      // i nomi: i concetti principali si leggono da ovunque, gli altri avvicinandosi
-      lista.forEach((P, i) => { const U = URB.parole.get(P.w); if (!U) return; const prin = i < PRIMI, imp = 1 - i / lista.length
-        const e = etichetta(`<div class="t" style="font:${prin ? 600 : 500} ${prin ? 15 + Math.round(imp * 5) : 11}px Inter,sans-serif;color:#1c1626;text-shadow:0 0 4px #f2ece0,0 0 2px #f2ece0;letter-spacing:.02em">${esc(P.w)}</div>`, new THREE.Vector3(U.x, 2, U.z), prin ? 1e6 : 1500 + imp * 2500, 'parola-rete')
-        e.el.style.transform = 'translateY(-8px)' })
-      URB.aggiornaGrafo = () => { uniformi.uWpp.value = (cam.top - cam.bottom) / cam.zoom / Math.max(1, R.domElement.clientHeight) }
+      const H0 = 300, PRIMI = Math.max(6, Math.round(lista.length * 0.18)), NODI_C = [], idx = new Map()
+      lista.forEach((P, i) => { const U = URB.parole.get(P.w); if (!U) return; const imp = 1 - i / lista.length; idx.set(P.w, NODI_C.length); NODI_C.push({ P, U, i, imp, prin: i < PRIMI, p: new THREE.Vector3(U.x, H0 + 170 * imp ** 1.6, U.z), tav: D.punti.filter(p => (p.t ?? '').toLowerCase().includes(radiceP(P.w))) }) })
+      const U_ = { uWpp: { value: 1 }, uA: { value: 1 }, uFuoco: { value: -1 } }
+      // gli archi: ogni legame sale da una parola e scende sull'altra (l'arco toglie gli incroci all'occhio); prima i più forti
+      const archi = [], vist = new Set()
+      for (const N of NODI_C) for (const v of N.P.vicini ?? []) { const j = idx.get(v); if (j == null) continue; const M = NODI_C[j], k = [N.P.w, v].sort().join('|'); if (vist.has(k)) continue; vist.add(k); archi.push({ A: N, B: M, forza: N.imp + M.imp }) }
+      archi.sort((a, b) => b.forza - a.forza); { const pa = NODI_C.map((_, i) => i), su = i => pa[i] === i ? i : (pa[i] = su(pa[i])); for (const E of archi) { const a = su(idx.get(E.A.P.w)), b = su(idx.get(E.B.P.w)); E.ossatura = a !== b; if (a !== b) pa[a] = b } }
+      const nastri = (larghezza, colore, alfa0) => { const pos = [], lato = [], dir = [], larg = [], liv = [], ab = []
+        for (const E of archi) { const a = E.A.p, b = E.B.p, L = Math.hypot(b.x - a.x, b.z - a.z), mid = new THREE.Vector3((a.x + b.x) / 2, Math.max(a.y, b.y) + L * 0.22, (a.z + b.z) / 2), P = new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(28)
+          const w = larghezza * (E.A.prin && E.B.prin ? 1.6 : E.A.prin || E.B.prin ? 1.15 : 0.8), lv = E.ossatura ? (E.A.prin || E.B.prin ? 0 : 1) : 2 // 0 si vede da lontano, 1 a metà, 2 solo da vicino
+          for (let i = 0; i < P.length - 1; i++) { const p0 = P[i], p1 = P[i + 1], ex = p1.x - p0.x, ez = p1.z - p0.z, l = Math.hypot(ex, ez) || 1, ux = -ez / l, uz = ex / l
+            for (const [q, s] of [[p0, -1], [p0, 1], [p1, -1], [p0, 1], [p1, 1], [p1, -1]]) { pos.push(q.x, q.y, q.z); lato.push(s); dir.push(ux, uz); larg.push(w); liv.push(lv); ab.push(idx.get(E.A.P.w), idx.get(E.B.P.w)) } } }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('lato', new THREE.Float32BufferAttribute(lato, 1)); g.setAttribute('dir', new THREE.Float32BufferAttribute(dir, 2)); g.setAttribute('larg', new THREE.Float32BufferAttribute(larg, 1)); g.setAttribute('liv', new THREE.Float32BufferAttribute(liv, 1)); g.setAttribute('ab', new THREE.Float32BufferAttribute(ab, 2))
+        const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U_, uCol: { value: new THREE.Color(colore) }, uA0: { value: alfa0 } }, transparent: true, depthWrite: false, depthTest: false,
+          vertexShader: `attribute float lato; attribute vec2 dir; attribute float larg; attribute float liv; attribute vec2 ab; uniform float uWpp; uniform float uA; uniform float uFuoco; varying float vA;
+            void main(){ float soglia = uA > .75 ? 0. : uA > .4 ? 1. : 2.; float vis = liv <= soglia ? 1. : 0.;
+              float f = uFuoco < 0. ? 1. : (abs(ab.x - uFuoco) < .5 || abs(ab.y - uFuoco) < .5 ? 1.8 : .12); if (uFuoco >= 0. && f > 1.) vis = 1.;
+              vA = vis * min(1., f); vec3 p = position + vec3(dir.x, 0., dir.y) * lato * larg * max(1., f * .8) * uWpp * .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
+          fragmentShader: 'uniform vec3 uCol; uniform float uA0; uniform float uA; varying float vA; void main(){ if (vA < .01) discard; gl_FragColor = vec4(uCol, uA0 * uA * vA); }' }))
+        m.frustumCulled = false; return m }
+      const alone = nastri(4.5, 0x05080c, 0.55), luce = nastri(1.6, 0x8ff3ff, 0.95); alone.renderOrder = 20; luce.renderOrder = 21; scena.add(alone); scena.add(luce)
+      // i fili tratteggiati che legano ogni parola al suo posto in città
+      const fp = []; for (const N of NODI_C) fp.push(N.p.x, N.p.y, N.p.z, N.U.x, 0.5, N.U.z)
+      const gf = new THREE.BufferGeometry(); gf.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3)); const fili = new THREE.LineSegments(gf, new THREE.LineDashedMaterial({ color: 0x8ff3ff, dashSize: 6, gapSize: 7, transparent: true, opacity: 0.45, depthWrite: false })); fili.computeLineDistances(); fili.renderOrder = 19; scena.add(fili)
+      // i riquadri (un mirino in un quadrato) e la griglia del piano, appena accennata
+      const mirino = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); g.fillStyle = 'rgba(5,8,12,.75)'; g.fillRect(8, 8, 48, 48); g.strokeStyle = '#8ff3ff'; g.lineWidth = 3; g.strokeRect(10, 10, 44, 44); g.beginPath(); g.moveTo(32, 18); g.lineTo(32, 46); g.moveTo(18, 32); g.lineTo(46, 32); g.stroke(); return new THREE.CanvasTexture(cv) })()
+      const punti = []; for (const [quali, px] of [[NODI_C.filter(N => N.prin), 16], [NODI_C.filter(N => !N.prin), 9]]) { const pp = []; for (const N of quali) pp.push(N.p.x, N.p.y, N.p.z); const gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); const pt = new THREE.Points(gp, new THREE.PointsMaterial({ map: mirino, size: px, sizeAttenuation: false, transparent: true, depthWrite: false, depthTest: false })); pt.renderOrder = 22; scena.add(pt); punti.push(pt) }
+      let gx0 = Infinity, gx1 = -Infinity, gz0 = Infinity, gz1 = -Infinity; for (const N of NODI_C) { gx0 = Math.min(gx0, N.p.x); gx1 = Math.max(gx1, N.p.x); gz0 = Math.min(gz0, N.p.z); gz1 = Math.max(gz1, N.p.z) }
+      const GM = 400, griglia = new THREE.Mesh(new THREE.PlaneGeometry(gx1 - gx0 + GM * 2, gz1 - gz0 + GM * 2), new THREE.ShaderMaterial({ uniforms: { uA: U_.uA }, transparent: true, depthWrite: false, depthTest: false,
+        vertexShader: 'varying vec2 vP; varying vec2 vU; void main(){ vU = uv; vP = (modelMatrix * vec4(position,1.)).xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+        fragmentShader: 'uniform float uA; varying vec2 vP; varying vec2 vU; void main(){ vec2 g = abs(fract(vP / 160.) - .5); float l = 1. - smoothstep(.0, .012, min(g.x, g.y) - .488); float bordo = smoothstep(0., .12, min(min(vU.x, 1.-vU.x), min(vU.y, 1.-vU.y))); gl_FragColor = vec4(vec3(.56,.95,1.), l * .16 * bordo * uA); }' }))
+      griglia.rotation.x = -Math.PI / 2; griglia.position.set((gx0 + gx1) / 2, H0 - 10, (gz0 + gz1) / 2); griglia.renderOrder = 18; scena.add(griglia)
+      // i nomi: maiuscoletto monospazio su una targhetta scura, i principali con il numero delle tavole
+      const nomi = NODI_C.map((N, k) => { const e = etichetta(`<div style="font:${N.prin ? 600 : 500} ${N.prin ? 13 : 10}px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#bff8ff;background:rgba(5,8,12,.78);border:1px solid rgba(143,243,255,.45);padding:${N.prin ? '3px 7px' : '2px 5px'};white-space:nowrap;cursor:pointer">${esc(N.P.w)}${N.prin ? `<span style="opacity:.55;font-weight:400"> · ${N.tav.length}</span>` : ''}</div>`, N.p, 0, 'concetto')
+        e.el.style.pointerEvents = 'auto'; e.el.onclick = ev => { ev.stopPropagation(); fuoco(k) }; return { e, N } })
+      // il fuoco: un concetto e i suoi legami accesi, le sue tavole segnate per terra
+      let segni = null
+      const fuoco = k => { U_.uFuoco.value = k; if (segni) { scena.remove(segni); segni.geometry.dispose(); segni = null } if (k < 0) return
+        const N = NODI_C[k], T = (URB.tavVicine ? URB.tavVicine(N.U.x, N.U.z, 1e5) : []).filter(T => N.tav.includes(T.p)), cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); g.strokeStyle = '#8ff3ff'; g.lineWidth = 6; g.strokeRect(3, 3, 58, 58)
+        segni = new THREE.InstancedMesh(new THREE.PlaneGeometry(24, 29), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }), Math.max(1, T.length)); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion()
+        T.forEach((t, i) => { q.setFromEuler(new THREE.Euler(-Math.PI / 2, t.ry, 0, 'YXZ')); m4.compose(new THREE.Vector3(t.x, 0.42, t.z), q, new THREE.Vector3(1, 1, 1)); segni.setMatrixAt(i, m4) }); segni.count = T.length; segni.renderOrder = 5; scena.add(segni)
+        scheda(schedaParola(N.P)) }
+      URB.fuocoVia = () => fuoco(-1)
+      // quando si vede lo strato: da sé (si dissolve avvicinandosi), sempre, o mai — col bottone
+      let modo = 'da sé'; const bt = document.createElement('button'); bt.style.cssText = "position:fixed;left:50%;bottom:44px;transform:translateX(130px);height:38px;padding:0 12px;border:1px solid rgba(143,243,255,.5);background:rgba(5,8,12,.8);color:#bff8ff;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;z-index:6"
+      const scrivi = () => { bt.textContent = 'concetti: ' + modo }; scrivi(); bt.onclick = () => { modo = modo === 'da sé' ? 'sempre' : modo === 'sempre' ? 'spenti' : 'da sé'; scrivi() }; document.body.appendChild(bt)
+      URB.aggiornaGrafo = () => { U_.uWpp.value = (cam.top - cam.bottom) / cam.zoom / Math.max(1, R.domElement.clientHeight)
+        const a = modo === 'sempre' ? 1 : modo === 'spenti' ? 0 : Math.max(0, Math.min(1, (O.dist - 380) / 700)); U_.uA.value = a
+        alone.visible = luce.visible = fili.visible = griglia.visible = a > 0.02; for (const pt of punti) { pt.visible = a > 0.02; pt.material.opacity = a } fili.material.opacity = 0.45 * a
+        for (const { e, N } of nomi) e.lontano = a < 0.25 ? 0 : N.prin ? 1e6 : a > 0.75 && U_.uFuoco.value < 0 ? 0 : 1e6 }
     }
     // i nomi dei viali: la parola che pesa di più nel quartiere
     if (URB.nomiViali) for (const [k, w] of URB.nomiViali) { const sv = URB.strade.find(s => s.tipo === 'viale' && URB.parole.get(w)?.viale === s); if (!sv) continue; const q = sv.pts[1], a = sv.pts[0]; etichetta(`<div class="s" style="font-style:italic;opacity:.85">viale «${esc(w)}»</div>`, new THREE.Vector3((a[0] * 0.3 + q[0] * 0.7), 3, (a[1] * 0.3 + q[1] * 0.7)), 1400) }
@@ -1867,7 +1896,7 @@ vec3 prato9(vec3 base, vec2 p){
     if (tira?.mosso > 6) return
     mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, cam)
     const hit = ray.intersectObjects(cliccabili, false)[0], o = hit?.object
-    if (!o) { if (URB.gestoA) { const q = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), q)) { const G = URB.gestoA(q.x, q.z); if (G) { const d = G.d, c = G.c; scheda(`<div class="meta">per terra · giorno ${G.g}${d.strumento ? ' · ' + esc(d.strumento) : ''}</div><h2>${esc(d.parola ? '«' + d.parola + '»' : c.traccia ? c.traccia.tipo : 'un gesto')}</h2><p>${esc(d.gesto ?? '')}</p><p style="opacity:.6">${esc(nomeDi(c.chi) ?? '')}</p>`) } } } return }
+    if (!o) { URB.fuocoVia?.(); if (URB.gestoA) { const q = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), q)) { const G = URB.gestoA(q.x, q.z); if (G) { const d = G.d, c = G.c; scheda(`<div class="meta">per terra · giorno ${G.g}${d.strumento ? ' · ' + esc(d.strumento) : ''}</div><h2>${esc(d.parola ? '«' + d.parola + '»' : c.traccia ? c.traccia.tipo : 'un gesto')}</h2><p>${esc(d.gesto ?? '')}</p><p style="opacity:.6">${esc(nomeDi(c.chi) ?? '')}</p>`) } } } return }
     const u = o.userData
     if (u.tipo === 'campo') { const T = u.lista[Math.floor(hit.faceIndex / 2)]; if (T) URB.sfogliaT(T); return }
     if (u.tipo === 'tav') { URB.sfogliaT(u.T); return }
@@ -2008,7 +2037,7 @@ vec3 prato9(vec3 base, vec2 p){
       let vis = Math.abs(v3.z) < 1 && d < e.lontano && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1
       if (vis) { const x = (v3.x * 0.5 + 0.5) * innerWidth, y = (-v3.y * 0.5 + 0.5) * innerHeight, w = e.el.offsetWidth || 160, h = e.el.offsetHeight || 34, r = [x - w / 2, y - h, x + w / 2, y]; if (r[0] < 270 || occ.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) vis = false; else { occ.push(r); e.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)` } }
       e.el.style.opacity = vis ? String(Math.min(1, (e.lontano - d) / (e.lontano * 0.3))) : '0'
-      e.el.style.pointerEvents = vis && e.el.classList.contains('sala') ? 'auto' : 'none'
+      e.el.style.pointerEvents = vis && (e.el.classList.contains('sala') || e.el.classList.contains('concetto')) ? 'auto' : 'none'
     }
     requestAnimationFrame(giro2)
   }
