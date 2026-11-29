@@ -1221,6 +1221,22 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       const H0 = 300, PRIMI = Math.max(6, Math.round(lista.length * 0.18)), NODI_C = [], idx = new Map()
       lista.forEach((P, i) => { const U = URB.parole.get(P.w); if (!U) return; const imp = 1 - i / lista.length; idx.set(P.w, NODI_C.length); NODI_C.push({ P, U, i, imp, prin: i < PRIMI, p: new THREE.Vector3(U.x, H0 + 170 * imp ** 1.6, U.z), tav: D.punti.filter(p => (p.t ?? '').toLowerCase().includes(radiceP(P.w))) }) })
       const U_ = { uWpp: { value: 1 }, uA: { value: 1 }, uFuoco: { value: -1 } }
+      // sul piano alto i concetti si dispongono per affinità, non per dove stanno in città: i legati si avvicinano, tutti si
+      // scostano, ognuno resta un poco tirato verso il suo posto. Poi le famiglie (comunità di parole legate) si raccolgono
+      // e ciascuna ha un alone e il nome della sua parola più forte. I fili tratteggiati scendono al posto vero in città.
+      { const cx = NODI_C.reduce((a, N) => a + N.U.x, 0) / NODI_C.length, cz = NODI_C.reduce((a, N) => a + N.U.z, 0) / NODI_C.length, Rm = Math.max(...NODI_C.map(N => Math.hypot(N.U.x - cx, N.U.z - cz))) || 1
+        const Q = NODI_C.map(N => ({ x: N.U.x, z: N.U.z, ax: N.U.x, az: N.U.z })), lega = []
+        for (const N of NODI_C) for (const v of N.P.vicini ?? []) { const j = idx.get(v); if (j != null) lega.push([idx.get(N.P.w), j]) }
+        const RIP = Math.max(90, Rm * 0.16), MOLLA = Math.max(120, Rm * 0.22)
+        for (let it = 0; it < 300; it++) { const f = 1 - it / 340
+          for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const A = Q[i], B = Q[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 0.1; if (d < RIP * 2) { const k = (RIP * 2 - d) / d * 0.04 * f; A.x -= dx * k; A.z -= dz * k; B.x += dx * k; B.z += dz * k } }
+          for (const [i, j] of lega) { const A = Q[i], B = Q[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz) || 0.1, k = (d - MOLLA) / d * 0.03 * f; A.x += dx * k; A.z += dz * k; B.x -= dx * k; B.z -= dz * k }
+          for (const A of Q) { A.x += (A.ax - A.x) * 0.006 + (cx - A.x) * 0.002; A.z += (A.az - A.z) * 0.006 + (cz - A.z) * 0.002 } }
+        NODI_C.forEach((N, i) => { N.p.x = Q[i].x; N.p.z = Q[i].z })
+        // le famiglie: propagazione delle etichette sui legami
+        const fam = NODI_C.map((_, i) => i), vic = NODI_C.map(() => []); for (const [i, j] of lega) { vic[i].push(j); vic[j].push(i) }
+        for (let it = 0; it < 12; it++) for (const i of NODI_C.map((_, i) => i).sort((a, b) => ((a * 7919 + it * 31) % 97) - ((b * 7919 + it * 31) % 97))) { const c = new Map(); for (const j of vic[i]) c.set(fam[j], (c.get(fam[j]) ?? 0) + 1 + NODI_C[j].imp); let b = fam[i], bv = -1; for (const [k, v] of c) if (v > bv || (v === bv && k < b)) { bv = v; b = k } fam[i] = b }
+        URB.famiglie = new Map(); NODI_C.forEach((N, i) => { N.fam = fam[i]; if (!URB.famiglie.has(fam[i])) URB.famiglie.set(fam[i], []); URB.famiglie.get(fam[i]).push(N) }) }
       // gli archi: ogni legame sale da una parola e scende sull'altra (l'arco toglie gli incroci all'occhio); prima i più forti
       const archi = [], vist = new Set()
       for (const N of NODI_C) for (const v of N.P.vicini ?? []) { const j = idx.get(v); if (j == null) continue; const M = NODI_C[j], k = [N.P.w, v].sort().join('|'); if (vist.has(k)) continue; vist.add(k); archi.push({ A: N, B: M, forza: N.imp + M.imp }) }
@@ -1250,6 +1266,11 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
         vertexShader: 'varying vec2 vP; varying vec2 vU; void main(){ vU = uv; vP = (modelMatrix * vec4(position,1.)).xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
         fragmentShader: 'uniform float uA; varying vec2 vP; varying vec2 vU; void main(){ vec2 g = abs(fract(vP / 160.) - .5); float l = 1. - smoothstep(.0, .012, min(g.x, g.y) - .488); float bordo = smoothstep(0., .12, min(min(vU.x, 1.-vU.x), min(vU.y, 1.-vU.y))); gl_FragColor = vec4(vec3(.56,.95,1.), l * .16 * bordo * uA); }' }))
       griglia.rotation.x = -Math.PI / 2; griglia.position.set((gx0 + gx1) / 2, H0 - 10, (gz0 + gz1) / 2); griglia.renderOrder = 18; scena.add(griglia)
+      // gli aloni delle famiglie: una macchia morbida sotto ogni gruppo, e il nome della famiglia (la sua parola più forte)
+      const aloni = []; { const cvA = document.createElement('canvas'); cvA.width = cvA.height = 128; const gA = cvA.getContext('2d'), gr = gA.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(143,243,255,.22)'); gr.addColorStop(0.7, 'rgba(143,243,255,.08)'); gr.addColorStop(1, 'rgba(143,243,255,0)'); gA.fillStyle = gr; gA.fillRect(0, 0, 128, 128); const txA = new THREE.CanvasTexture(cvA)
+        for (const membri of URB.famiglie.values()) { if (membri.length < 3) continue; const x = membri.reduce((a, N) => a + N.p.x, 0) / membri.length, z = membri.reduce((a, N) => a + N.p.z, 0) / membri.length, r = Math.max(...membri.map(N => Math.hypot(N.p.x - x, N.p.z - z))) + 90
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2.2, r * 2.2), new THREE.MeshBasicMaterial({ map: txA, transparent: true, depthWrite: false, depthTest: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, H0 - 5, z); m.renderOrder = 18; scena.add(m); aloni.push(m)
+          const capo = membri.slice().sort((a, b) => b.imp - a.imp)[0], e = etichetta(`<div style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#05080c;background:rgba(143,243,255,.75);padding:2px 8px">famiglia «${esc(capo.P.w)}» · ${membri.length}</div>`, new THREE.Vector3(x, H0 - 5, z + r * 0.9), 0); aloni.push({ e }) } }
       // i nomi: maiuscoletto monospazio su una targhetta scura, i principali con il numero delle tavole
       const nomi = NODI_C.map((N, k) => { const e = etichetta(`<div style="font:${N.prin ? 600 : 500} ${N.prin ? 13 : 10}px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#bff8ff;background:rgba(5,8,12,.78);border:1px solid rgba(143,243,255,.45);padding:${N.prin ? '3px 7px' : '2px 5px'};white-space:nowrap;cursor:pointer">${esc(N.P.w)}${N.prin ? `<span style="opacity:.55;font-weight:400"> · ${N.tav.length}</span>` : ''}</div>`, N.p, 0, 'concetto')
         e.el.style.pointerEvents = 'auto'; e.el.onclick = ev => { ev.stopPropagation(); fuoco(k) }; return { e, N } })
@@ -1266,7 +1287,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       const scrivi = () => { bt.textContent = 'concetti: ' + modo }; scrivi(); bt.onclick = () => { modo = modo === 'da sé' ? 'sempre' : modo === 'sempre' ? 'spenti' : 'da sé'; scrivi() }; document.body.appendChild(bt)
       URB.aggiornaGrafo = () => { U_.uWpp.value = (cam.top - cam.bottom) / cam.zoom / Math.max(1, R.domElement.clientHeight)
         const a = modo === 'sempre' ? 1 : modo === 'spenti' ? 0 : Math.max(0, Math.min(1, (O.dist - 380) / 700)); U_.uA.value = a
-        alone.visible = luce.visible = fili.visible = griglia.visible = a > 0.02; for (const pt of punti) { pt.visible = a > 0.02; pt.material.opacity = a } fili.material.opacity = 0.45 * a
+        alone.visible = luce.visible = fili.visible = griglia.visible = a > 0.02; for (const o of aloni) { if (o.e) o.e.lontano = a > 0.5 ? 1e6 : 0; else { o.visible = a > 0.02; o.material.opacity = a } } for (const pt of punti) { pt.visible = a > 0.02; pt.material.opacity = a } fili.material.opacity = 0.45 * a
         for (const { e, N } of nomi) e.lontano = a < 0.25 ? 0 : N.prin ? 1e6 : a > 0.75 && U_.uFuoco.value < 0 ? 0 : 1e6 }
     }
     // i nomi dei viali: la parola che pesa di più nel quartiere
