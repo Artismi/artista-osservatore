@@ -801,12 +801,14 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       if (d < m) { const k = (m - d) / d * 0.5, fa = A.fisso ? 0 : B.fisso ? 2 : 1, fb = B.fisso ? 0 : A.fisso ? 2 : 1; A.x -= dx * k * fa; A.z -= dz * k * fa; B.x += dx * k * fb; B.z += dz * k * fb } } }
       for (const C of CAMPI) { C.x += (C.x0 - C.x) * 0.01; C.z += (C.z0 - C.z) * 0.01 } }
     // 2. i viaggi: le vie della vita, le parole che si chiamano, le parole e la sala che le pensa
-    const corpo = id => URB.lotti.get(id) ?? PUNTI.get(id), VIAGGI = []
-    for (const [a, b, n] of VIu?.vie ?? []) { const A = corpo(a), B = corpo(b); if (A && B && A !== B) VIAGGI.push({ A, B, w: Math.sqrt(n) }) }
+    // un punto di strada non è una meta: chi ci va, va al luogo vero più vicino (così non nascono strade che finiscono nel nulla)
+    const METE = [piazzaL, ...LOT, ...SALE_R, ...PW], piuVicino = Pt => { let b = null, bd = Infinity; for (const C of METE) { const d = Math.hypot(C.x - Pt.x, C.z - Pt.z); if (d < bd) { bd = d; b = C } } return b }
+    const corpo = id => URB.lotti.get(id) ?? (PUNTI.has(id) ? piuVicino(PUNTI.get(id)) : null), VIAGGI = []
+    { const somma = new Map(); for (const [a, b, n] of VIu?.vie ?? []) { const A = corpo(a), B = corpo(b); if (!A || !B || A === B) continue; const k = [METE.indexOf(A), METE.indexOf(B)].sort().join('|'); const V = somma.get(k); if (V) V.w = Math.sqrt(V.w ** 2 + n); else somma.set(k, { A, B, w: Math.sqrt(n) }) } VIAGGI.push(...somma.values()) }
     const vis = new Set(); for (const P of PW) for (const v of P.q.vicini ?? []) { const Q = perW.get(v); if (!Q) continue; const k = [P.w, Q.w].sort().join('|'); if (vis.has(k)) continue; vis.add(k); VIAGGI.push({ A: P, B: Q, w: 2 + 3 * (P.peso + Q.peso), parole: true }) }
     for (const q of D.quartieri) { const L = URB.lotti.get('sala:' + q.id); if (L) for (const w of q.concetti ?? []) { const P = perW.get(w); if (P) VIAGGI.push({ A: L, B: P, w: 3 }) } }
     // chi è rimasto isolato si lega a quello che ha più vicino, finché la città è una sola
-    { const tutti = [piazzaL, ...LOT, ...PW, ...PUNTI.values()], idx = new Map(tutti.map((C, i) => [C, i])), pa = tutti.map((_, i) => i), su = i => pa[i] === i ? i : (pa[i] = su(pa[i]))
+    { const tutti = [piazzaL, ...LOT, ...SALE_R, ...PW], idx = new Map(tutti.map((C, i) => [C, i])), pa = tutti.map((_, i) => i), su = i => pa[i] === i ? i : (pa[i] = su(pa[i]))
       for (const V of VIAGGI) pa[su(idx.get(V.A))] = su(idx.get(V.B))
       for (let giro = 0; giro < 400; giro++) { const r0 = su(0), fuori = tutti.filter((_, i) => su(i) !== r0); if (!fuori.length) break; const dentro = tutti.filter((_, i) => su(i) === r0); let best = null
         for (const A of fuori) for (const B of dentro) { const d = Math.hypot(A.x - B.x, A.z - B.z); if (!best || d < best[0]) best = [d, A, B] }
@@ -871,7 +873,9 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     for (const [c] of vicine) if (eNodo(c)) for (const n of vicine.get(c)) { if (fatti.has(ek(c, n))) continue; const ch = [c]; let p = c, q = n; fatti.add(ek(p, q))
       while (!eNodo(q)) { ch.push(q); const nx = [...vicine.get(q)].find(r => r !== p); if (nx == null || fatti.has(ek(q, nx))) break; fatti.add(ek(q, nx)); p = q; q = nx } ch.push(q); catene.push(ch) }
     for (const [c] of vicine) for (const n of vicine.get(c)) if (!fatti.has(ek(c, n))) { capi.add(c); const ch = [c]; let p = c, q = n; fatti.add(ek(p, q)); while (q !== c && !capi.has(q)) { ch.push(q); const nx = [...vicine.get(q)].find(r => r !== p && !fatti.has(ek(q, r))); if (nx == null) break; fatti.add(ek(q, nx)); p = q; q = nx } ch.push(q); catene.push(ch) }
-    const morbida = pts => { let P = pts; for (let k = 0; k < 3; k++) { if (P.length < 3) break; const Q = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1]; Q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]) } Q.push(P[P.length - 1]); P = Q } return P }
+    const dritta = (P, eps = 14) => { if (P.length < 3) return P; const [a, b] = [P[0], P[P.length - 1]], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1; let im = 0, dm = 0
+      for (let i = 1; i < P.length - 1; i++) { const d = Math.abs((P[i][0] - a[0]) * dz - (P[i][1] - a[1]) * dx) / L; if (d > dm) { dm = d; im = i } } return dm < eps ? [a, b] : [...dritta(P.slice(0, im + 1), eps).slice(0, -1), ...dritta(P.slice(im), eps)] }
+    const morbida = pts0 => { let P = dritta(pts0); if (P.length === 2) { const [a, b] = P; P = [a, [(a[0] * 2 + b[0]) / 3, (a[1] * 2 + b[1]) / 3], [(a[0] + b[0] * 2) / 3, (a[1] + b[1] * 2) / 3], b] } for (let k = 0; k < 3; k++) { if (P.length < 3) break; const Q = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1]; Q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]) } Q.push(P[P.length - 1]); P = Q } return P }
     const tr = catene.map(ch => ch.reduce((a, c) => a + (trafG.get(c) ?? 0), 0) / ch.length / G3), ord = tr.slice().sort((a, b) => a - b), q85 = ord[Math.floor(ord.length * 0.85)] ?? 0, q55 = ord[Math.floor(ord.length * 0.55)] ?? 0, tmax = ord[ord.length - 1] || 1
     catene.forEach((ch, i) => { const t = tr[i], rango = t >= q85 ? 'corso' : t >= q55 ? 'via' : 'sentiero', largo = rango === 'sentiero' ? 4.5 + 2 * Math.sqrt(t / tmax) : 6 + 7 * Math.sqrt(t / tmax)
       strada(nodo(ch[0]), nodo(ch[ch.length - 1]), morbida(ch.map(centroG)), rango, largo, t) })
@@ -880,8 +884,21 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     const aggancia = C => { const c = grossa(cella(...portaDi(C))); return nodoDi.has(c) ? nodoDi.get(c) : null }
     URB.nodoXZ = n => NODI[n]; URB.latoK = latoK; URB.inRete = rete
     URB.nodoVicino = (x, z) => { let best = null, bd = Infinity; for (const n of rete) { const d = Math.hypot(NODI[n][0] - x, NODI[n][1] - z); if (d < bd) { bd = d; best = n } } return best }
-    for (const L of [piazzaL, ...LOT, ...SALE_R]) { const n = aggancia(L) ?? URB.nodoVicino(...portaDi(L)); L.porta = { p: portaDi(L), nodi: [n] } }
-    URB.parole = new Map(); for (const P of PW) { P.n = aggancia(P) ?? URB.nodoVicino(P.x, P.z); URB.parole.set(P.w, P) }
+    // ogni porta ha il suo vialetto fino alla strada più vicina, e la strada continua fino al primo incrocio: si entra davvero
+    const STR0 = URB.strade.slice(), vialetto = (da, verso) => { let best = null
+      for (const S0 of STR0) for (let i = 0; i < S0.pts.length; i++) { const q = S0.pts[i], d = Math.hypot(q[0] - verso[0], q[1] - verso[1]); if (!best || d < best.d) best = { d, S0, i } }
+      if (!best) return null; const { S0, i } = best, verso0 = S0.cumP[i] < S0.Lp / 2, coda = verso0 ? S0.pts.slice(0, i + 1).reverse() : S0.pts.slice(i), nFine = verso0 ? S0.n : S0.m
+      const n0 = NODI.length; NODI.push(da[0]); const pts = [...da, ...coda]; const S1 = strada(n0, nFine, pts, 'sentiero', 5, 0); S1.tipo = 'vialetto'; rete.add(n0); return n0 }
+    for (const L of [piazzaL, ...LOT, ...SALE_R]) { let n
+      if (L.radura) n = vialetto([[L.x, L.z]], [L.x, L.z]) ?? URB.nodoVicino(L.x, L.z)
+      else { const fx = Math.sin(L.ry), fz = Math.cos(L.ry), soglia = [L.x + fx * (L.lz / 2 - 2), L.z + fz * (L.lz / 2 - 2)], fuori = portaDi(L); n = vialetto([soglia, fuori], fuori) ?? URB.nodoVicino(...fuori); L.porta = { p: soglia, nodi: [n] }; continue }
+      L.porta = { p: [L.x, L.z], nodi: [n] } }
+    URB.parole = new Map(); for (const P of PW) { P.n = vialetto([[P.x, P.z]], [P.x, P.z]) ?? URB.nodoVicino(P.x, P.z); URB.parole.set(P.w, P) }
+    // i tratti che non portano a nessuna porta seccano (niente vicoli ciechi senza ragione)
+    { const porte = new Set([...[piazzaL, ...LOT, ...SALE_R].flatMap(L => L.porta?.nodi ?? []), ...PW.map(P => P.n)])
+      for (let cambiato = true; cambiato;) { cambiato = false; const deg = new Map(); for (const S0 of URB.strade) { deg.set(S0.n, (deg.get(S0.n) ?? 0) + 1); deg.set(S0.m, (deg.get(S0.m) ?? 0) + 1) }
+        const resta = URB.strade.filter(S0 => !((deg.get(S0.n) === 1 && !porte.has(S0.n)) || (deg.get(S0.m) === 1 && !porte.has(S0.m)))); if (resta.length < URB.strade.length) { cambiato = true; URB.strade.length = 0; URB.strade.push(...resta) } }
+      URB.lati.clear(); adj.clear(); rete.clear(); for (const S0 of URB.strade) { const pr = URB.lati.get(S0.k); if (!pr || pr.Lp > S0.Lp) URB.lati.set(S0.k, S0); for (const [a, b] of [[S0.n, S0.m], [S0.m, S0.n]]) { if (!adj.has(a)) adj.set(a, new Set()); adj.get(a).add(b) } rete.add(S0.n); rete.add(S0.m) } }
     for (const [id, Pt] of PUNTI) { const n = aggancia(Pt) ?? URB.nodoVicino(Pt.x, Pt.z); URB.lotti.set(id, { id, tipo: 'strada', x: NODI[n][0], z: NODI[n][1], lx: 20, lz: 20, r: 10, w: 0, h: 0, porta: { p: NODI[n], nodi: [n] } }) }
     // i cammini degli abitanti, sulla rete che hanno consumato
     const dijkstra = (daN, aN, cst) => { const dist = new Map(), prev = new Map(), mete = new Set(aN), Hq = []; const pu = (n, d) => { Hq.push([d, n]); let i = Hq.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (Hq[p][0] <= Hq[i][0]) break; [Hq[p], Hq[i]] = [Hq[i], Hq[p]]; i = p } }
@@ -1409,12 +1426,13 @@ vec3 prato9(vec3 base, vec2 p){
         if (T.p.img || T.p.mini) carica2.load(T.p.img ? `img/${T.p.id}.jpg` : `mini/${T.p.id}.jpg`, t => { if (!VICINE.has(T)) { t.dispose(); return } t.encoding = THREE.sRGBEncoding; t.anisotropy = R.capabilities.getMaxAnisotropy(); mat.map = t; mat.visible = true; mat.needsUpdate = true })
         else { mat.map = titoloTx(T.p); mat.visible = true }
         VICINE.set(T, m); scena.add(m); cliccabili.push(m) } }
+    URB.tavVicine = (x, z, r) => { const out = [], i0 = Math.floor((x - r) / HC), i1 = Math.floor((x + r) / HC), j0 = Math.floor((z - r) / HC), j1 = Math.floor((z + r) / HC); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const T of hash.get(hk(i, j)) ?? []) if (Math.hypot(T.x - x, T.z - z) < r) out.push(T); return out }
     URB.sfogliaT = T => { const G = gruppoDi.get(T.p.id); sfoglia(G, Math.max(0, G.pila.indexOf(T.p))) }
     window.__pile = TAV.length; URB.giro = Math.min(4800, Math.max(1700, 2.3 * Math.max(...TAV.map(T => Math.hypot(T.x - PZ.x, T.z - PZ.z)))))
   }
   // ── i gesti per terra della città viva: ogni strumento è un piccolo generatore vero (come quelli che fanno le tavole),
   // con il colore di chi l'ha fatto e la parola a cui pensava. Niente spirali e ovali uguali: ogni segno è diverso. ────
-  const gestoVero = (d, seme) => {
+  const gestoVero = (d, seme, libero) => {
     const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'); let h = 2166136261 >>> 0; for (const ch of seme) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0
     const rr = () => ((h = (Math.imul(h, 1664525) + 1013904223) >>> 0) / 4294967296), col = d.colore ?? '#e3361b'
     const C0 = new THREE.Color(col), hsl = {}; C0.getHSL(hsl); const tinta = (dh, s, l, a = 1) => `hsla(${((hsl.h + dh) % 1 + 1) % 1 * 360},${Math.round(s * 100)}%,${Math.round(l * 100)}%,${a})`
@@ -1423,7 +1441,7 @@ vec3 prato9(vec3 base, vec2 p){
     const fbm = (x, y) => vn(x, y) * 0.5 + vn(x * 2.03, y * 2.03) * 0.3 + vn(x * 4.1, y * 4.1) * 0.2
     const st = (d.strumento ?? '').toLowerCase(), pix = (fn) => { const im = g.createImageData(N, N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [r, gg, b, a] = fn(x / N, y / N), i = (y * N + x) * 4; im.data[i] = r; im.data[i + 1] = gg; im.data[i + 2] = b; im.data[i + 3] = a } g.putImageData(im, 0, 0) }
     const rgb = c => { const t = new THREE.Color(c); return [t.r * 255, t.g * 255, t.b * 255] }, A = rgb(pal[0]), B = rgb(pal[2]), Cc = rgb(pal[3])
-    const bordo = (x, y) => { const dx = x - 0.5, dy = y - 0.5, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx); return 1 - Math.max(0, Math.min(1, (r - 0.36 - 0.08 * vn(Math.cos(a) * 3 + 9, Math.sin(a) * 3 + 9)) / 0.06)) } // un orlo irregolare, come pigmento a terra
+    const bordo = (x, y) => { if (libero) return 1; const dx = x - 0.5, dy = y - 0.5, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx); return 1 - Math.max(0, Math.min(1, (r - 0.36 - 0.08 * vn(Math.cos(a) * 3 + 9, Math.sin(a) * 3 + 9)) / 0.06)) } // un orlo irregolare, come pigmento a terra
     if (/reazione/.test(st)) { const M = 96; let U = new Float32Array(M * M).fill(1), V = new Float32Array(M * M); for (let k = 0; k < 14; k++) { const cx = Math.floor(rr() * M), cy = Math.floor(rr() * M); for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) V[((cy + a + M) % M) * M + (cx + b + M) % M] = 1 }
       const Fk = 0.034 + rr() * 0.02, Kk = 0.06 + rr() * 0.004; let U2 = new Float32Array(M * M), V2 = new Float32Array(M * M); for (let it = 0; it < 900; it++) { for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) { const i = y * M + x, l = (dx, dy) => ((y + dy + M) % M) * M + (x + dx + M) % M, lu = U[l(1, 0)] + U[l(-1, 0)] + U[l(0, 1)] + U[l(0, -1)] - 4 * U[i], lv = V[l(1, 0)] + V[l(-1, 0)] + V[l(0, 1)] + V[l(0, -1)] - 4 * V[i], uvv = U[i] * V[i] * V[i]; U2[i] = U[i] + 0.2 * lu - uvv + Fk * (1 - U[i]); V2[i] = V[i] + 0.1 * lv + uvv - (Fk + Kk) * V[i] } [U, U2] = [U2, U]; [V, V2] = [V2, V] }
       pix((x, y) => { const v = V[Math.floor(y * M) * M + Math.floor(x * M)], t = Math.min(1, v * 3); return [A[0] * t + Cc[0] * (1 - t), A[1] * t + Cc[1] * (1 - t), A[2] * t + Cc[2] * (1 - t), 235 * bordo(x, y)] }) }
@@ -1443,14 +1461,38 @@ vec3 prato9(vec3 base, vec2 p){
       g.lineWidth = 1.3; for (let k = 0; k < 160; k++) { let x = rr() * N, y = rr() * N; g.strokeStyle = pal[k % 3]; g.globalAlpha = 0.75; g.beginPath(); g.moveTo(x, y); for (let s = 0; s < 60; s++) { const a = fbm(x / 70, y / 70) * 9; x += Math.cos(a) * 2.4; y += Math.sin(a) * 2.4; if (bordo(x / N, y / N) < 0.5) break; g.lineTo(x, y) } g.stroke() }
       g.globalAlpha = 1; if (d.parola) { g.fillStyle = '#16121b'; g.font = `italic 600 ${Math.min(44, 300 / Math.max(4, d.parola.length))}px Georgia, serif`; g.textAlign = 'center'; g.fillText(d.parola, 128, 140) } }
     const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy(); return tx }
-  if (URB.forma === 'viva') { const messi = []
-    for (const c of costr.filter(c => c.tipo === 'intervento' && c.nome === 'suolo' && c.stato !== 'tolto' && c.pos?.x != null).slice(-140)) {
-      const d = c.dati ?? {}, [x0, z0] = URB.W(c.pos.x, c.pos.y), lato = 16 + (hashN0(c.id) % 5) * 4; let posto = null
-      for (let k = 0; k < 900 && !posto; k++) { const a = k * 2.39996, r = 6 * Math.sqrt(k), x = x0 + Math.cos(a) * r, z = z0 + Math.sin(a) * r
-        if (messi.some(m => Math.hypot(m[0] - x, m[1] - z) < (m[2] + lato) / 2 + 3) || URB.pileOcc?.(x, z) || URB.pileOcc?.(x + lato / 2, z + lato / 2) || URB.pileOcc?.(x - lato / 2, z - lato / 2) || URB.muro?.(x, z) || !URB.suoloLibero(x, z)) continue; posto = [x, z] }
-      if (!posto) continue; messi.push([...posto, lato])
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(lato, lato), new THREE.MeshBasicMaterial({ map: gestoVero(d, c.id), transparent: true, depthWrite: false })); m.rotation.set(-Math.PI / 2, (hashN0(c.id + 'r') % 628) / 100, 0, 'YXZ'); m.position.set(posto[0], 0.28, posto[1]); m.renderOrder = 2
-      m.userData = { tipo: 'gesto', c }; cliccabili.push(m); scena.add(m) } }
+  if (URB.forma === 'viva') { const messi = [], PARg = [...URB.parole.values()].map(P => ({ P, r: radiceP(P.w) }))
+    // la forma la decide chi fa il gesto: una macchia sotto le tavole che parlano della sua parola, una chiazza libera,
+    // un nastro che scorre nel prato, uno sciame di gocce. Il disegno dentro è il generatore del suo strumento.
+    const smin = (ds, k) => { let s = 0; for (const d of ds) s += Math.exp(-d / k); return -k * Math.log(s || 1e-9) }
+    const dRett = (x, z, T) => { const c = Math.cos(T.ry), s = Math.sin(T.ry), dx = x - T.x, dz = z - T.z, u = Math.abs(dx * c - dz * s) - 10, v = Math.abs(dx * s + dz * c) - 12.5; return Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0) }
+    const rumore = (() => { const P = Array.from({ length: 512 }, (_, i) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1); const f = (x, y) => P[((x & 31) + (y & 15) * 32) & 511]; return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, s = t => t * t * (3 - 2 * t); return (f(xi, yi) * (1 - s(u)) + f(xi + 1, yi) * s(u)) * (1 - s(v)) + (f(xi, yi + 1) * (1 - s(u)) + f(xi + 1, yi + 1) * s(u)) * s(v) } })()
+    for (const c of costr.filter(c => c.tipo === 'intervento' && c.nome === 'suolo' && c.stato !== 'tolto' && c.pos?.x != null).slice(-160)) {
+      const d = c.dati ?? {}, [x0, z0] = URB.W(c.pos.x, c.pos.y); let h = hashN0(c.id); const rr = () => ((h = (Math.imul(h, 1664525) + 1013904223) >>> 0) / 4294967296)
+      const tipo = rr(), radice = d.parola ? radiceP(d.parola) : null; let forma = null
+      // sotto le tavole: le più vicine che nominano la sua parola (o semplicemente le più vicine)
+      if (tipo < 0.42 && URB.tavVicine) { const vic = URB.tavVicine(x0, z0, 260), giuste = radice ? vic.filter(T => (T.p.t ?? '').toLowerCase().includes(radice)) : []
+        const base = (giuste.length >= 2 ? giuste : vic).sort((a, b) => Math.hypot(a.x - x0, a.z - z0) - Math.hypot(b.x - x0, b.z - z0)), n = Math.min(base.length, 2 + Math.floor(rr() * 5))
+        if (n >= 1) { const T0 = base[0], scelte = base.slice(0, 12).sort((a, b) => Math.hypot(a.x - T0.x, a.z - T0.z) - Math.hypot(b.x - T0.x, b.z - T0.z)).slice(0, n), marg = 5 + rr() * 9, k = 6 + rr() * 8
+          forma = { bb: [Math.min(...scelte.map(T => T.x)) - 40, Math.min(...scelte.map(T => T.z)) - 40, Math.max(...scelte.map(T => T.x)) + 40, Math.max(...scelte.map(T => T.z)) + 40], d: (x, z) => smin(scelte.map(T => dRett(x, z, T)), k) - marg, sotto: true } } }
+      if (!forma) { const R0 = 14 + rr() * 50, cx0 = x0 + (rr() - 0.5) * 40, cz0 = z0 + (rr() - 0.5) * 40
+        if (tipo < 0.7) { const st = 0.55 + rr() * 0.9, rot = rr() * 6.28, lobi = 2 + Math.floor(rr() * 4), fase = rr() * 6.28, cr = Math.cos(rot), sr = Math.sin(rot) // la chiazza
+          forma = { bb: [cx0 - R0 * 2.2, cz0 - R0 * 2.2, cx0 + R0 * 2.2, cz0 + R0 * 2.2], d: (x, z) => { const dx = x - cx0, dz = z - cz0, u = (dx * cr - dz * sr) / st, v = (dx * sr + dz * cr) * st, a = Math.atan2(v, u), r = R0 * (1 + 0.28 * Math.sin(a * lobi + fase) + 0.25 * (rumore(Math.cos(a) * 2 + 5, Math.sin(a) * 2 + 5) - 0.5)); return Math.hypot(u, v) - r } } }
+        else if (tipo < 0.9) { const pts = [[cx0, cz0]]; let a = rr() * 6.28; const L = 60 + rr() * 140, larg = 4 + rr() * 9; for (let s = 0; s < L; s += 6) { a += (rumore(pts.length * 0.15, 3) - 0.5) * 0.9; const q = pts[pts.length - 1]; pts.push([q[0] + Math.cos(a) * 6, q[1] + Math.sin(a) * 6]) } // il nastro
+          const xs = pts.map(q => q[0]), zs = pts.map(q => q[1]); forma = { bb: [Math.min(...xs) - 20, Math.min(...zs) - 20, Math.max(...xs) + 20, Math.max(...zs) + 20], d: (x, z) => { let m = Infinity, im = 0; for (let i = 0; i < pts.length; i++) { const dd = Math.hypot(x - pts[i][0], z - pts[i][1]); if (dd < m) { m = dd; im = i } } const t = im / pts.length; return m - larg * Math.sin(Math.PI * Math.min(1, t * 1.1 + 0.05)) } } }
+        else { const gocce = Array.from({ length: 6 + Math.floor(rr() * 14) }, () => [cx0 + (rr() - 0.5) * R0 * 3, cz0 + (rr() - 0.5) * R0 * 3, 3 + rr() * 9]) // lo sciame
+          forma = { bb: [cx0 - R0 * 2, cz0 - R0 * 2, cx0 + R0 * 2, cz0 + R0 * 2], d: (x, z) => smin(gocce.map(([gx, gz, r]) => Math.hypot(x - gx, z - gz) - r), 2.5) } } }
+      // niente sopra le strade e le case (sotto le tavole sì: è il loro pavimento)
+      const [bx0, bz0, bx1, bz1] = forma.bb; let fuori = 0, dentro = 0; for (let k = 0; k < 60; k++) { const x = bx0 + rr() * (bx1 - bx0), z = bz0 + rr() * (bz1 - bz0); if (forma.d(x, z) < 0) { dentro++; if (!URB.suoloLibero(x, z) || URB.muro?.(x, z)) fuori++ } }
+      if (!dentro || fuori / dentro > 0.08) continue
+      if (messi.some(m => !(bx1 < m[0] || bx0 > m[2] || bz1 < m[1] || bz0 > m[3])) && !forma.sotto) continue; messi.push(forma.bb)
+      const passo = Math.max(0.5, Math.max(bx1 - bx0, bz1 - bz0) / (LEGGERA ? 192 : 320)), W = Math.ceil((bx1 - bx0) / passo), H = Math.ceil((bz1 - bz0) / passo)
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), arte = gestoVero(d, c.id, true).image, pat = g.createPattern(arte, 'repeat'), sc = (30 + rr() * 50) / 256 / passo
+      g.save(); g.scale(sc, sc); g.rotate(rr() * 6.28); g.fillStyle = pat; g.fillRect(-W / sc * 2, -H / sc * 2, W / sc * 4, H / sc * 4); g.restore()
+      const im = g.getImageData(0, 0, W, H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = bx0 + (i + 0.5) * passo, z = bz0 + (j + 0.5) * passo, dd = forma.d(x, z) + (rumore(x * 0.09, z * 0.09) - 0.5) * 5; im.data[(j * W + i) * 4 + 3] *= Math.max(0, Math.min(1, -dd / 1.6)) * 0.92 } g.putImageData(im, 0, 0)
+      const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy()
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(bx1 - bx0, bz1 - bz0), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((bx0 + bx1) / 2, forma.sotto ? 0.2 : 0.24, (bz0 + bz1) / 2); m.renderOrder = 1
+      m.userData = { tipo: 'gesto', c, forma }; scena.add(m); cliccabili.push(m) } }
   const PILE = []
   if (URB.pile && URB.suoloLibero && !URB.campi) {
     const sciolte = D.punti.filter(p => !meshDi.has(p.id)), PAR = [...URB.parole.values()].map(P => ({ P, r: radiceP(P.w) }))
