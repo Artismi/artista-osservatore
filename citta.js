@@ -80,14 +80,14 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   const nebbia = new THREE.Color(), cieloAlto = new THREE.Color(), fascia = new THREE.Color()
   const cv0 = document.createElement('canvas'); cv0.width = 2; cv0.height = 256; const g0 = cv0.getContext('2d'), cieloTx = new THREE.CanvasTexture(cv0); cieloTx.encoding = THREE.sRGBEncoding
   let ultimaLuce = -1
-  const PLASTICO = (new URLSearchParams(location.search).get('suolo') ?? 'prato') === 'plastico' // il fondo come un plastico di cartoncino: il colore resta alle tavole e agli abitanti
+  const PLASTICO = (new URLSearchParams(location.search).get('suolo') ?? ((new URLSearchParams(location.search).get('forma') ?? 'pagina') === 'pagina' ? 'plastico' : 'prato')) === 'plastico' // il fondo come un plastico di cartoncino: il colore resta alle tavole e agli abitanti
   function luce(h) {
     const hh = h < 7 ? h + 24 : h; let i = 0; while (i < MOMENTI.length - 2 && hh > MOMENTI[i + 1][0]) i++
     const A = MOMENTI[i], B = MOMENTI[i + 1], t = Math.max(0, Math.min(1, (hh - A[0]) / (B[0] - A[0]))), e = t * t * (3 - 2 * t)
     mix3(A[1], B[1], e, sole.color); sole.intensity = A[2] + (B[2] - A[2]) * e
     mix3(A[3], B[3], e, emi.color); emi.intensity = A[4] + (B[4] - A[4]) * e; mix3(A[5], B[5], e, emi.groundColor)
     mix3(A[6], B[6], e, nebbia); mix3(A[7], B[7], e, cieloAlto); mix3(A[8], B[8], e, fascia)
-    if (PLASTICO) { const P0 = new THREE.Color(0xdcd8d0), k = 0.25; nebbia.lerpColors(P0, nebbia, k); cieloAlto.lerpColors(P0, cieloAlto, k); fascia.lerpColors(P0, fascia, k) }
+    if (PLASTICO) { const P0 = new THREE.Color(0xe4ddd0), k = 0.2; nebbia.lerpColors(P0, nebbia, k); cieloAlto.lerpColors(P0, cieloAlto, k); fascia.lerpColors(P0, fascia, k); emi.color.lerp(new THREE.Color(0xfff6ea), 0.7); emi.groundColor.lerp(new THREE.Color(0xe8dccb), 0.7) }
     const an = (hh - 6) / 24 * Math.PI * 2; sole.position.set(-Math.cos(an) * 900, 300 + Math.max(0.15, Math.sin(an * 0.5 + 0.3)) * 1000, 500)
     if (Math.abs(hh - ultimaLuce) > 0.05) { ultimaLuce = hh; const gr = g0.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#' + cieloAlto.getHexString()); gr.addColorStop(0.62, '#' + cieloAlto.clone().lerp(fascia, 0.35).getHexString()); gr.addColorStop(0.82, '#' + fascia.getHexString()); gr.addColorStop(1, '#' + nebbia.getHexString()); g0.fillStyle = gr; g0.fillRect(0, 0, 2, 256); cieloTx.needsUpdate = true }
   }
@@ -112,7 +112,7 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   { const pan = document.createElement('div'); pan.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:44px;display:flex;gap:6px;z-index:6'
     const bt = (t, tit, fn) => { const b = document.createElement('button'); b.textContent = t; b.title = tit; b.style.cssText = 'width:38px;height:38px;border:1px solid rgba(232,226,214,.35);background:rgba(12,13,16,.8);color:#e8e2d6;font:16px Inter,sans-serif;cursor:pointer'; b.onclick = e => { e.stopPropagation(); O.auto = false; volo = null; fn() }; pan.appendChild(b) }
     const gira = k => { O.yawT = (O.yawT ?? O.yaw) + k * Math.PI / 4 }, zoom = k => { O.distT = Math.min(4800, Math.max(40, (O.distT ?? O.dist) * k)) }
-    bt('⟲', 'ruota a sinistra (Q)', () => gira(1)); bt('⟳', 'ruota a destra (E)', () => gira(-1)); bt('+', 'avvicina (+)', () => zoom(0.7)); bt('−', 'allontana (−)', () => zoom(1.4)); bt('◇', "torna all'insieme", () => vola(PZ.clone(), URB.giro ?? 1700, 0.615, Math.PI / 4))
+    bt('⟲', 'ruota a sinistra (Q)', () => gira(1)); bt('⟳', 'ruota a destra (E)', () => gira(-1)); bt('+', 'avvicina (+)', () => zoom(0.7)); bt('−', 'allontana (−)', () => zoom(1.4)); bt('◇', "torna all'insieme", () => vola(URB.pagina ? new THREE.Vector3(0, 0, 0) : PZ.clone(), URB.giro ?? 1700, URB.pagina ? 1.05 : 0.615, URB.pagina ? 0 : Math.PI / 4))
     document.body.appendChild(pan)
     addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'q' || e.key === 'Q') gira(1); else if (e.key === 'e' || e.key === 'E') gira(-1); else if (e.key === '+' || e.key === '=') zoom(0.8); else if (e.key === '-') zoom(1.25) })
     let prima = null
@@ -290,7 +290,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
   // ogni loro andare (le vie della vita) cerca il percorso più breve, preferendo le strade che ci sono già. Così le vie battute
   // diventano corsi larghi, le altre restano vie e sentieri. Lo costruiscono loro, giorno dopo giorno. ───────────────────────────
   const CELLA = 100, URB = { lotti: new Map(), lati: new Map(), strade: [], percorsi: new Map(), forma: 'griglia' }
-  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'viva' // una città sola (griglia e muffa restano per le prove)
+  const FORMA_C = new URLSearchParams(location.search).get('forma') ?? 'pagina' // una città sola (griglia e muffa restano per le prove)
   function cittaGriglia() {
     const VIu = D.vita, occ = new Map(), k2 = (i, j) => i + ',' + j, mezze = []
     const libero = (i, j, w, h) => { for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) if (occ.has(k2(i + a, j + b))) return false; return true }
@@ -929,7 +929,109 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     URB.forma = 'viva'; URB.stese = true; URB.pile = true
     console.log('[viva]', LOT.length, 'luoghi', VIAGGI.length, 'viaggi', URB.strade.length, 'strade', NX + '×' + NZ, Math.round(performance.now() - t0) + 'ms')
   }
-  if (FORMA_C === 'griglia') cittaGriglia(); else if (FORMA_C === 'muffa') cittaMuffa(); else if (FORMA_C === 'una') cittaUna(); else if (FORMA_C === 'radiale') cittaRadiale(); else if (FORMA_C === 'cervello') cittaCervello(); else cittaViva()
+  // ── la città come un'unica tavola: una gabbia a colonne, come una pagina. Ogni famiglia di concetti è una sezione
+  // (il titolo, le case e le sale di chi ci pensa, un filetto, le tavole in file sotto le loro parole); in testa la
+  // testata con la piazza e i luoghi di tutti. Le strade sono i margini bianchi tra le sezioni. La gabbia la tiene il
+  // redattore, ma cosa sta in ogni sezione, quanto è grande e chi sta vicino a chi lo decidono ogni giorno gli abitanti. ──
+  function cittaPagina() {
+    const VIu = D.vita, luoghi = VIu?.luoghi ?? [], t0 = performance.now()
+    const KPu = D.costruito?.parole ?? {}, PW = Object.entries(KPu).map(([w, q]) => ({ w, q, peso: (q.vett ?? []).reduce((a, b) => a + b, 0), r: 0 })).sort((a, b) => b.peso - a.peso), perW = new Map(PW.map(P => [P.w, P]))
+    // le famiglie di parole (propagazione delle etichette sui legami)
+    const fam = new Map(PW.map(P => [P.w, P.w])); for (let it = 0; it < 14; it++) for (const P of PW) { const c = new Map(); for (const v of P.q.vicini ?? []) { const Q = perW.get(v); if (Q) c.set(fam.get(v), (c.get(fam.get(v)) ?? 0) + 1 + Q.peso) } for (const Q of PW) if ((Q.q.vicini ?? []).includes(P.w)) c.set(fam.get(Q.w), (c.get(fam.get(Q.w)) ?? 0) + 1 + Q.peso); let b = fam.get(P.w), bv = 0; for (const [k, v] of c) if (v > bv) { bv = v; b = k } fam.set(P.w, b) }
+    const FAM = new Map(); for (const P of PW) { const f = fam.get(P.w); if (!FAM.has(f)) FAM.set(f, { parole: [], tavole: new Map(), luoghi: [], legami: new Map() }); FAM.get(f).parole.push(P) }
+    for (const F of FAM.values()) { F.parole.sort((a, b) => b.peso - a.peso); F.capo = F.parole[0]; F.peso = F.parole.reduce((a, P) => a + P.peso, 0) }
+    // le tavole: sotto la parola più pesante che nominano; le altre sotto la sala del loro quartiere
+    const PAR = PW.map(P => ({ P, r: radiceP(P.w) })), parolaQ = new Map(); for (const q of D.quartieri) { let b = null; for (const w of q.concetti ?? []) { const P = perW.get(w); if (P && (!b || P.peso > b.peso)) b = P } parolaQ.set(q.id, b) }
+    const famDiP = p => { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(x => t.includes(x.r)).sort((a, b) => b.P.peso - a.P.peso)[0]?.P ?? parolaQ.get(p.q) ?? PW[0]; return m }
+    for (const p of D.punti) { const P = famDiP(p), F = FAM.get(fam.get(P.w)); if (!F.tavole.has(P.w)) F.tavole.set(P.w, []); F.tavole.get(P.w).push(p) }
+    // i luoghi: le sale nella famiglia dei loro concetti, le case dove abita il loro pensiero (la sala che frequentano di più), i confini con la prima sala
+    const famDiLuogo = new Map(), salaFam = q => { const P = parolaQ.get(q); return P ? fam.get(P.w) : null }
+    for (const l of luoghi) if (l.tipo === 'sala') famDiLuogo.set(l.id, salaFam(+l.id.split(':')[1]))
+    const freq = new Map(); for (const [a, b, n] of VIu?.vie ?? []) for (const [x, y] of [[a, b], [b, a]]) { if (!famDiLuogo.has(y)) continue; const k = freq.get(x) ?? new Map(); k.set(famDiLuogo.get(y), (k.get(famDiLuogo.get(y)) ?? 0) + n); freq.set(x, k) }
+    const COMUNI = new Set(['piazza', 'mensa', 'biblioteca', 'bottega', 'officina', 'osservatorio', 'archivio', 'assemblea', 'guardaroba', 'fontana', 'giardino']), testata = []
+    for (const l of luoghi) { if (l.tipo === 'strada') continue; if (COMUNI.has(l.tipo) || (l.tipo === 'piazza')) { testata.push(l); continue }
+      let f = famDiLuogo.get(l.id); if (!f && l.tipo === 'confine') f = salaFam(+String(l.id).split(':')[1]?.split('|')[0])
+      if (!f) { const k = freq.get(l.id); if (k) f = [...k].sort((a, b) => b[1] - a[1])[0]?.[0] }
+      if (!f) f = [...FAM.keys()][hashN0(l.id) % FAM.size]; const F = FAM.get(f) ?? [...FAM.values()][0]; F.luoghi.push(l) }
+    // i legami tra famiglie (per metterle vicine)
+    for (const P of PW) for (const v of P.q.vicini ?? []) { const a = fam.get(P.w), b = fam.get(v); if (b && a !== b) { FAM.get(a).legami.set(b, (FAM.get(a).legami.get(b) ?? 0) + 1); FAM.get(b).legami.set(a, (FAM.get(b).legami.get(a) ?? 0) + 1) } }
+    // ── la gabbia
+    const C = 230, G = 56, TW = 20, TH = 25, GX = 6, GZ = 8, TITOLO = 70
+    const misure = l => { if (l.tipo === 'fontana') return [52, 52]; if (l.tipo === 'giardino') return [74, 62]; if (l.tipo === 'piazza') return [40, 36]; if (l.tipo === 'confine') return [36, 30]; const S = stanzaDi(l); return S ? [S.W + 4, S.H + 4] : [44, 40] }
+    const sezioni = [...FAM.entries()].map(([k, F]) => { const n = [...F.tavole.values()].reduce((a, L) => a + L.length, 0); return { k, F, n } }).filter(S0 => S0.n || S0.F.luoghi.length)
+    for (const S0 of sezioni) { S0.span = S0.n > 220 ? 4 : S0.n > 110 ? 3 : S0.n > 36 ? 2 : 1; S0.W = S0.span * C + (S0.span - 1) * G
+      // le case in fila (si va a capo), poi le tavole in file per parola
+      let x = 0, z = TITOLO, hRiga = 0; S0.posti = []
+      for (const l of S0.F.luoghi.slice().sort((a, b) => (a.tipo === 'sala' ? 0 : 1) - (b.tipo === 'sala' ? 0 : 1))) { const [lx, lz] = misure(l); if (x && x + lx > S0.W) { x = 0; z += hRiga + 14; hRiga = 0 } S0.posti.push({ l, x: x + lx / 2, z: z + lz / 2, lx, lz }); x += lx + 12; hRiga = Math.max(hRiga, lz) }
+      z += hRiga + (hRiga ? 26 : 0); S0.filetto = z - 13; S0.tav = []; S0.sotto = []
+      const perRiga = Math.max(1, Math.floor((S0.W + GX) / (TW + GX)))
+      for (const [w, ps] of [...S0.F.tavole.entries()].sort((a, b) => (perW.get(b[0])?.peso ?? 0) - (perW.get(a[0])?.peso ?? 0))) { ps.sort((a, b) => (b.i ?? 0) - (a.i ?? 0)); S0.sotto.push({ w, x: 0, z, n: ps.length }); z += 12
+        ps.forEach((p, i) => S0.tav.push({ p, x: (i % perRiga) * (TW + GX) + TW / 2, z: z + Math.floor(i / perRiga) * (TH + GZ) + TH / 2 })); z += Math.ceil(ps.length / perRiga) * (TH + GZ) + 10 }
+      S0.H = z + 10 }
+    // l'ordine: dalla famiglia più grande, ogni volta quella più legata alle già messe
+    const ordine = [], resto = sezioni.slice().sort((a, b) => b.n - a.n); ordine.push(resto.shift()); while (resto.length) { let bi = 0, bv = -1; resto.forEach((S0, i) => { let v = 0; for (const O2 of ordine) v += S0.F.legami.get(O2.k) ?? 0; v = v * 1000 + S0.n; if (v > bv) { bv = v; bi = i } }); ordine.push(resto.splice(bi, 1)[0]) }
+    const area = sezioni.reduce((a, S0) => a + (S0.W + G) * (S0.H + G), 0), NC = Math.max(4, Math.round(Math.sqrt(area * 1.25) / (C + G)))
+    // la testata, larga quanto la pagina: il nome, la piazza in mezzo, i luoghi di tutti ai lati
+    const LARGA = NC * C + (NC - 1) * G, RP = 105, posTest = []; { const altri = testata.filter(l => l.id !== 'piazza'), lim = Math.min(LARGA / 2 - RP - 50, 2 * C + G)
+      for (const [lista, verso] of [[altri.filter((_, i) => i % 2 === 0), 1], [altri.filter((_, i) => i % 2 === 1), -1]]) { let x = 0, z = 40, hR = 0
+        for (const l of lista) { const [lx, lz] = misure(l); if (x && x + lx > lim) { x = 0; z += hR + 16; hR = 0 } posTest.push({ l, x: verso > 0 ? LARGA / 2 + RP + 40 + x + lx / 2 : LARGA / 2 - RP - 40 - x - lx / 2, z: z + lz / 2, lx, lz }); x += lx + 16; hR = Math.max(hR, lz) } } }
+    const HT = Math.max(2 * RP + 120, ...posTest.map(P0 => P0.z + P0.lz / 2 + 20))
+    const colH = new Array(NC).fill(HT + G)
+    for (const S0 of ordine) { const k = Math.min(S0.span, NC); let bj = 0, by = Infinity; for (let j = 0; j + k <= NC; j++) { const y = Math.max(...colH.slice(j, j + k)); if (y < by - 1) { by = y; bj = j } } S0.x0 = bj * (C + G); S0.z0 = by; for (let j = bj; j < bj + k; j++) colH[j] = by + S0.H + G; if (k < S0.span) { S0.W = k * C + (k - 1) * G } }
+    const ALTA = Math.max(...colH) - G, ox = -LARGA / 2, oz = -ALTA / 2
+    // ── i lotti
+    const LOT = [], mettiLotto = (l, x, z, lx, lz, ry) => { const L = { id: l.id, tipo: l.tipo === 'piazza' ? 'piazzetta' : l.tipo, x: x + ox, z: z + oz, lx, lz, ry, w: 1, h: 1, r: Math.min(lx, lz) / 2 }; LOT.push(L); URB.lotti.set(L.id, L); return L }
+    const piazzaL = { id: 'piazza', tipo: 'piazza', x: ox + LARGA / 2, z: oz + RP + 60, lx: RP * 2, lz: RP * 2, r: RP, ry: 0, w: 1, h: 1, radura: true }; URB.lotti.set('piazza', piazzaL)
+    for (const P0 of posTest) mettiLotto(P0.l, P0.x, P0.z, P0.lx, P0.lz, Math.PI)
+    const caps = new Map(costr.filter(c => c.tipo === 'capsula').map(c => [c.q, c]))
+    for (const S0 of ordine) for (const P0 of S0.posti) { const L = mettiLotto(P0.l, S0.x0 + P0.x, S0.z0 + P0.z, P0.lx, P0.lz, Math.PI); if (P0.l.tipo === 'sala') { const q = +P0.l.id.split(':')[1], c = caps.get(q); URB.lotti.set('sala:' + q, L); if (c) URB.lotti.set('capsula:' + c.id, L) } }
+    // le tavole, i titoli, i fondi delle sezioni
+    URB.tavPosti = new Map(); URB.titoli = []; URB.sezioni = []
+    for (const S0 of ordine) { for (const T of S0.tav) URB.tavPosti.set(T.p.id, { x: S0.x0 + T.x + ox, z: S0.z0 + T.z + oz, ry: 0 })
+      URB.titoli.push({ testo: S0.F.capo.w, x: S0.x0 + ox, z: S0.z0 + oz + 30, alto: 34, peso: 700, sx: true, sotto: `${S0.F.parole.length} parole · ${S0.n} tavole` })
+      for (const s of S0.sotto) URB.titoli.push({ testo: s.w + ' · ' + s.n, x: S0.x0 + ox, z: S0.z0 + s.z + oz + 6, alto: 6, peso: 600, sx: true })
+      URB.sezioni.push({ x0: S0.x0 + ox, z0: S0.z0 + oz, x1: S0.x0 + S0.W + ox, z1: S0.z0 + S0.H + oz, filetto: S0.z0 + S0.filetto + oz, F: S0.F }) }
+    URB.titoli.push({ testo: D.nome ?? 'La città', x: ox, z: oz + 40, alto: 40, peso: 800, sx: true, sotto: `giornata ${D.giorno ?? ''} · ${D.punti.length} tavole · ${D.abitanti.length} abitanti` })
+    // le parole: il loro posto è il titolo (o la riga) che le nomina
+    URB.parole = new Map(); for (const S0 of ordine) for (const P of S0.F.parole) { const s = S0.sotto.find(x => x.w === P.w); P.x = S0.x0 + ox + (s ? 40 : 60); P.z = S0.z0 + oz + (s ? s.z : 30); P.n = null; URB.parole.set(P.w, P) }
+    // ── le strade: i margini attorno a ogni sezione e alla testata, uniti in una rete
+    const rett = [[0, 0, LARGA, HT], ...ordine.map(S0 => [S0.x0, S0.z0, S0.x0 + S0.W, S0.z0 + S0.H])], g2 = G / 2
+    const vert = new Map(), oriz = new Map(), segno = (M, k, a, b) => { const kk = Math.round(k); if (!M.has(kk)) M.set(kk, []); M.get(kk).push([Math.min(a, b), Math.max(a, b)]) }
+    for (const [a, b, c, d] of rett) { segno(vert, a - g2, b - g2, d + g2); segno(vert, c + g2, b - g2, d + g2); segno(oriz, b - g2, a - g2, c + g2); segno(oriz, d + g2, a - g2, c + g2) }
+    const unisci = M => { for (const [k, L] of M) { L.sort((p, q) => p[0] - q[0]); const out = []; for (const I of L) { const u = out[out.length - 1]; if (u && I[0] <= u[1] + 1) u[1] = Math.max(u[1], I[1]); else out.push([...I]) } M.set(k, out) } }; unisci(vert); unisci(oriz)
+    const NODI = [], chiave = new Map(), nodo = (x, z) => { const k = Math.round(x) + ',' + Math.round(z); if (!chiave.has(k)) { chiave.set(k, NODI.length); NODI.push([x + ox, z + oz]) } return chiave.get(k) }
+    const punti = new Map() // per ogni linea, i punti dove si spezza
+    const su = (M, k, I) => { const key = M === vert ? 'v' + k + ':' + I[0] : 'o' + k + ':' + I[0]; if (!punti.has(key)) punti.set(key, { M, k, I, t: new Set([I[0], I[1]]) }); return punti.get(key) }
+    for (const [x, Lv] of vert) for (const Iv of Lv) for (const [z, Lo] of oriz) for (const Io of Lo) if (x >= Io[0] - 1 && x <= Io[1] + 1 && z >= Iv[0] - 1 && z <= Iv[1] + 1) { su(vert, x, Iv).t.add(z); su(oriz, z, Io).t.add(x) }
+    for (const [x, Lv] of vert) for (const Iv of Lv) su(vert, x, Iv); for (const [z, Lo] of oriz) for (const Io of Lo) su(oriz, z, Io)
+    const ARCHI = []; for (const { M, k, t } of punti.values()) { const v = [...t].sort((a, b) => a - b); for (let i = 1; i < v.length; i++) { if (v[i] - v[i - 1] < 1) continue; const A = M === vert ? nodo(k, v[i - 1]) : nodo(v[i - 1], k), B = M === vert ? nodo(k, v[i]) : nodo(v[i], k); ARCHI.push([A, B]) } }
+    // i vialetti: dalla porta dritti al margine più vicino (spezzando quel tratto di strada)
+    const proietta = (x, z) => { let b = null; ARCHI.forEach((E, i) => { const [ax, az] = NODI[E[0]], [bx, bz] = NODI[E[1]], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1, t = Math.max(0.02, Math.min(0.98, ((x - ax) * dx + (z - az) * dz) / L2)), px = ax + dx * t, pz = az + dz * t, d = Math.hypot(px - x, pz - z); if (!b || d < b.d) b = { d, i, px, pz } }); return b }
+    const aggancia = (x, z, vial) => { const b = proietta(x, z); if (!b) return null; const [A, B] = ARCHI[b.i], P = NODI.length; NODI.push([b.px, b.pz]); ARCHI.splice(b.i, 1, [A, P], [P, B]); if (vial) { const D0 = NODI.length; NODI.push([x, z]); ARCHI.push([D0, P, 'vialetto']); return D0 } return P }
+    for (const L of [piazzaL, ...LOT]) { const fx = Math.sin(L.ry), fz = Math.cos(L.ry), d = L.lz / 2 + 2, porta = [L.x + fx * d, L.z + fz * d], n = L === piazzaL ? aggancia(L.x, L.z - RP, false) : aggancia(porta[0], porta[1], true); L.porta = { p: L === piazzaL ? [L.x, L.z] : [L.x + fx * (L.lz / 2 - 2), L.z + fz * (L.lz / 2 - 2)], nodi: [n] } }
+    for (const P of PW) if (URB.parole.has(P.w)) P.n = aggancia(P.x, P.z, false)
+    for (const l of luoghi.filter(l => l.tipo === 'strada')) { const n = piazzaL.porta.nodi[0]; URB.lotti.set(l.id, { id: l.id, tipo: 'strada', x: NODI[n][0], z: NODI[n][1], lx: 20, lz: 20, r: 10, w: 0, h: 0, porta: { p: NODI[n], nodi: [n] } }) }
+    // dalle linee alle strade (quelle della testata e del bordo più larghe)
+    const latoK = (n, m) => n < m ? n + '-' + m : m + '-' + n, adj = new Map()
+    for (const [a, b, tipo] of ARCHI) { const pts = [NODI[a], NODI[b]], L = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]); if (L < 0.5) continue; const S0 = { k: latoK(a, b), n: a, m: b, pts, vis: pts, cumP: [0, L], Lp: L, a: pts[0], b: pts[1], uso: 1, rango: tipo ? 'sentiero' : 'via', largo: tipo ? 4.5 : 11, lati: [[], []], fronti: [[], []], tipo: tipo ?? 'rel' }
+      URB.strade.push(S0); const pr = URB.lati.get(S0.k); if (!pr || pr.Lp > L) URB.lati.set(S0.k, S0); for (const [x, y] of [[a, b], [b, a]]) { if (!adj.has(x)) adj.set(x, new Set()); adj.get(x).add(y) } }
+    const rete = new Set(); for (const S0 of URB.strade) { rete.add(S0.n); rete.add(S0.m) }
+    const dijkstra = (daN, aN) => { const dist = new Map(), prev = new Map(), mete = new Set(aN), H = []; const pu = (n, d) => { H.push([d, n]); H.sort((a, b) => b[0] - a[0]) }
+      for (const n of daN) { dist.set(n, 0); pu(n, 0) } while (H.length) { const [d, n] = H.pop(); if (d > dist.get(n)) continue; if (mete.has(n)) { const via = [n]; let k = n; while (prev.has(k)) { k = prev.get(k); via.push(k) } return via.reverse() }
+        for (const m of adj.get(n) ?? []) { const S0 = URB.lati.get(latoK(n, m)), nd = d + (S0 ? S0.Lp : 1e9); if (nd < (dist.get(m) ?? Infinity)) { dist.set(m, nd); prev.set(m, n); pu(m, nd) } } } return null }
+    const lungo = via => { const out = []; for (let k = 1; k < via.length; k++) { const S0 = URB.lati.get(latoK(via[k - 1], via[k])); if (!S0) continue; const p = S0.n === via[k - 1] ? S0.pts : S0.pts.slice().reverse(); out.push(...(out.length ? p.slice(1) : p)) } return out }
+    URB.nodoXZ = n => NODI[n]; URB.latoK = latoK; URB.inRete = rete
+    URB.nodoVicino = (x, z) => { let best = null, bd = Infinity; for (const n of rete) { const d = Math.hypot(NODI[n][0] - x, NODI[n][1] - z); if (d < bd) { bd = d; best = n } } return best }
+    URB.traNodi = (a, b) => { const via = dijkstra([a], [b]); return via ? lungo(via) : [NODI[b]] }
+    URB.percorso = (A, B) => { const k = A.id + '>' + B.id; if (URB.percorsi.has(k)) return URB.percorsi.get(k); let pts; if (A === B) pts = [A.porta.p]; else { const via = dijkstra(A.porta.nodi, B.porta.nodi); pts = via ? [A.porta.p, ...lungo(via), B.porta.p] : [A.porta.p, B.porta.p] } URB.percorsi.set(k, pts); return pts }
+    URB.relazioni = []; for (const P of PW) for (const v of P.q.vicini ?? []) if (URB.parole.has(v) && P.w < v) URB.relazioni.push({ A: P.w, B: v, via: [P.n, URB.parole.get(v).n], peso: 1 })
+    // dove vanno i gesti fatti nel territorio: vicino alla tavola più vicina a dove sono stati fatti
+    { const idx = new Map(); for (const p of D.punti) { const k = Math.round(p.x / 20) + ',' + Math.round(p.y / 20); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(p) }
+      URB.W = (x, y) => { let b = null, bd = Infinity; for (let r = 0; r < 6 && !b; r++) for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++) for (const p of idx.get((Math.round(x / 20) + a) + ',' + (Math.round(y / 20) + c)) ?? []) { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; b = p } } const q = b && URB.tavPosti.get(b.id); return q ? [q.x + (x - b.x) * 0.6, q.z + (y - b.y) * 0.6] : [piazzaL.x, piazzaL.z] } }
+    URB.giro = Math.max(LARGA, ALTA) * 0.62; URB.campi = []; URB.forma = 'viva'; URB.pagina = true; URB.stese = true; URB.pile = true
+    console.log('[pagina]', ordine.length, 'sezioni', NC, 'colonne', LOT.length, 'luoghi', URB.strade.length, 'strade', Math.round(performance.now() - t0) + 'ms')
+  }
+  if (FORMA_C === 'griglia') cittaGriglia(); else if (FORMA_C === 'muffa') cittaMuffa(); else if (FORMA_C === 'una') cittaUna(); else if (FORMA_C === 'radiale') cittaRadiale(); else if (FORMA_C === 'cervello') cittaCervello(); else if (FORMA_C === 'viva') cittaViva(); else cittaPagina()
   { const L = URB.lotti.get('piazza'); if (L) PZ.set(L.x, 0, L.z) }
   // ── i disegni resi 3d dal motore: una tavola diventa rilievo, la luce dell'immagine diventa altezza ──────────
   function rilievo(id, w, h, alto) {
@@ -1209,7 +1311,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       const k = 0.11 + 0.1 * imp; sp.scale.set(420 * k, 92 * k, 1); return sp }
     // ogni parola è scritta per terra sul suo incrocio, grande quanto pesa: i corsi che ne partono sono le sue relazioni
     lista.forEach((P, i) => {
-      const imp = 1 - i / lista.length, U = URB.parole.get(P.w); if (!U) return
+      const imp = 1 - i / lista.length, U = URB.parole.get(P.w); if (!U || URB.pagina) return
       const [x, z] = URB.forma === 'viva' ? [U.x, U.z + 14 + imp * 6] : URB.nodoXZ(U.n), sc = scritta(P.w, 5 + imp * 7, URB.forma === 'viva' ? '#3a3036' : '#f1ece2', 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
       const anello = new THREE.Mesh(new THREE.RingGeometry(9 + imp * 4, 9.8 + imp * 4, 48), new THREE.MeshBasicMaterial({ color: 0xf1ece2, transparent: true, opacity: 0.5, depthWrite: false })); anello.rotation.x = -Math.PI / 2; anello.position.set(x, 0.25, z); if (URB.forma !== 'viva') scena.add(anello)
       sc.userData = { tipo: 'parola', P }; cliccabili.push(sc); P.mesh = sc; P.base = new THREE.Vector3(x, 0, z)
@@ -1285,13 +1387,20 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
         scheda(schedaParola(N.P)) }
       URB.fuocoVia = () => fuoco(-1)
       // quando si vede lo strato: da sé (si dissolve avvicinandosi), sempre, o mai — col bottone
-      let modo = 'da sé'; const bt = document.createElement('button'); bt.style.cssText = "position:fixed;left:50%;bottom:44px;transform:translateX(130px);height:38px;padding:0 12px;border:1px solid rgba(143,243,255,.5);background:rgba(5,8,12,.8);color:#bff8ff;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;z-index:6"
+      let modo = URB.pagina ? 'spenti' : 'da sé'; const bt = document.createElement('button'); bt.style.cssText = "position:fixed;left:50%;bottom:44px;transform:translateX(130px);height:38px;padding:0 12px;border:1px solid rgba(143,243,255,.5);background:rgba(5,8,12,.8);color:#bff8ff;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;z-index:6"
       const scrivi = () => { bt.textContent = 'concetti: ' + modo }; scrivi(); bt.onclick = () => { modo = modo === 'da sé' ? 'sempre' : modo === 'sempre' ? 'spenti' : 'da sé'; scrivi() }; document.body.appendChild(bt)
       URB.aggiornaGrafo = () => { U_.uWpp.value = (cam.top - cam.bottom) / cam.zoom / Math.max(1, R.domElement.clientHeight)
         const a = modo === 'sempre' ? 1 : modo === 'spenti' ? 0 : Math.max(0, Math.min(1, (O.dist - 380) / 700)); U_.uA.value = a
         alone.visible = luce.visible = fili.visible = griglia.visible = a > 0.02; for (const o of aloni) { if (o.e) o.e.lontano = a > 0.5 ? 1e6 : 0; else { o.visible = a > 0.02; o.material.opacity = a } } for (const pt of punti) { pt.visible = a > 0.02; pt.material.opacity = a } fili.material.opacity = 0.45 * a
         for (const { e, N } of nomi) e.lontano = a < 0.25 ? 0 : N.prin ? 1e6 : a > 0.75 && U_.uFuoco.value < 0 ? 0 : 1e6 }
     }
+    // la pagina: i fondi delle sezioni, i filetti, i titoli composti per terra
+    if (URB.pagina) { const inch = '#1a1620'
+      for (const S0 of URB.sezioni) { const W0 = S0.x1 - S0.x0 + 16, H0 = S0.z1 - S0.z0 + 16, fo = new THREE.Mesh(new THREE.PlaneGeometry(W0, H0), new THREE.MeshStandardMaterial({ color: 0xf7f3ea, roughness: 1 })); fo.rotation.x = -Math.PI / 2; fo.position.set((S0.x0 + S0.x1) / 2, 0.12, (S0.z0 + S0.z1) / 2); fo.receiveShadow = true; scena.add(fo)
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(S0.x1 - S0.x0, 0.9), new THREE.MeshBasicMaterial({ color: 0x1a1620 })); fl.rotation.x = -Math.PI / 2; fl.position.set((S0.x0 + S0.x1) / 2, 0.2, S0.filetto); scena.add(fl)
+        const fl2 = fl.clone(); fl2.scale.y = 2.2; fl2.position.z = S0.z0 + 4; scena.add(fl2) }
+      for (const T of URB.titoli) { const sc = scritta(T.testo, T.alto, inch, T.peso); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(T.x + (sc.userData.largo ?? 0) / 2, 0.3, T.z); sc.renderOrder = 4; scena.add(sc)
+        if (T.sotto) { const s2 = scritta(T.sotto, T.alto * 0.28, '#6b6470', 500); s2.rotation.set(-Math.PI / 2, 0, 0); s2.position.set(T.x + (s2.userData.largo ?? 0) / 2, 0.3, T.z + T.alto * 0.55); scena.add(s2) } } }
     // i nomi dei viali: la parola che pesa di più nel quartiere
     if (URB.nomiViali) for (const [k, w] of URB.nomiViali) { const sv = URB.strade.find(s => s.tipo === 'viale' && URB.parole.get(w)?.viale === s); if (!sv) continue; const q = sv.pts[1], a = sv.pts[0]; etichetta(`<div class="s" style="font-style:italic;opacity:.85">viale «${esc(w)}»</div>`, new THREE.Vector3((a[0] * 0.3 + q[0] * 0.7), 3, (a[1] * 0.3 + q[1] * 0.7)), 1400) }
     // i nomi dei corsi: le due parole che legano
@@ -1434,8 +1543,8 @@ vec3 prato9(vec3 base, vec2 p){
         float orlo = smoothstep(.18, .32, mk.r) * (1. - smoothstep(.32, .5, mk.r)); c *= 1. - .35*orlo;   // il bordo della strada, un poco in ombra
         if (uDipinto > .5) { vec4 pt = texture2D(uPittura, vec2((vMondo.x - uB.x)/uB.z, (vMondo.z - uB.y)/uB.w)); c = mix(c, pt.rgb * mix(1., .55 + .45*(1. - fuga), strada), pt.a * mix(.96, .6, strada)); } // la pittura degli abitanti: sul prato piena, sulle pietre come gesso
         if (uPlastico > .5) { // il plastico: cartoncino caldo, le strade appena incise, la pittura come acquerello leggero
-          vec3 carta = vec3(.905, .885, .845) * (.97 + .05 * fbm(vMondo.xz * .02)) * (.985 + .02 * a3);
-          vec3 inciso = vec3(.84, .82, .78);
+          vec3 carta = vec3(.93, .905, .86) * (.97 + .05 * fbm(vMondo.xz * .02)) * (.985 + .02 * a3);
+          vec3 inciso = vec3(.86, .83, .78);
           float bordo = smoothstep(.2, .3, mk.r) * (1. - smoothstep(.3, .42, mk.r));
           c = mix(carta, inciso, strada * .9 + sentiero * .5); c *= 1. - .16 * bordo;
           if (uDipinto > .5) { vec4 pt = texture2D(uPittura, vec2((vMondo.x - uB.x)/uB.z, (vMondo.z - uB.y)/uB.w)); c = mix(c, mix(c, pt.rgb, .55), pt.a * .55); } }
@@ -1488,6 +1597,7 @@ vec3 prato9(vec3 base, vec2 p){
     const PAR = [...URB.parole.values()].map(P => ({ P, r: radiceP(P.w) })), gruppi = new Map()
     for (const p of D.punti) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0], k = m ? 'w:' + m.P.w : 'q:' + p.q; if (!gruppi.has(k)) gruppi.set(k, { P: m?.P, q: p.q, pila: [] }); gruppi.get(k).pila.push(p) }
     const gruppoDi = new Map(); for (const G of gruppi.values()) { G.pila.sort((a, b) => b.g - a.g); G.G = G; for (const p of G.pila) gruppoDi.set(p.id, G) }
+    if (URB.tavPosti) for (const p of D.punti) { const q = URB.tavPosti.get(p.id); if (!q) continue; const T = { x: q.x, z: q.z, ry: q.ry, p, i: TAV.length }; TAV.push(T); const kk = hk(Math.floor(T.x / HC), Math.floor(T.z / HC)); if (!hash.has(kk)) hash.set(kk, []); hash.get(kk).push(T) }
     for (const C of URB.campi.slice().sort((a, b) => b.ps.length - a.ps.length)) {
       const hc = hashN0(String(C.ps[0].id)), ry = ((hc % 1000) / 1000 - 0.5) * 0.7, c = Math.cos(ry), s = Math.sin(ry)
       const ps = C.ps.slice().sort((a, b) => (b.i ?? 0) - (a.i ?? 0) || b.g - a.g); let k = 0
@@ -1530,7 +1640,7 @@ vec3 prato9(vec3 base, vec2 p){
         VICINE.set(T, m); scena.add(m); cliccabili.push(m) } }
     URB.tavVicine = (x, z, r) => { const out = [], i0 = Math.floor((x - r) / HC), i1 = Math.floor((x + r) / HC), j0 = Math.floor((z - r) / HC), j1 = Math.floor((z + r) / HC); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const T of hash.get(hk(i, j)) ?? []) if (Math.hypot(T.x - x, T.z - z) < r) out.push(T); return out }
     URB.sfogliaT = T => { const G = gruppoDi.get(T.p.id); sfoglia(G, Math.max(0, G.pila.indexOf(T.p))) }
-    window.__pile = TAV.length; URB.giro = Math.min(4800, Math.max(1700, 2.3 * Math.max(...TAV.map(T => Math.hypot(T.x - PZ.x, T.z - PZ.z)))))
+    window.__pile = TAV.length; if (!URB.pagina) URB.giro = Math.min(4800, Math.max(1700, 2.3 * Math.max(...TAV.map(T => Math.hypot(T.x - PZ.x, T.z - PZ.z)))))
   }
   // ── i gesti per terra della città viva: ogni strumento è un piccolo generatore vero (come quelli che fanno le tavole),
   // con il colore di chi l'ha fatto e la parola a cui pensava. Niente spirali e ovali uguali: ogni segno è diverso. ────
@@ -1744,7 +1854,7 @@ vec3 prato9(vec3 base, vec2 p){
       const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy(); LIBERABILI.add(tx); scena.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx }))) }
     window.__pile = PILE.length; URB.giro = Math.min(4800, Math.max(1700, 2.3 * Math.max(...PILE.map(Q => Math.hypot(Q.x - PZ.x, Q.z - PZ.z)))))
   }
-  URB.alberi?.()
+  if (!URB.pagina) URB.alberi?.()
   // ── gli abitanti: le figure di Porto Vecchio, vestite coi capi del guardaroba, che camminano per le strade ────
   const gente = []
   // ── la vita: i luoghi dove vivono (piazza, mensa, biblioteca, bottega, officina, osservatorio, archivio, assemblea,
@@ -2143,6 +2253,7 @@ vec3 prato9(vec3 base, vec2 p){
   })()
   const v3 = new THREE.Vector3(); let prima = performance.now()
   O.t.set(0, 0, 0); O.dist = Math.max(LX, LZ) * 0.95
+  if (URB.pagina) { O.dist = URB.giro; O.pitch = 1.05; O.yaw = 0 }
   function giro2() {
     const ora = performance.now(), dt = Math.min(0.05, (ora - prima) / 1000); prima = ora
     if (volo) { const k = Math.min(1, (ora - volo.t0) / 1500), e = k * k * (3 - 2 * k); O.t.lerpVectors(volo.da.t, volo.a.t, e); O.dist = volo.da.dist + (volo.a.dist - volo.da.dist) * e; O.pitch = volo.da.pitch + (volo.a.pitch - volo.da.pitch) * e; O.yaw = volo.da.yaw + (volo.a.yaw - volo.da.yaw) * e; if (k >= 1) volo = null }
@@ -2169,7 +2280,7 @@ vec3 prato9(vec3 base, vec2 p){
   window.__dbg = id => { const L = URB.lotti.get(id), P = POSTI.get(id); return JSON.stringify({ L: L && { x: L.x, z: L.z, tipo: L.tipo, ry: L.ry, lx: L.lx, lz: L.lz, st: L.porta?.s?.tipo, PZ: [PZ.x, PZ.z], vic: URB.strade.map(s => { let d = Infinity; for (let i = 1; i < s.pts.length; i++) { const A = s.pts[i - 1], B = s.pts[i], ex = B[0] - A[0], ez = B[1] - A[1], L2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((L.x - A[0]) * ex + (L.z - A[1]) * ez) / L2)); d = Math.min(d, Math.hypot(A[0] + ex * t - L.x, A[1] + ez * t - L.z)) } return [Math.round(d), s.tipo, s.k] }).sort((a, b) => a[0] - b[0]).slice(0, 3) }, posti: P && { s: P.sedie.length, b: P.banchi.length, l: P.liberi.length }, qui: gente.filter(p => p.meta === id).map(p => [p.a.id, p.posa, Math.round(p.g.position.x), Math.round(p.g.position.z), p.g.visible, !!p.via]) }) }
   window.__muovi = muoviGente
   window.__tav = () => ({ punti: D.punti.length, meshDi: meshDi.size })
-  window.__vai = (id, d = 260) => { if (id.startsWith('gesto')) { const ms = []; scena.traverse(o => { if (o.userData?.tipo === 'gesto') ms.push(o) }); const m = ms[+id.slice(5) || 0]; if (m) vola(m.position.clone(), d, 0.615); return } const L = URB.lotti.get(id); if (L) vola(new THREE.Vector3(L.x, 0, L.z), d, 0.615) }; window.__gente = () => gente.map(p => [p.a.id, p.meta, p.posa, !!p.via, p.posto?.tipo])
+  window.__vai = (id, d = 260) => { if (id === 'centro') { vola(new THREE.Vector3(0, 0, 0), d, 1.05, 0); return } if (id.startsWith('gesto')) { const ms = []; scena.traverse(o => { if (o.userData?.tipo === 'gesto') ms.push(o) }); const m = ms[+id.slice(5) || 0]; if (m) vola(m.position.clone(), d, 0.615); return } const L = URB.lotti.get(id); if (L) vola(new THREE.Vector3(L.x, 0, L.z), d, 0.615) }; window.__gente = () => gente.map(p => [p.a.id, p.meta, p.posa, !!p.via, p.posto?.tipo])
   // tutte le trame vanno sulla scheda grafica subito; poi le tele che non cambieranno più si svuotano (centinaia di MB in meno:
   // sul telefono e nel browser di Instagram è la differenza tra una pagina che si apre e una che si chiude da sola)
   try { const tutte = new Set(); scena.traverse(o => { for (const m of [].concat(o.material ?? [])) for (const k of ['map', 'emissiveMap', 'alphaMap']) if (m?.[k]?.isTexture) tutte.add(m[k]) })
