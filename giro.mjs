@@ -57,9 +57,14 @@ try {
   // la memoria
   const arch = join(MEM, 'archivio.json')
   if (existsSync(arch)) {
+    // l'archivio passa come testo, a pezzi: come oggetto, oltre una certa misura, il messaggio verso il browser diventa
+    // troppo grande e il browser cade (è quello che ha fermato il ciclo il 29 novembre, quando l'archivio ha passato i 70 MB)
     const a = JSON.parse(readFileSync(arch, 'utf8'))
     a.images = {}
-    await pg.evaluate(a => window.__artista.memoria.importa(a), a)
+    const testo = JSON.stringify(a), PEZZO = 8_000_000
+    await pg.evaluate(() => { window.__arch = [] })
+    for (let i = 0; i < testo.length; i += PEZZO) await pg.evaluate(t => { window.__arch.push(t) }, testo.slice(i, i + PEZZO))
+    await pg.evaluate(() => { const a = JSON.parse(window.__arch.join('')); window.__arch = null; return window.__artista.memoria.importa(a) })
     // le immagini una alla volta: tutte insieme in un messaggio solo, con centinaia di tavole, fanno cadere il browser
     for (const f of readdirSync(join(MEM, 'img'))) if (f.endsWith('.jpg')) {
       try { await pg.evaluate(([id, u]) => window.__artista.memoria.immagine(id, u), [f.slice(0, -4), 'data:image/jpeg;base64,' + readFileSync(join(MEM, 'img', f)).toString('base64')]) } catch (e) { log('immagine: non riesco a riprendere', f, e.message) }
@@ -173,7 +178,10 @@ try {
   try { if (process.env.BOTTEGA !== 'no') await pg.evaluate(o => window.__artista.bottegaGiro({ ...o, log: m => console.log(m) }), { prove: Number(process.env.PROVE ?? 40), secondi: Number(process.env.BOTTEGA_S ?? 150) }) } catch (e) { log('bottega saltata:', String(e).slice(0, 120)) }
   // la città interna: il territorio delle tavole e una giornata degli abitanti (osservano e scrivono il verbale)
   try { if (process.env.CITTA !== 'no') { const v = await pg.evaluate(() => window.__artista.cittaGiro({ log: m => console.log(m) })); for (const b of v.slice(0, 40)) log(`  [${b.fase}] ${b.chi}: ${b.testo.slice(0, 160)}`) } } catch (e) { log('città saltata:', String(e).slice(0, 160)) }
-  const m = await pg.evaluate(() => window.__artista.memoria.esporta(0))
+  // anche all'uscita l'archivio torna a pezzi di testo (come oggetto unico il messaggio diventa troppo grande)
+  const nPezzi = await pg.evaluate(async () => { const t = JSON.stringify(await window.__artista.memoria.esporta(0)); window.__esp = []; for (let i = 0; i < t.length; i += 8_000_000) window.__esp.push(t.slice(i, i + 8_000_000)); return window.__esp.length })
+  let testoM = ''; for (let i = 0; i < nPezzi; i++) testoM += await pg.evaluate(i => window.__esp[i], i)
+  await pg.evaluate(() => { window.__esp = null }); const m = JSON.parse(testoM); testoM = ''
   // le immagini una alla volta (tutte insieme in un messaggio solo fanno cadere il browser); quelle già su disco non si rifanno
   const tenere = new Set(await pg.evaluate(() => window.__artista.memoria.recenti(400)))
   mkdirSync(join(MEM, 'img'), { recursive: true })
@@ -214,8 +222,9 @@ try {
   // agli stessi occhi delle tavole; tiene la migliore (regia.json, che entra in citta.json)
   try {
     const fR = join(MEM, 'regia.json'), R0 = existsSync(fR) ? JSON.parse(readFileSync(fR, 'utf8')) : { regia: {}, voto: null, storia: [] }
-    const LIM = { quartieri: [0, 0.05], maglia: [22, 40], scala: [1.8, 3.6], respiro: [0.8, 1.8], passo: [8, 13], storto: [0, 1.2], strade: [0.6, 1.6], gesti: [0.6, 2], pittura: [0.5, 1.4], alberi: [100, 1400] }
-    const BASE = { quartieri: 0.02, maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900, ...R0.regia }
+    const LIM = { maglia: [22, 40], scala: [1.8, 3.6], respiro: [0.8, 1.8], passo: [8, 13], storto: [0, 1.2], strade: [0.6, 1.6], gesti: [0.6, 2], pittura: [0.5, 1.4], alberi: [100, 1400] }
+    const BASE = { maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 900, ...R0.regia }
+    delete BASE.quartieri
     const muta = () => { const v = { ...BASE }, k = Object.keys(LIM).sort(() => Math.random() - 0.5).slice(0, 2); for (const x of k) { const [a, b] = LIM[x]; v[x] = +Math.min(b, Math.max(a, v[x] * (0.72 + Math.random() * 0.6))).toFixed(3) } return { v, cosa: k.join(' e ') } }
     const http = await import('node:http'), tipi = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css' }
     const sv = http.createServer((q, w) => { const f = join(MEM, decodeURIComponent(q.url.split('?')[0])); if (!existsSync(f) || statSync(f).isDirectory()) { w.writeHead(404); w.end(); return } w.writeHead(200, { 'content-type': tipi[f.slice(f.lastIndexOf('.'))] ?? 'application/octet-stream' }); w.end(readFileSync(f)) }).listen(PORT + 7)

@@ -13,7 +13,7 @@ const CARTELLO = (() => { const d = document.createElement('div'); d.style.cssTe
   const D = await (await fetch('citta.json', { cache: 'no-store' })).json()
   // la regia: le poche manopole con cui il redattore impagina la città. Ogni giro prova qualche variante, la fotografa
   // dall'alto e la fa giudicare agli stessi occhi delle tavole; tiene la migliore (D.regia). ?regia={...} per provare.
-  const REGIA = Object.assign({ fregi: 0, zen: 1, sobrio: 0.55, quartieri: 0.02, maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 420 }, D.regia ?? {}, (() => { try { return JSON.parse(new URLSearchParams(location.search).get('regia') ?? '{}') } catch { return {} } })())
+  const REGIA = Object.assign({ fregi: 0, zen: 0, nomiVie: 0, sobrio: 0.3, quartieri: 0, maglia: 30, scala: 2.6, respiro: 1.15, passo: 9.5, storto: 0.7, strade: 1, gesti: 1, pittura: 1, alberi: 420 }, (({ quartieri, zen, sobrio, ...r }) => r)(D.regia ?? {}), (() => { try { return JSON.parse(new URLSearchParams(location.search).get('regia') ?? '{}') } catch { return {} } })())
   window.__regia = REGIA
   // la tavolozza della città: i colori dei suoli delle sale, mediati (il tono di fondo di tutto l'ambiente)
   const TONO_CITTA = (() => { const c = new THREE.Color(0, 0, 0); let n = 0; for (const q of D.quartieri ?? []) for (const h of q.sala?.suolo?.colori ?? []) { const k = new THREE.Color(h), hsl = {}; k.getHSL(hsl); if (hsl.l > 0.25 && hsl.l < 0.9) { c.add(k); n++ } } if (!n) return new THREE.Color(0.62, 0.66, 0.52); c.multiplyScalar(1 / n); return c.lerp(new THREE.Color(0.6, 0.68, 0.5), 0.5) })()
@@ -1329,7 +1329,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     // ogni parola è scritta per terra sul suo incrocio, grande quanto pesa: i corsi che ne partono sono le sue relazioni
     lista.forEach((P, i) => {
       const imp = 1 - i / lista.length, U = URB.parole.get(P.w); if (!U || URB.pagina) return
-      const [x, z] = URB.forma === 'viva' ? [U.x, U.z + (U.capo ? 0 : 14 + imp * 6)] : URB.nodoXZ(U.n), sc = scritta(U.capo ? P.w.toUpperCase() : P.w, U.capo ? 16 + imp * 10 : 5 + imp * 7, URB.forma === 'viva' ? (U.capo ? '#2a2228' : '#3a3036') : '#f1ece2', U.capo ? 800 : 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
+      const [x, z] = URB.forma === 'viva' ? [U.x, U.z + 14 + imp * 6] : URB.nodoXZ(U.n), sc = scritta(P.w, 5 + imp * 7, URB.forma === 'viva' ? '#3a3036' : '#f1ece2', 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
       const anello = new THREE.Mesh(new THREE.RingGeometry(9 + imp * 4, 9.8 + imp * 4, 48), new THREE.MeshBasicMaterial({ color: 0xf1ece2, transparent: true, opacity: 0.5, depthWrite: false })); anello.rotation.x = -Math.PI / 2; anello.position.set(x, 0.25, z); if (URB.forma !== 'viva') scena.add(anello)
       sc.userData = { tipo: 'parola', P }; cliccabili.push(sc); P.mesh = sc; P.base = new THREE.Vector3(x, 0, z)
     })
@@ -1413,7 +1413,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     }
     // i nomi delle strade: le relazioni più forti tra le parole danno il nome al tratto più lungo della strada che le unisce,
     // scritto per terra lungo la strada (corso «arte» e «opera»)
-    if (URB.forma === 'viva' && URB.relazioni) { const usati = new Set()
+    if (URB.forma === 'viva' && URB.relazioni && REGIA.nomiVie) { const usati = new Set()
       for (const Rl of URB.relazioni.slice().sort((a, b) => b.peso - a.peso).slice(0, 18)) { let best = null
         for (let k = 1; k < (Rl.via?.length ?? 0); k++) { const S0 = URB.lati.get(URB.latoK(Rl.via[k - 1], Rl.via[k])); if (S0 && !usati.has(S0) && S0.Lp > 70 && (!best || S0.Lp > best.Lp)) best = S0 }
         if (!best) continue; usati.add(best); const nome = `${best.largo > 9 ? 'corso' : 'via'} «${Rl.A}» e «${Rl.B}»`, i = Math.floor(best.pts.length / 2), a = best.pts[Math.max(0, i - 1)], b = best.pts[Math.min(best.pts.length - 1, i + 1)]
