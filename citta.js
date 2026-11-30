@@ -2373,7 +2373,24 @@ vec3 prato9(vec3 base, vec2 p){
             e = max(e, abs(D(vUv + vec2(o.x, 0.)) - d)); e = max(e, abs(D(vUv - vec2(o.x, 0.)) - d));
             e = max(e, abs(D(vUv + vec2(0., o.y)) - d)); e = max(e, abs(D(vUv - vec2(0., o.y)) - d));
             float ink = smoothstep(soglia, soglia * 2.5, e) * step(d, scala * .9999);
-            c = mix(c, vec3(.0075, .0055, .011), ink * forza);
+            // il tono di Porto Vecchio: valore deciso, ombre colorate (verde-blu, mai grigie), luci calde, pastelli pieni ma non acidi
+            { vec3 LW = vec3(.299, .587, .114); float l = dot(c, LW), l2 = max((l - .38) * 1.12 + .38, l * .55); c *= l2 / max(l, 1e-4);
+              float shd = 1. - smoothstep(.04, .46, l2), hil = smoothstep(.32, .82, l2);
+              c *= mix(vec3(1.), vec3(.84, .97, 1.1), shd * .9); c *= mix(vec3(1.), vec3(1.045, 1.015, .95), hil);
+              float lu = dot(c, LW), mx0 = max(max(c.r, c.g), c.b), cr = (mx0 - min(min(c.r, c.g), c.b)) / max(mx0, .05);
+              c = mix(vec3(lu), c, mix(.9, 1.02, smoothstep(.05, .2, cr))); float over = max(cr - .52, 0.); c = mix(c, vec3(lu), clamp(over / max(cr, .05), 0., 1.));
+              c += vec3(.012, .016, .022) * (1. - smoothstep(0., .25, lu)); }   // un filo d'aria fredda nei neri
+            // l'inchiostro è lo stesso colore, molto più scuro e un po' viola (niente nero piatto); segni leggeri dove il colore salta
+            { vec3 LW = vec3(.299, .587, .114); vec3 inkC = c * vec3(.2, .16, .26) + vec3(.004, .003, .007);
+              vec3 cn = texture2D(tC, vUv - vec2(0., px.y)).rgb, cs = texture2D(tC, vUv + vec2(0., px.y)).rgb, cw = texture2D(tC, vUv - vec2(px.x, 0.)).rgb, ce = texture2D(tC, vUv + vec2(px.x, 0.)).rgb;
+              float l = dot(c, LW), gl = max(abs(dot(cn - cs, LW)), abs(dot(cw - ce, LW)));
+              c = mix(c, inkC, ink * forza);
+              c = mix(c, inkC, smoothstep(.1, .28, gl) * .26 * (1. - smoothstep(.75, .95, l)) * smoothstep(.04, .14, l));
+              // il retino a 45° nelle ombre fonde, appena (come nei fumetti stampati)
+              vec2 hp = gl_FragCoord.xy * .7071; hp = vec2(hp.x + hp.y, hp.y - hp.x) * .42; float dot0 = length(fract(hp) - .5), rr = smoothstep(.03, .1, l) * (1. - smoothstep(.12, .34, l)) * .44;
+              c *= 1. - (1. - smoothstep(rr - .08, rr + .08, dot0)) * .3;
+              // colore pieno, luci in tre gradini morbidi
+              float l3 = dot(c, LW), qz = floor(l3 * 4. + .5) / 4., lq = mix(l3, qz, .3); vec3 sat = mix(vec3(l3), c, 1.08); c = mix(c, max(sat * (lq / max(l3, 1e-3)), 0.), .35); }
             vec2 q = vUv - .5; c *= 1. - .22 * smoothstep(.25, .85, dot(q, q) * 1.6);   // la vignettatura
             c += (h(vUv * 917. + t) - .5) * .012;                                        // la grana
             gl_FragColor = vec4(c, 1.); // la tela ha già i colori dello schermo: non si ricodifica
