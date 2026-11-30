@@ -812,7 +812,10 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
       for (const F of FAM.values()) { F.parole.sort((a, b) => b.peso - a.peso); F.capo = F.parole[0]; F.capo.capo = true; F.capo.r = Math.max(F.capo.r, 38) }
       const RAD = PW.map(P => ({ P, r: radiceP(P.w) }))
       for (const C of CAMPI) { const c = new Map(); for (const p of C.ps) { const t = (p.t ?? '').toLowerCase(); for (const { P, r } of RAD) if (t.includes(r)) c.set(P.fam, (c.get(P.fam) ?? 0) + 1) } const f = [...c].sort((a, b) => b[1] - a[1])[0]?.[0]; if (f) { C.fam = f; f.campi.push(C) } }
-      URB.quartieri = [...FAM.values()].filter(F => F.campi.length || F.parole.length > 1) }
+      URB.quartieri = [...FAM.values()].filter(F => F.campi.length || F.parole.length > 1)
+      // il colore di ogni parola: la tinta della sua famiglia, più profonda per le parole che pesano di più
+      const fams = [...FAM.values()].sort((a, b) => b.parole.length - a.parole.length); const TONI = [0.0, 0.58, 0.08, 0.75, 0.52, 0.9, 0.13, 0.66, 0.03, 0.82]; fams.forEach((F, i) => { F.tono = TONI[i % TONI.length]; F.parole.forEach((P, k) => { P.colore = '#' + new THREE.Color().setHSL(F.tono, 0.55 + 0.2 * (1 - k / Math.max(1, F.parole.length)), 0.4 + 0.14 * (k / Math.max(1, F.parole.length))).getHexString() }) })
+      URB.coloreParola = P => P?.colore ?? '#8a8078' }
     // si fanno spazio a vicenda, senza allontanarsi troppo da dove sono nati
     const CORPI = [piazzaL, ...LOT, ...SALE_R, ...PW, ...CAMPI], raggio = C => C.campo ? C.r + 8 : C.radura ? C.r + 16 : Math.hypot(C.lx, C.lz) / 2 + 18
     for (const C of CORPI) { C.x0 = C.x; C.z0 = C.z }
@@ -1329,7 +1332,7 @@ varying vec3 vMondo; uniform vec3 occhio; uniform sampler2D geo; uniform vec3 ne
     // ogni parola è scritta per terra sul suo incrocio, grande quanto pesa: i corsi che ne partono sono le sue relazioni
     lista.forEach((P, i) => {
       const imp = 1 - i / lista.length, U = URB.parole.get(P.w); if (!U || URB.pagina) return
-      const [x, z] = URB.forma === 'viva' ? [U.x, U.z + 14 + imp * 6] : URB.nodoXZ(U.n), sc = scritta(P.w, 5 + imp * 7, URB.forma === 'viva' ? '#3a3036' : '#f1ece2', 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
+      const [x, z] = URB.forma === 'viva' ? [U.x, U.z + 14 + imp * 6] : URB.nodoXZ(U.n), sc = scritta(P.w, 5 + imp * 7, URB.forma === 'viva' ? (U.colore ?? '#3a3036') : '#f1ece2', 600); sc.rotation.set(-Math.PI / 2, 0, 0); sc.position.set(x, 0.3, z); sc.renderOrder = 4; scena.add(sc)
       const anello = new THREE.Mesh(new THREE.RingGeometry(9 + imp * 4, 9.8 + imp * 4, 48), new THREE.MeshBasicMaterial({ color: 0xf1ece2, transparent: true, opacity: 0.5, depthWrite: false })); anello.rotation.x = -Math.PI / 2; anello.position.set(x, 0.25, z); if (URB.forma !== 'viva') scena.add(anello)
       sc.userData = { tipo: 'parola', P }; cliccabili.push(sc); P.mesh = sc; P.base = new THREE.Vector3(x, 0, z)
     })
@@ -1660,7 +1663,10 @@ vec3 prato9(vec3 base, vec2 p){
     const libera = (x, z, c, s) => { if (vicino(x, z, REGIA.passo * 3.05)) return false; for (const [a, b] of [[0, 0], [-11, -13], [11, -13], [-11, 13], [11, 13]]) { const px = x + a * c + b * s, pz = z - a * s + b * c; if (!URB.suoloLibero(px, pz) || URB.muro?.(px, pz)) return false } return true }
     // il gruppo di ogni tavola: la parola più pesante che nomina (per sfogliare le simili)
     const PAR = [...URB.parole.values()].map(P => ({ P, r: radiceP(P.w) })), gruppi = new Map()
-    for (const p of D.punti) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0], k = m ? 'w:' + m.P.w : 'q:' + p.q; if (!gruppi.has(k)) gruppi.set(k, { P: m?.P, q: p.q, pila: [] }); gruppi.get(k).pila.push(p) }
+    // se il titolo non nomina nessuna parola, la tavola va alla parola più vicina tra quelle che la sua sala pensa (o la più vicina in assoluto)
+    const conQ = new Map((D.quartieri ?? []).map(q => [q.id, (q.concetti ?? []).map(w => URB.parole.get(w)).filter(Boolean)]))
+    const vicinaP = p => { const [x, z] = URB.W ? URB.W(p.x, p.y) : [X(p.x), Z(p.y)], L = conQ.get(p.q)?.length ? conQ.get(p.q) : [...URB.parole.values()]; let b = null, bd = Infinity; for (const P of L) { const d = Math.hypot(P.x - x, P.z - z); if (d < bd) { bd = d; b = P } } return b }
+    for (const p of D.punti) { const t = (p.t ?? '').toLowerCase(), m = PAR.filter(q => t.includes(q.r)).sort((a, b) => b.P.peso - a.P.peso)[0]?.P ?? vicinaP(p), k = m ? 'w:' + m.w : 'q:' + p.q; if (!gruppi.has(k)) gruppi.set(k, { P: m, q: p.q, pila: [] }); gruppi.get(k).pila.push(p) }
     const gruppoDi = new Map(); for (const G of gruppi.values()) { G.pila.sort((a, b) => b.g - a.g); G.G = G; for (const p of G.pila) gruppoDi.set(p.id, G) }
     if (URB.tavPosti) for (const p of D.punti) { const q = URB.tavPosti.get(p.id); if (!q) continue; const T = { x: q.x, z: q.z, ry: q.ry, p, i: TAV.length }; TAV.push(T); const kk = hk(Math.floor(T.x / HC), Math.floor(T.z / HC)); if (!hash.has(kk)) hash.set(kk, []); hash.get(kk).push(T) }
     // ── l'ossatura: una maglia irregolare (come in Townscaper): un reticolo esagonale, i triangoli uniti a caso in
@@ -1726,22 +1732,27 @@ vec3 prato9(vec3 base, vec2 p){
         const T = { x: posto[0], z: posto[1], ry, p, i: TAV.length }; TAV.push(T); const kk = hk(Math.floor(T.x / HC), Math.floor(T.z / HC)); if (!hash.has(kk)) hash.set(kk, []); hash.get(kk).push(T) } }
     // il mosaico: poche tele grandi, una cella per tavola (il titolo stampato, poi la miniatura quando arriva)
     const CWc = LEGGERA ? 32 : 64, CHc = LEGGERA ? 40 : 80, AW = LEGGERA ? 1024 : 2048, COLS = AW / CWc, ROWS = 25, AH = ROWS * CHc, PER = COLS * ROWS, TELE = []
+    // la fascetta della parola: sul piede di ogni tavola il colore della parola a cui appartiene (si legge da lontano di chi è)
+    const banda = (g, T) => { const P = gruppoDi.get(T.p.id)?.P; if (!P) return; g.fillStyle = URB.coloreParola(P); g.fillRect(T.cella[0] + 1, T.cella[1] + CHc - 1 - Math.max(2, CHc * 0.1), CWc - 2, Math.max(2, CHc * 0.1)) }
     const cartolina = (g, p, x, y, w, h) => { g.fillStyle = '#f2ece0'; g.fillRect(x, y, w, h); g.fillStyle = '#16121b'; g.fillRect(x + w * 0.1, y + h * 0.1, w * 0.25, Math.max(1, h * 0.02)); g.font = `600 ${Math.max(4, w * 0.11)}px Inter, sans-serif`; let riga = '', yy = y + h * 0.25, lh = w * 0.13
       for (const parola of (p.t || 'senza titolo').split(/\s+/)) { if (g.measureText(riga + ' ' + parola).width > w * 0.8) { g.fillText(riga, x + w * 0.1, yy); riga = parola; yy += lh; if (yy > y + h * 0.85) return } else riga = riga ? riga + ' ' + parola : parola } g.fillText(riga, x + w * 0.1, yy) }
     for (let a = 0; a * PER < TAV.length; a++) { const parte = TAV.slice(a * PER, (a + 1) * PER), cv = document.createElement('canvas'); cv.width = AW; cv.height = AH; const g = cv.getContext('2d'); g.fillStyle = '#f2ece0'; g.fillRect(0, 0, AW, AH)
       const pos = [], uv = [], ind = []
-      parte.forEach((T, j) => { const cx = (j % COLS) * CWc, cy = Math.floor(j / COLS) * CHc; T.tela = a; T.cella = [cx, cy]; cartolina(g, T.p, cx + 1, cy + 1, CWc - 2, CHc - 2)
+      parte.forEach((T, j) => { const cx = (j % COLS) * CWc, cy = Math.floor(j / COLS) * CHc; T.tela = a; T.cella = [cx, cy]; cartolina(g, T.p, cx + 1, cy + 1, CWc - 2, CHc - 2); banda(g, T)
         const b = pos.length / 3, c = Math.cos(T.ry), s = Math.sin(T.ry), y = 0.3; const tw = T.w ?? TW, th = T.h ?? TH; for (const [u, v] of [[-tw / 2, th / 2], [tw / 2, th / 2], [tw / 2, -th / 2], [-tw / 2, -th / 2]]) pos.push(T.x + u * c + v * s, y, T.z - u * s + v * c)
         const u0 = (cx + 1) / AW, u1 = (cx + CWc - 1) / AW, v0 = 1 - (cy + CHc - 1) / AH, v1 = 1 - (cy + 1) / AH; uv.push(u0, v0, u1, v0, u1, v1, u0, v1); ind.push(b, b + 1, b + 2, b, b + 2, b + 3) })
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind)
       const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = R.capabilities.getMaxAnisotropy()
       { const op = [], oi = []; parte.forEach((T, j) => { const c = Math.cos(T.ry), s2 = Math.sin(T.ry), tw = (T.w ?? TW) + 1.6, th = (T.h ?? TH) + 1.6, b = op.length / 3; for (const [u, v] of [[-tw / 2, th / 2], [tw / 2, th / 2], [tw / 2, -th / 2], [-tw / 2, -th / 2]]) op.push(T.x + 0.9 + u * c + v * s2, 0.27, T.z + 0.9 - u * s2 + v * c); oi.push(b, b + 1, b + 2, b, b + 2, b + 3) })
-        const og = new THREE.BufferGeometry(); og.setAttribute('position', new THREE.Float32BufferAttribute(op, 3)); og.setIndex(oi); const om = new THREE.Mesh(og, new THREE.MeshBasicMaterial({ color: 0x1a140f, transparent: true, opacity: 0.22, depthWrite: false })); om.renderOrder = 2; scena.add(om) } // l'ombra della tavola: la figura sta davanti
+        const og = new THREE.BufferGeometry(); og.setAttribute('position', new THREE.Float32BufferAttribute(op, 3)); og.setIndex(oi); const om = new THREE.Mesh(og, new THREE.MeshBasicMaterial({ color: 0x1a140f, transparent: true, opacity: 0.22, depthWrite: false })); om.renderOrder = 2; scena.add(om)
+        // il passe-partout: sotto ogni tavola un margine sottile nel colore della sua parola; le tavole vicine della stessa parola fanno un'isola sola
+        const mp = [], mc = [], mi = []; parte.forEach(T => { const P = gruppoDi.get(T.p.id)?.P; if (!P) return; const col = new THREE.Color(URB.coloreParola(P)), c = Math.cos(T.ry), s2 = Math.sin(T.ry), tw = (T.w ?? TW) + 6.5, th = (T.h ?? TH) + 6.5, b = mp.length / 3; for (const [u, v] of [[-tw / 2, th / 2], [tw / 2, th / 2], [tw / 2, -th / 2], [-tw / 2, -th / 2]]) { mp.push(T.x + u * c + v * s2, 0.25, T.z - u * s2 + v * c); mc.push(col.r, col.g, col.b) } mi.push(b, b + 1, b + 2, b, b + 2, b + 3) })
+        if (mp.length) { const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3)); mg.setAttribute('color', new THREE.Float32BufferAttribute(mc, 3)); mg.setIndex(mi); const mm = new THREE.Mesh(mg, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.72, depthWrite: false })); mm.renderOrder = 1; scena.add(mm) } } // l'ombra della tavola: la figura sta davanti
       const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx })); m.userData = { tipo: 'campo', lista: parte }; cliccabili.push(m); scena.add(m); TELE.push({ g, tx, sporca: false }) }
     // le miniature arrivano piano piano, poche alla volta
     { const coda = TAV.filter(T => T.p.mini || T.p.img); let vivi = 0
       const prossima = () => { while (vivi < 8 && coda.length) { const T = coda.shift(), im = new Image(); vivi++
-        im.onload = () => { const Tl = TELE[T.tela]; Tl.g.drawImage(im, T.cella[0] + 1, T.cella[1] + 1, CWc - 2, CHc - 2); Tl.sporca = true; vivi--; prossima() }
+        im.onload = () => { const Tl = TELE[T.tela]; Tl.g.drawImage(im, T.cella[0] + 1, T.cella[1] + 1, CWc - 2, CHc - 2); banda(Tl.g, T); Tl.sporca = true; vivi--; prossima() }
         im.onerror = () => { vivi--; prossima() }; im.src = T.p.mini ? `mini/${T.p.id}.jpg` : `img/${T.p.id}.jpg` } }
       prossima(); setInterval(() => { for (const Tl of TELE) if (Tl.sporca) { Tl.sporca = false; Tl.tx.needsUpdate = true } }, 600) }
     // da vicino: le tavole intorno allo sguardo prendono l'immagine vera (o il titolo leggibile)
@@ -1759,6 +1770,18 @@ vec3 prato9(vec3 base, vec2 p){
         if (T.p.img || T.p.mini) carica2.load(T.p.img ? `img/${T.p.id}.jpg` : `mini/${T.p.id}.jpg`, t => { if (!VICINE.has(T)) { t.dispose(); return } t.encoding = THREE.sRGBEncoding; t.anisotropy = R.capabilities.getMaxAnisotropy(); mat.map = t; mat.visible = true; mat.needsUpdate = true })
         else { mat.map = titoloTx(T.p); mat.visible = true }
         VICINE.set(T, m); scena.add(m); cliccabili.push(m) } }
+    // i fili: da ogni parola parte un filo sottile del suo colore verso ogni gruppo delle sue tavole (dove sono nate), così si legge
+    // dove una parola tiene le sue tavole anche quando sono lontane; i fili si piegano appena, come fili posati per terra
+    { const fp = [], fc = [], fi = [], perW2 = new Map(); for (const T of TAV) { const G = gruppoDi.get(T.p.id); if (!G?.P) continue; if (!perW2.has(G.P)) perW2.set(G.P, []); perW2.get(G.P).push(T) }
+      for (const [P, L] of perW2) { const U = URB.parole.get(P.w); if (!U) continue; const cl = new Map(); for (const T of L) { const k = Math.round(T.x / 110) + ',' + Math.round(T.z / 110); if (!cl.has(k)) cl.set(k, []); cl.get(k).push(T) }
+        const col = new THREE.Color(URB.coloreParola(P))
+        for (const g of cl.values()) { if (g.length < 3) continue; const x1 = g.reduce((a, T) => a + T.x, 0) / g.length, z1 = g.reduce((a, T) => a + T.z, 0) / g.length, dx = x1 - U.x, dz = z1 - U.z, L0 = Math.hypot(dx, dz); if (L0 < (U.r ?? 20) + 20 || L0 > 1400) continue
+          const nx = -dz / L0, nz = dx / L0, curv = ((hashN0(P.w + g.length) % 100) / 100 - 0.5) * 0.25 * L0, w = 1.4 + Math.min(3, g.length * 0.12), pts = []
+          for (let i = 0; i <= 24; i++) { const t = i / 24, b = 4 * t * (1 - t); pts.push([U.x + dx * t + nx * curv * b, U.z + dz * t + nz * curv * b]) }
+          const st = (U.r ?? 20) / L0, en = 1 - 14 / L0
+          for (let i = 0; i < pts.length - 1; i++) { const t = i / 24; if (t < st || t > en) continue; const [ax, az] = pts[i], [bx, bz] = pts[i + 1], ex = bx - ax, ez = bz - az, l = Math.hypot(ex, ez) || 1, ux = -ez / l * w / 2, uz = ex / l * w / 2, b0 = fp.length / 3
+            fp.push(ax - ux, 0.3, az - uz, ax + ux, 0.3, az + uz, bx + ux, 0.3, bz + uz, bx - ux, 0.3, bz - uz); for (let k = 0; k < 4; k++) fc.push(col.r, col.g, col.b); fi.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3) } } }
+      if (fp.length) { const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3)); g2.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3)); g2.setIndex(fi); const fm = new THREE.Mesh(g2, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false })); fm.renderOrder = 3; scena.add(fm) } }
     URB.tavVicine = (x, z, r) => { const out = [], i0 = Math.floor((x - r) / HC), i1 = Math.floor((x + r) / HC), j0 = Math.floor((z - r) / HC), j1 = Math.floor((z + r) / HC); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const T of hash.get(hk(i, j)) ?? []) if (Math.hypot(T.x - x, T.z - z) < r) out.push(T); return out }
     URB.sfogliaT = T => { const G = gruppoDi.get(T.p.id); sfoglia(G, Math.max(0, G.pila.indexOf(T.p))) }
     window.__pile = TAV.length; if (!URB.pagina) URB.giro = Math.min(4800, Math.max(1700, 2.3 * Math.max(...TAV.map(T => Math.hypot(T.x - PZ.x, T.z - PZ.z)))))
