@@ -5,6 +5,27 @@
 import { chromium } from 'playwright-core'
 import { spawn, execFileSync } from 'node:child_process'
 import { gzipSync, gunzipSync } from 'node:zlib'
+
+// la dieta della memoria: quello che cresce a ogni giro senza fermarsi va tenuto in misura, se no l'archivio prima o poi
+// non passa più (il 1° dicembre il verbale della città, 60 giornate da 800 KB l'una, l'ha portato oltre i 100 MB).
+// Le opere recenti restano intere; delle vecchie restano quello che serve a ricordarle e a sceglierle (titolo, testo,
+// verdetto, misure, palette, parole, strumenti tenuti), non il dibattito per esteso e i parametri di ogni gesto.
+const RECENTI = 1500
+function dieta(m) {
+  const mb = x => (JSON.stringify(x ?? null).length / 1e6).toFixed(1), prima = mb(m)
+  const S = m.state ?? {}
+  if (Array.isArray(S.diarioCitta)) S.diarioCitta = S.diarioCitta.slice(-20).map(g => ({ ...g, verbale: (g.verbale ?? []).slice(0, 300).map(v => ({ ...v, testo: String(v.testo ?? '').slice(0, 400) })) }))
+  const ws = (m.works ?? []).slice().sort((a, b) => (b.day - a.day) || String(b.createdAt).localeCompare(String(a.createdAt)))
+  const vecchie = new Set(ws.slice(RECENTI).map(w => w.id))
+  m.works = (m.works ?? []).map(w => !vecchie.has(w.id) || w.leggera ? w : {
+    ...w, leggera: true,
+    debate: w.debate ? { verdict: w.debate.verdict, accepted: [], args: [], verbale: [] } : w.debate,
+    gestures: (w.gestures ?? []).filter(g => g.kept).map(g => ({ tool: g.tool, kept: true })),
+    visual: w.visual ? { palette: w.visual.palette, features: w.visual.features, words: w.visual.words } : w.visual,
+  })
+  const parti = Object.entries(S).map(([k, v]) => [k, +mb(v)]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} ${v}`).join(', ')
+  log(`dieta della memoria: ${prima} → ${mb(m)} MB (opere ${mb(m.works)}; stato: ${parti})`)
+}
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
@@ -205,6 +226,7 @@ try {
     if (j) { writeFileSync(join(MEM, 'cassetto', `${id}.json`), j); tieni.add(id) }
   }
   for (const f of readdirSync(join(MEM, 'cassetto'))) if (!tieni.has(f.replace(/\.json$/, ''))) rmSync(join(MEM, 'cassetto', f))
+  dieta(m)
   writeFileSync(archZ, gzipSync(JSON.stringify({ state: m.state, works: m.works }), { level: 6 })); if (existsSync(arch)) rmSync(arch)
   log(`archivio salvato: ${(statSync(archZ).size / 1e6).toFixed(1)} MB compressi`)
   // i brani: solo delle ultime 12 sequenze
