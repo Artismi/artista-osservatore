@@ -2259,15 +2259,15 @@ vec3 prato9(vec3 base, vec2 p){
   const durata = t => 2.2 + t.testo.length * 0.055
   const vfum = new THREE.Vector3()
   const voci = h => {
-    const ore = Math.floor(h), now = performance.now() / 1000, attivi = new Set()
+    const ore = Math.floor(h), now = performance.now() / 1000, attivi = []
     if (ore !== vociOra && VOCI.style.display === 'block') disegnaVoci(ore)
     for (const c of CONV) { if (c.h !== ore) continue
       // per tutta la sua ora la conversazione gira: le battute una dopo l'altra, poi una pausa, poi daccapo (ognuna con la sua fase)
       const giro = c.turni.reduce((a, t) => a + durata(t) + 0.4, 0) + 5, x = (now + caso2(c.luogo + c.h + c.chi[0])() * giro) % giro; let t0 = 0
-      for (const [i, t] of c.turni.entries()) { const d = durata(t); if (x >= t0 && x < t0 + d) attivi.add(c.luogo + c.h + ':' + i + '|' + JSON.stringify([c.chi, t])); t0 += d + 0.4 } }
+      for (const [i, t] of c.turni.entries()) { const d = durata(t); if (x >= t0 && x < t0 + d) attivi.push([c.chi, t]); t0 += d + 0.4 } }
     // i fumetti: si riusano gli elementi
     let k = 0; const posti = []
-    for (const key of attivi) { const [c, t] = JSON.parse(key.slice(key.indexOf('|') + 1)), p = perId.get(t.chi); if (!p || !p.g.visible) continue
+    for (const [c, t] of attivi) { const p = perId.get(t.chi); if (!p || !p.g.visible) continue
       vfum.copy(p.g.position); vfum.y += 11; vfum.project(cam)
       if (Math.abs(vfum.x) > 1.05 || Math.abs(vfum.y) > 1.05 || O.dist > 900) continue
       const el = FUM[k] ?? (FUM[k] = Object.assign(document.createElement('div'), { className: 'fum' })); if (!el.parentNode) strFum.appendChild(el); k++
@@ -2491,7 +2491,7 @@ vec3 prato9(vec3 base, vec2 p){
     aggiornaOcchi(); if (NUVOLA) NUVOLA.uniforms.uT.value = ora / 1000; /* le lucine sui fili sono spente: sembravano gente che corre */
     for (const q of macchieSotto) if (!q.d.material.map && q.src.map) { q.d.material.map = q.src.map; q.d.material.color.set(0x9a9a9a); q.d.material.needsUpdate = true }
     { const h = oraCitta(); luce(h); sole.position.add(O.t); sole.target.position.copy(O.t); { const e = Math.min(1500, Math.max(160, O.dist * 0.8)), sc0 = sole.shadow.camera; if (Math.abs(sc0.right - e) > 1) { sc0.left = -e; sc0.right = e; sc0.top = e; sc0.bottom = -e; sc0.updateProjectionMatrix() } } OR.el.textContent = `ore ${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')} · giornata ${D.giorno ?? ''}`
-      muoviGente(h, dt); voci(h) }
+      muoviGente(h, dt); try { voci(h) } catch (e) { if (!window.__vociErr) { window.__vociErr = String(e); console.warn('voci:', e) } } }
     { const vic = Math.max(0, Math.min(1, 1 - (O.dist - 150) / 350)); for (const m of cartMat) m.opacity = 0.9 * vic } // i cartellini si leggono solo da vicino
     const tt = ora / 1000; for (const m of fondiVivi) m.uniforms.u_time.value = tt; for (const m of ologrammi) m.uniforms.t.value = tt
     { const ry = Math.round((O.yaw - Math.PI / 4) / (Math.PI / 2)) * (Math.PI / 2); for (const m of scritte) m.rotation.y = ry }
