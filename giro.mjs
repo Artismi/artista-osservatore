@@ -4,6 +4,7 @@
 // salva la memoria e il sito, e si spegne.
 import { chromium } from 'playwright-core'
 import { spawn, execFileSync } from 'node:child_process'
+import { gzipSync, gunzipSync } from 'node:zlib'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
@@ -55,11 +56,12 @@ try {
   await pg.waitForFunction(() => window.__artista, null, { timeout: 60000 })
 
   // la memoria
-  const arch = join(MEM, 'archivio.json')
-  if (existsSync(arch)) {
+  // l'archivio sta compresso (archivio.json.gz): in chiaro ha passato i 100 MB, il limite di GitHub per un file
+  const arch = join(MEM, 'archivio.json'), archZ = arch + '.gz'
+  if (existsSync(archZ) || existsSync(arch)) {
     // l'archivio passa come testo, a pezzi: come oggetto, oltre una certa misura, il messaggio verso il browser diventa
     // troppo grande e il browser cade (è quello che ha fermato il ciclo il 29 novembre, quando l'archivio ha passato i 70 MB)
-    const a = JSON.parse(readFileSync(arch, 'utf8'))
+    const a = JSON.parse(existsSync(archZ) ? gunzipSync(readFileSync(archZ)).toString('utf8') : readFileSync(arch, 'utf8'))
     a.images = {}
     const testo = JSON.stringify(a), PEZZO = 8_000_000
     await pg.evaluate(() => { window.__arch = [] })
@@ -203,7 +205,8 @@ try {
     if (j) { writeFileSync(join(MEM, 'cassetto', `${id}.json`), j); tieni.add(id) }
   }
   for (const f of readdirSync(join(MEM, 'cassetto'))) if (!tieni.has(f.replace(/\.json$/, ''))) rmSync(join(MEM, 'cassetto', f))
-  writeFileSync(arch, JSON.stringify({ state: m.state, works: m.works }))
+  writeFileSync(archZ, gzipSync(JSON.stringify({ state: m.state, works: m.works }), { level: 6 })); if (existsSync(arch)) rmSync(arch)
+  log(`archivio salvato: ${(statSync(archZ).size / 1e6).toFixed(1)} MB compressi`)
   // i brani: solo delle ultime 12 sequenze
   if (existsSync(join(MEM, 'audio'))) {
     const tieni = new Set((await pg.evaluate(() => window.__artista.perIlSito())).sequenze.slice(0, 12).map(e => `${e.id}.mp3`))
