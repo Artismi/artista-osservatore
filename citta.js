@@ -2242,18 +2242,18 @@ vec3 prato9(vec3 base, vec2 p){
   const FUM = [], strFum = document.createElement('div'); strFum.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:4'; document.body.appendChild(strFum)
   const stFum = document.createElement('style'); stFum.textContent = `.fum{position:absolute;max-width:230px;padding:7px 10px 8px;background:#f3ecdf;color:#1d1a16;font:12.5px/1.32 'Iowan Old Style',Georgia,serif;border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.35);transform:translate(-50%,-100%);transition:opacity .35s}
 .fum b{display:block;font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:2px}
-.fum:after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:7px solid transparent;border-top-color:#f3ecdf;border-bottom:0}
-.fum.contro{background:#f1d9cc}.fum.propone,.fum.lega{background:#dfe8d8}.fum.chiede{background:#dde3ec}
+.fum s{display:block;text-decoration:none;font:9px/1.3 'JetBrains Mono',monospace;opacity:.5;margin-top:4px}.fum u{display:block;text-decoration:none;font:9.5px 'JetBrains Mono',monospace;color:#8a5a00;margin-top:3px}.fum:after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:7px solid transparent;border-top-color:#f3ecdf;border-bottom:0}
+.fum.contro,.fum.contesta,.fum.insiste{background:#f1d9cc}.fum.aggiunge,.fum.concede{background:#dfe8d8}.fum.chiede,.fum.ammette{background:#dde3ec}
 #voci{position:fixed;right:18px;top:52px;bottom:18px;width:330px;overflow:auto;background:rgba(14,13,12,.86);color:#e8e2d6;font:12.5px/1.45 Georgia,serif;padding:14px 16px;z-index:6;display:none;border:1px solid #3a352e}
 #voci h3{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin:16px 0 6px}#voci .c{margin:0 0 12px;padding-left:10px;border-left:2px solid #5a5248}#voci .c.ora{border-color:#e9c46a}
-#voci .t{opacity:.6;font:10px 'JetBrains Mono',monospace;margin-bottom:3px}#voci .e{opacity:.6;font-style:italic;margin-top:3px}#voci i{font-style:normal;opacity:.55;font:10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}`
+#voci .t{opacity:.6;font:10px 'JetBrains Mono',monospace;margin-bottom:3px}#voci .e{opacity:.6;font-style:italic;margin-top:3px}#voci .p{font:9.5px/1.3 'JetBrains Mono',monospace;opacity:.45;margin:1px 0 4px 10px}#voci .k{color:#e9c46a;font:10px 'JetBrains Mono',monospace;margin:1px 0 4px 10px}#voci i{font-style:normal;opacity:.55;font:10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}`
   document.head.appendChild(stFum)
   const VOCI = document.createElement('div'); VOCI.id = 'voci'; document.body.appendChild(VOCI)
   if (CONV.length) { const b = document.createElement('button'); b.textContent = `voci · ${CONV.length}`; b.style.cssText = 'position:fixed;top:14px;right:120px;z-index:7;background:#1d1a16;color:#e8e2d6;border:1px solid #5a5248;font:11px JetBrains Mono,monospace;letter-spacing:.1em;padding:5px 10px;cursor:pointer'; b.onclick = () => { VOCI.style.display = VOCI.style.display === 'block' ? 'none' : 'block'; disegnaVoci(Math.floor(oraCitta())) }; document.body.appendChild(b) }
   const LUOGO_NOME = id => D.vita?.luoghi?.find(l => l.id === id)?.nome ?? (id.startsWith('strada') ? 'per strada' : id)
   let vociOra = -1
   const disegnaVoci = h => { if (VOCI.style.display !== 'block') return; vociOra = h
-    VOCI.innerHTML = `<div style="font:500 10px JetBrains Mono,monospace;letter-spacing:.2em;text-transform:uppercase;opacity:.6">cosa si dicono · giorno ${D.giorno}</div>` + CONV.slice().sort((a, b) => a.h - b.h).map(c => `<div class="c${c.h === h ? ' ora' : ''}"><div class="t">${String(c.h).padStart(2, '0')}:00 · ${esc(LUOGO_NOME(c.luogo))} · ${esc(c.tema)}</div>${c.turni.map(t => `<div><b>${esc(nomeV(t.chi))}</b> <i>${esc(t.atto)}</i> ${esc(t.testo)}</div>`).join('')}<div class="e">→ ${esc(c.esito)}</div></div>`).join('')
+    VOCI.innerHTML = `<div style="font:500 10px JetBrains Mono,monospace;letter-spacing:.2em;text-transform:uppercase;opacity:.6">cosa si dicono · giorno ${D.giorno}</div>` + CONV.slice().sort((a, b) => a.h - b.h).map(c => `<div class="c${c.h === h ? ' ora' : ''}"><div class="t">${String(c.h).padStart(2, '0')}:00 · ${esc(LUOGO_NOME(c.luogo))} · ${esc(c.tema)}</div>${c.turni.map(t => `<div><b>${esc(nomeV(t.chi))}</b> <i>${esc(t.atto)}</i> ${esc(t.testo)}${t.pensa ? `<div class="p">⟜ ${esc(t.pensa)}</div>` : ''}${t.cambia ? `<div class="k">↻ ${esc(t.cambia)}</div>` : ''}</div>`).join('')}<div class="e">→ ${esc(c.esito)}</div></div>`).join('')
     VOCI.querySelector('.ora')?.scrollIntoView({ block: 'center' }) }
   // dentro l'ora, i turni si susseguono; ogni battuta resta quanto serve a leggerla (2,2 s + 55 ms a lettera)
   const durata = t => 2.2 + t.testo.length * 0.055
@@ -2266,13 +2266,17 @@ vec3 prato9(vec3 base, vec2 p){
       const giro = c.turni.reduce((a, t) => a + durata(t) + 0.4, 0) + 5, x = (now + caso2(c.luogo + c.h + c.chi[0])() * giro) % giro; let t0 = 0
       for (const [i, t] of c.turni.entries()) { const d = durata(t); if (x >= t0 && x < t0 + d) attivi.add(c.luogo + c.h + ':' + i + '|' + JSON.stringify([c.chi, t])); t0 += d + 0.4 } }
     // i fumetti: si riusano gli elementi
-    let k = 0
+    let k = 0; const posti = []
     for (const key of attivi) { const [c, t] = JSON.parse(key.slice(key.indexOf('|') + 1)), p = perId.get(t.chi); if (!p || !p.g.visible) continue
       vfum.copy(p.g.position); vfum.y += 11; vfum.project(cam)
       if (Math.abs(vfum.x) > 1.05 || Math.abs(vfum.y) > 1.05 || O.dist > 900) continue
       const el = FUM[k] ?? (FUM[k] = Object.assign(document.createElement('div'), { className: 'fum' })); if (!el.parentNode) strFum.appendChild(el); k++
-      el.className = 'fum ' + t.atto; const html = `<b>${esc(nomeV(t.chi))}${t.a ? ' → ' + esc(nomeV(t.a)) : ''}</b>${esc(t.testo)}`; if (el.__h !== html) { el.innerHTML = html; el.__h = html }
-      el.style.left = ((vfum.x * 0.5 + 0.5) * innerWidth) + 'px'; el.style.top = ((-vfum.y * 0.5 + 0.5) * innerHeight) + 'px'; el.style.opacity = O.dist > 600 ? '0.55' : '1'
+      el.className = 'fum ' + t.atto; const html = `<b>${esc(nomeV(t.chi))}${t.a ? ' → ' + esc(nomeV(t.a)) : ''}</b>${esc(t.testo)}${t.pensa && O.dist < 450 ? `<s>⟜ ${esc(t.pensa)}</s>` : ''}${t.cambia ? `<u>↻ ${esc(t.cambia)}</u>` : ''}`; if (el.__h !== html) { el.innerHTML = html; el.__h = html }
+      let fx = (vfum.x * 0.5 + 0.5) * innerWidth, fy = (-vfum.y * 0.5 + 0.5) * innerHeight
+      // due fumetti nello stesso punto: quello nuovo sale sopra l'altro
+      for (const q of posti) if (Math.abs(q[0] - fx) < 240 && Math.abs(q[1] - fy) < q[2] + 8) fy = q[1] - q[2] - 12
+      posti.push([fx, fy, el.offsetHeight || 60])
+      el.style.left = fx + 'px'; el.style.top = fy + 'px'; el.style.opacity = O.dist > 600 ? '0.55' : '1'
       el.style.fontSize = O.dist > 450 ? '11px' : '12.5px'
       // chi ascolta si gira verso chi parla
       for (const id of c) { const q = perId.get(id); if (!q || q === p || q.via) continue; const ry = Math.atan2(p.g.position.x - q.g.position.x, p.g.position.z - q.g.position.z); if (q.posto && Math.hypot(p.g.position.x - q.g.position.x, p.g.position.z - q.g.position.z) < 40) q.posto.yaw = ry }
