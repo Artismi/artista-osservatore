@@ -14,7 +14,15 @@ const RECENTI = 1500
 function dieta(m) {
   const mb = x => (JSON.stringify(x ?? null).length / 1e6).toFixed(1), prima = mb(m)
   const S = m.state ?? {}
+  // i nomi dei linguaggi incrociati non devono esplodere (vedi normaLing in linguaggi.ts): qui la stessa regola, per sicurezza
+  const norma = id => { const ps = String(id ?? '').split('×').filter(Boolean), n = new Map(); ps.forEach((p, i) => n.set(p, (n.get(p) ?? 0) + 1 + (ps.length - i) * 1e-6)); return [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).sort().join('×') }
+  if (S.linguaggi) { const vis = new Map(); for (const L of S.linguaggi.nati ?? []) { const x = { ...L, id: norma(L.id), genitori: L.genitori?.map(norma), radici: (L.radici ?? []).slice(0, 12), follie: (L.follie ?? []).slice(0, 8) }; const v = vis.get(x.id); if (!v || (x.punteggio ?? 0) > (v.punteggio ?? 0)) vis.set(x.id, x) } S.linguaggi.nati = [...vis.values()]; S.linguaggi.storia = (S.linguaggi.storia ?? []).map(x => ({ ...x, id: norma(x.id) })) }
+  if (S.registri && Object.keys(S.registri).some(k => k.length > 80)) { const N = {}; for (const [k, x] of Object.entries(S.registri)) { const k2 = norma(k), y = N[k2]; if (!y) N[k2] = { ...x }; else { const n = (y.n + x.n) || 1; N[k2] = { n: y.n + x.n, m: (y.m * y.n + x.m * x.n) / n, s2: (y.s2 * y.n + x.s2 * x.n) / n } } } S.registri = N }
   if (Array.isArray(S.diarioCitta)) S.diarioCitta = S.diarioCitta.slice(-20).map(g => ({ ...g, verbale: (g.verbale ?? []).slice(0, 300).map(v => ({ ...v, testo: String(v.testo ?? '').slice(0, 400) })) }))
+  // le co-occorrenze delle parole: un milione e mezzo di coppie con 15 decimali. Si arrotondano e si tengono le 700 mila
+  // più forti (sotto una co-occorrenza piena sono rumore di una frase sola)
+  const co = S.words?.cooc
+  if (co && Object.keys(co).length > 700000) { const es = Object.entries(co).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 700000); S.words.cooc = Object.fromEntries(es.map(([k, v]) => [k, Math.round(v * 100) / 100])) }
   const ws = (m.works ?? []).slice().sort((a, b) => (b.day - a.day) || String(b.createdAt).localeCompare(String(a.createdAt)))
   const vecchie = new Set(ws.slice(RECENTI).map(w => w.id))
   m.works = (m.works ?? []).map(w => !vecchie.has(w.id) || w.leggera ? w : {
