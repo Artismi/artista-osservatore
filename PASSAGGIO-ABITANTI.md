@@ -25,11 +25,13 @@ Ciao. Riprendi un lavoro avviato in un'altra chat. Leggi tutto prima di toccare 
 - **I nomi se li scelgono loro.** Si danno soprannomi, li cambiano, li danno ai figli.
 
 ## Stato
-- **Live** (`main` = 80c7b23): il cervello degli abitanti (corpo, chimica, cervello che impara, sogno, generazioni, nascite e morti). Le mani e i nomi **non sono live**.
-- **Codice:** monorepo `Artismi/mader`, ramo `citta-interna`, commit in testa 38fea60.
+- **Live** (`main` = 80c7b23): il cervello degli abitanti (corpo, chimica, cervello che impara, sogno, generazioni, nascite e morti). Mani, nomi e mestiere **non sono live**.
+- **Codice:** monorepo `Artismi/mader`.
+  - Ramo `citta-interna`: mani e nomi, commit in testa 38fea60.
+  - Ramo **`mestiere`**: parte da 38fea60 e aggiunge 11 commit, in testa 4b7ed68. **È il ramo di lavoro attuale.** Una sessione intermedia (il punto 5) ci ha lavorato ed è rimasta bloccata.
   - La sorgente è in `src/lib/studio-agent/`; si sincronizza con `node apps/artista/scripts/sync.mjs`.
   - `apps/artista/src/lib/studio-agent/giro.ts` e `transport.ts` esistono solo nell'app: il secondo l'ho modificato lì direttamente.
-- **Build di prova:** repo del giro, ramo `claude/vibrant-darwin-sn98r9` (d7b9bc6), con `app/` ricostruita. Non è su `main`.
+- **Build di prova:** repo del giro, ramo `claude/vibrant-darwin-sn98r9`. L'ultima è bebbcd3, cioè `mestiere` 4b7ed68, con `app/public/stateyour` ricopiato a 28d492e. Non è su `main`.
 
 ## Cosa è stato fatto in questa chat
 
@@ -80,6 +82,40 @@ Ciao. Riprendi un lavoro avviato in un'altra chat. Leggi tutto prima di toccare 
 
 ### 4. Testi tagliati
 - `breve()` in `redazione.ts`: le frasi finiscono intere o con i puntini.
+
+### 5. Il mestiere (ramo `mestiere`, non live)
+Le tue richieste:
+- libertà completa;
+- ogni generatore, stateyour, ricetta, stile e manuale comandato nei minimi dettagli, non a caso;
+- conoscere strumenti, concetti, immagini, metodi rappresentativi, narrativi, metaforici e illustrativi.
+
+Cosa c'è:
+- **`mind/progetto.ts`:** chi lavora progetta la tavola prima di toccarla.
+  - Sceglie il metodo: rappresentativo, metaforico, narrativo, illustrativo o astratto.
+  - Il soggetto viene dall'iconografia. Piano e posizione dipendono dal suo gusto e dalla firma.
+  - I colori sono veri o dichiarati; i trattamenti sono solo tra gli strumenti che conosce.
+  - Prova più inquadrature in fila e tiene la migliore secondo la misura di stateyour. Se il soggetto non si vede, si avvicina.
+- **`mind/iconografia.ts`:** soggetti con radici, temi, qualità e scala, con i comandi precisi per ogni strumento.
+  - Ci sono anche rosone, corridoio, tessuto, deriva, campitura, carta da parati, fregio e tracce del cosmo.
+- **Strumenti nuovi**, tutti dai dati veri di stateyour:
+  - `hands/cosmo.ts`: ragnatela cosmica 3D, galassia, campo di stelle (puntato dove le stelle ci sono), sistema con orbite;
+  - `hands/fotocosmo.ts`;
+  - `hands/atomi.ts`: acqua molecolare, salgemma, quarzo, ghiaccio;
+  - `hands/roccia.ts`: granito, basalto, vetro, fiocco di Nakaya, sedimento.
+- **`mind/motivi.ts`:** camera, cristallo e universo scelgono il motivo per quello che dice, e lo verificano con la misura del mondo. Basta indirizzi numerici a caso.
+  - Camera: per forma, cioè tracce, carta da parati (17 gruppi) e fregio (7).
+  - Cristallo: per famiglia di sguardo e carattere.
+- **`mind/comandi.ts`:** chi è al lavoro comanda gli strumenti con il suo gusto e la sua firma, e ogni scelta ha il suo perché.
+  - Riguarda praticamente tutti gli strumenti: pattern, caleido, ornato, flusso, mosaico, dither, retino, effetti, look, forme, pennello, parole, grana, tagli, disposizione, fondo, shader, duotono, deformazione, grafico, ombra, fuori registro, acqua, luce, vetro, particelle, sciame…
+  - Lo stesso vale per le ricette del laboratorio a mano libera.
+  - Se il progetto ha già fissato una manopola, il comando non la tocca.
+- **Il copione è un consiglio:**
+  - ognuno decide quanti gesti fare, e chi è libero rompe il linguaggio;
+  - il quaderno esplora intorno alla proposta comandata, e salta a caso solo chi è libero.
+- **`mind/regista.ts`:** chi cura il reel misura le tavole e sceglie il modo con i geni della sua mano e la noia dei modi recenti.
+  - I modi sono quattro: tavole animate, coreografo, montaggio a inquadrature, regia di carte.
+  - Montaggio e regia prima non erano collegati a niente; ora girano.
+- **`mind/laboratorio.ts`:** banco comune, attività per persona, analisi con la banda di Wundt, credito da due cerchie, Effort di Laban sul reel.
 
 ## Prove fatte
 - **Simulazione in node delle mani e dei nomi:** `mani-prova.ts` e `nomi-prova.ts` nello scratchpad. Le ricostruisci facilmente: caricano `archivio.json.gz` della memoria e fanno girare `viviGiornata`, più autori e esiti simulati.
