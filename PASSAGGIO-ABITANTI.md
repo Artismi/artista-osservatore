@@ -86,11 +86,11 @@ Ciao. Riprendi un lavoro avviato in un'altra chat. Leggi tutto prima di toccare 
 - **Primo giro vero in locale** (memoria live, `STUDI=2 SEQUENZA=si REEL=si PUBBLICA=no BOTTEGA=no`): uscita 0, 13 tavole.
   - le tavole di studio di Grazia Zampa (a mano libera) e di "chi pensa a «esempio»" (esercizio) sono molto più varie di prima;
   - la sequenza è stata curata da Tito Mezzalingua, con sei mani.
-- **Secondo giro (con "scelgono tutto"):** era ancora in corso al momento del passaggio, senza errori fino a lì. Log: `giro-mani2.log` nello scratchpad.
+- **Secondo giro (con "scelgono tutto"):** finito senza errori: 17 tavole nuove e una sequenza pronta (non pubblicata, in prova). Log: `giro-mani2.log` nello scratchpad.
   - Piero lavora dentro un linguaggio;
   - Renzo e l'urbanista, a quattro mani, hanno scritto codice: "uno shader cresciuto in 3 generazioni dai suoi alberi". È il primo uso del codice vivo in una tavola vera. Poi l'ha usato anche il curatore;
   - la sequenza l'ha curata Bonaria: ha scelto lei il tema («software»). Sei tavole su otto sono "a modo suo", con toni (Acido, Rosa notte, Sangue), caratteri e linguaggi diversi (brutalismo, glitch organico); due seguono il tono della regista;
-  - restano da guardare l'uscita finale e le immagini.
+  - restano da guardare le immagini.
 
 ## Come provare in locale
 1. `cd mader/apps/artista && node scripts/sync.mjs && npx tsc --noEmit -p tsconfig.json && npx next build`. Se mancano pacchetti del monorepo: `npm i --no-save onnxruntime-web@^1.30.0 @types/culori@^4.0.1 @types/matter-js@^0.20.2 @types/opentype.js@^1.3.10`.
