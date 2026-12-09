@@ -24,14 +24,18 @@ Ciao. Riprendi un lavoro avviato in un'altra chat. Leggi tutto prima di toccare 
 - **Loro devono scegliere tutto.** Devono usare tutti gli strumenti, anche quelli che modificano il codice dei generatori, ed evolversi: più creativi, diversi, sperimentali, ma anche capaci di ordinare, disordinare e migliorare nel tempo.
 - **I nomi se li scelgono loro.** Si danno soprannomi, li cambiano, li danno ai figli.
 
-## Stato
-- **Live** (`main` = 80c7b23): il cervello degli abitanti (corpo, chimica, cervello che impara, sogno, generazioni, nascite e morti). Mani, nomi e mestiere **non sono live**.
+## Stato (9 dicembre)
+- **Live** (`main` = 80c7b23): solo il cervello degli abitanti (corpo, chimica, cervello che impara, sogno, generazioni, nascite e morti). Mani, nomi, mestiere, discernimento e raccolte **non sono live**.
 - **Codice:** monorepo `Artismi/mader`.
   - Ramo `citta-interna`: mani e nomi, commit in testa 38fea60.
-  - Ramo **`mestiere`**: parte da 38fea60 e aggiunge 11 commit, in testa 4b7ed68. **È il ramo di lavoro attuale.** Una sessione intermedia (il punto 5) ci ha lavorato ed è rimasta bloccata.
+  - Ramo **`mestiere`**: è il ramo di lavoro, parte da 38fea60. Ci hanno lavorato più sessioni:
+    - la sessione del mestiere fino a 4b7ed68;
+    - questa sessione: a modo suo, discernimento e raccolte, fino a 976d4c1;
+    - **un'altra sessione ha ripreso il 9 dicembre** (e4bdd57…94e1518: occhio, intenzione, ricerca, messi da parte). Ha incorporato i miei commit, senza conflitti.
+  - **Prima di toccare `mestiere`: `git fetch` e guarda chi ci sta lavorando.** Due sessioni insieme sullo stesso ramo si pestano i piedi.
   - La sorgente è in `src/lib/studio-agent/`; si sincronizza con `node apps/artista/scripts/sync.mjs`.
-  - `apps/artista/src/lib/studio-agent/giro.ts` e `transport.ts` esistono solo nell'app: il secondo l'ho modificato lì direttamente.
-- **Build di prova:** repo del giro, ramo `claude/vibrant-darwin-sn98r9`. L'ultima è bebbcd3, cioè `mestiere` 4b7ed68, con `app/public/stateyour` ricopiato a 28d492e. Non è su `main`.
+  - `apps/artista/src/lib/studio-agent/giro.ts` e `transport.ts` esistono solo nell'app.
+- **Build di prova:** repo del giro, ramo `claude/vibrant-darwin-sn98r9`. L'ultima è 4370a029, cioè `mestiere` 72d21d7: non contiene ancora il lavoro dell'altra sessione. Non è su `main`.
 
 ## Cosa è stato fatto in questa chat
 
@@ -117,6 +121,43 @@ Cosa c'è:
   - Montaggio e regia prima non erano collegati a niente; ora girano.
 - **`mind/laboratorio.ts`:** banco comune, attività per persona, analisi con la banda di Wundt, credito da due cerchie, Effort di Laban sul reel.
 
+### 6. Più libertà e discernimento nelle sequenze (questa sessione)
+- **A modo suo:** chi non segue il regista prima cambiava solo tono e carattere. Ora progetta anche il soggetto, a volte partendo da una parola sua (`rendiScheda` con `proprio` e `parola`). Il progetto vale anche nelle tavole di parole.
+- **Nessuna ripetizione nella sequenza:**
+  - una frase con lo stesso attacco già usato si sostituisce con una frase dell'abitante (diario o pensiero), o con «E se X fosse Y?»;
+  - un pezzo del banco, o due pezzi dello stesso autore, non si stratificano due volte nella stessa sequenza.
+- **Correggere:** si tengono solo le immagini dell'altro, non i suoi testi (`base` in `rendiScheda`); sopra si scrive la propria tavola.
+- **Discernimento:** chi fa la tavola la guarda.
+  - Misura quanto è riuscita rispetto al suo gusto e quanto è distante dalle altre tavole della sequenza, con le 8 misure del gusto su `measure`.
+  - Se non è abbastanza (soglie dai geni: novità e ostinazione), la rifà a modo suo e tiene la migliore.
+  - Soglie attuali: distanza 0.05 + 0.1·novità, riuscita 0.62 + 0.2·ostinazione.
+  - Nel giro 12: Nora ha rifatto la sua e tenuto la seconda (84% contro 77%); Marco il Muto l'ha rifatta e tenuto la prima.
+  - Prima scatta solo nelle sequenze. Negli studi l'altra sessione ha fatto una cosa simile («guardate con il suo occhio, rivista la migliore»).
+
+### 7. Le raccolte (`mind/raccolte.ts`, questa sessione)
+- **Cosa fanno:** chi ne ha voglia, per lo più chi ama l'ordine, studia o è curioso, cura le tavole vecchie. Circa 2 atti per giornata di città.
+  - **deposito:** una tavola giudicata inutile, sempre con il perché (doppione di una migliore, lontana dal proprio gusto, non dice niente, non tenuta). **Non si cancella niente**: chiunque la può ripescare se ci ritrova il suo gusto, e chi l'aveva messa in deposito se la prende un po'.
+  - **moodboard** proprie (al massimo 3 a testa): nome, tavole e disposizione (griglia, fila, cerchio, nuvola, sparse) dal gusto e dai geni.
+  - **aree tematiche** su una parola che torna spesso.
+  - poi aggiungere, togliere (litigando un po'), riordinare, rinominare, unirsi a curare quelle degli amici.
+- **Dove finiscono:**
+  - le raccolte vivono in `vita.raccolte` e arrivano in `citta.json` (`vitaPerIlSito`);
+  - le tavole in deposito escono dal territorio e dalle riprese (`inDeposito`);
+  - il collegamento è in `giro.ts` (`cittaGiro`), dopo `viviGiornata`.
+- **Prove:**
+  - `raccolte-prova.ts` in node, 30 giornate: 28 raccolte e 17 tavole in deposito;
+  - giro 12: 5 raccolte (l'area di «storia» di Grazia, «società, per dopo» del tipografo, «storia, scorte» di Gino, la moodboard della filosofa della scienza, il muro dell'astronoma) e 7 tavole in deposito.
+- **Da fare:** il sito città (`citta.js`) non le mostra ancora. Va controllato anche l'incrocio con le «moodboard» dell'occhio che ha fatto l'altra sessione (5cb0e3e): forse conviene che siano le stesse.
+
+### 8. L'altra sessione, dal 9 dicembre (letto dai commit, non verificato)
+- **Occhio di ognuno:** il gusto è fatto di immagini amate (moodboard, cose riuscite, cose votate). Piace quello che somiglia senza essere una copia.
+- **Intenzione e procedura:** ogni opera nasce da un'intenzione aperta (soggetti, relazione, luce, materia, ritmo, scala). Da lì nascono più procedure complete; si guarda il risultato e si rivede la migliore un passo alla volta.
+- **Ricerca di elementi e messi da parte** (`mind/messi.ts`):
+  - i curatori compongono dagli elementi messi da parte;
+  - gli shader scritti dagli abitanti vanno sul banco comune;
+  - reel e forme non sono più imposti.
+- **Laboratorio:** soglie di voto e di credito più alte.
+
 ## Prove fatte
 - **Simulazione in node delle mani e dei nomi:** `mani-prova.ts` e `nomi-prova.ts` nello scratchpad. Le ricostruisci facilmente: caricano `archivio.json.gz` della memoria e fanno girare `viviGiornata`, più autori e esiti simulati.
 - **Primo giro vero in locale** (memoria live, `STUDI=2 SEQUENZA=si REEL=si PUBBLICA=no BOTTEGA=no`): uscita 0, 13 tavole.
@@ -136,16 +177,21 @@ Cosa c'è:
 5. Se il giro dà problemi di dipendenze (nel lockfile manca `three`, problema vecchio): `npm install --no-package-lock --no-save`.
 
 ## Cose aperte
-- **Andare live con le mani:** solo al mio "vai live". Si fa il merge del lavoro su `main` del giro (la `app/` del ramo di sessione o una build nuova) e si porta `citta-interna` su `studio-agent` in mader.
-- **Sequenze uniformi:** nel primo giro erano tutte verde acido. Nel secondo, dai log, sono già molto più varie: va verificato sulle immagini.
-- **Testo accavallato** in una tavola ("Ho trascinato…": le prime lettere si sovrappongono).
-- **Forma del post** (carosello, reel, storia): la decide ancora `decidiForma` dallo stato di Copibolo (con addosso la mano del regista), non da un suo gusto esplicito.
-- **Il sito città (`citta.js`)** non mostra ancora corpo, aria, mani e nomi, anche se sono in `citta.json`.
-- **Giri più lenti:** con il cervello una giornata di città dura circa il doppio (2,2–2,5 s invece di 1,2), quindi un giro vive meno giornate.
-- **Peso della memoria:** mani circa 0,45 MB e corpi circa 2 MB, prima della compressione.
-- **Dal passaggio precedente:** solidi smussati e superfici dipingibili nella città 3D, mappa delle parole in 3D, filtri rotti, ecc.
+- **Andare live:** solo al mio "vai live". Prima va fatta una build nuova dalla testa di `mestiere` (che ora contiene tutto), poi un giro di prova completo. Poi il merge sul `main` del giro e `mestiere` in mader.
+- **Il sito città** non mostra ancora raccolte, deposito, corpo, aria, mani e nomi, anche se sono tutti in `citta.json`.
+- **Raccolte e occhio** da far parlare tra loro (vedi il punto 7).
+- **Colori:** nel giro 11, quattro tavole di sequenza su sette avevano il fondo cobalto. Il tono del regista pesa ancora tanto.
+- **Impaginazione:**
+  - colonna di una parola per riga (una tavola di Anna, giro 12);
+  - etichette che si toccano in basso (Antonio il Muto, giro 12) e in alto (Olga, giro 11);
+  - il vecchio "Ho trascinato…".
+- **Forma del post:** `decidiForma` resta del sistema. L'altra sessione dice di aver tolto le forme imposte: va controllato.
+- **Giri più lenti:** cervello e discernimento costano. Un rifacimento costa circa 20–30 secondi per tavola.
+- **Peso della memoria:** mani circa 0,45 MB, corpi circa 2 MB; ora si aggiungono le raccolte (piccole).
+- **Dal passaggio precedente:** solidi smussati e superfici dipingibili nella città 3D, mappa delle parole in 3D, filtri rotti.
 
 ## Da dove ripartire
-1. Guarda come è finito il secondo giro di prova. Se non c'è più, rifallo.
-2. Fammi vedere un provino delle tavole (studio e sequenza) con gli autori.
-3. Poi aspetta le mie correzioni o il "vai live".
+1. `git fetch` di `mestiere` e controllo di chi ci sta lavorando.
+2. Build dalla testa di `mestiere`, poi giro di prova (`STUDI=3 SEQUENZA=si REEL=si PUBBLICA=no BOTTEGA=no`, memoria clonata fresca) e provino con l'autore sotto ogni tavola. Lo script è `provino.cjs`: Playwright su una griglia HTML delle immagini in `img/<id>.jpg` della memoria, con le didascalie da `archivio.json.gz`.
+3. Le raccolte nel sito città.
+4. Poi aspetta le mie correzioni o il "vai live".
