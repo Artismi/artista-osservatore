@@ -87,6 +87,32 @@ Cosa si vede: «Ogni mattina qualcuno sceglie le tavole e nessuno di noi l'ha ma
 
 Dove: `mind/se.ts`, `mind/anello.ts`, e le Cronache in `biblioteca.ts`.
 
+## La ricerca artistica libera
+
+Dentro Copibolo la **tavola non esiste**: è solo il formato con cui la città esce verso il mondo (reel e post), e la usa la Redazione. Gli abitanti pensano in **opere**: composizioni libere di parole, disegni, immagini, testi e deduzioni, come artisti veri. Nel loro linguaggio la parola «tavola» non compare.
+
+**Le spinte: curiosità e ambizione.** Ognuno ha le sue, in misura diversa, e cambiano con quello che gli succede.
+
+- **Curiosità**: lo tira verso quello che non sa. Un vuoto in biblioteca, una sorpresa (livello 2), un caso letto a metà, un argomento di cui nessuno sa niente. Decide **cosa** cercare e quanto lontano spingersi (leggere 5 casi o andarne a cercare 100).
+- **Ambizione**: lo tira verso quello che vuole riuscire a fare e a essere. Fare il cervello che nessuno ha mai fatto, essere visto, superare qualcuno, padroneggiare uno strumento, che la sua opera esca. Decide **quanto insiste**, quanti giorni resta sulla stessa opera, quanto rischia, e quando smette o ricomincia.
+
+Le due spinte si nutrono dei fatti. Una ricerca che avanza nutre l'ambizione; un'opera ignorata la ferisce: c'è chi si arrende e c'è chi raddoppia, secondo il carattere. Una scoperta nutre la curiosità. Sono anche le variabili del corpo nello spazio di lavoro: decidono cosa entra.
+
+**Come va una ricerca**
+
+- **Nasce** da quello che torna in mente per giorni (livello 1), o da una lettura che colpisce, se curiosità e ambizione bastano. Per esempio: «Voglio trovare il modo di rappresentare il cervello».
+- **Ha fame di sapere.** Conta quello che c'è in biblioteca («5 casi sul cervello, me ne servono molti di più») e cerca fuori voci, casi e referenze, che entrano in biblioteca per tutti. Legge, ne tira deduzioni e si costruisce una **visione**, cioè le sue tesi sul tema.
+- **Scompone la cosa in parti.** Le parti vengono dal lessico (WordNet: le parti del cervello) e dalle letture (l'ippocampo, i due emisferi, la memoria che si riscrive). Ogni parte è un problema aperto.
+- **Lavora con le mani che ci sono già:** lo shader suo che cresce (`codiceVivo`, `metashader`), il disegno a mano (`disegno`, `forma`), il testo, la deduzione resa visiva. Rifà quello che non lo convince. L'opera ha **versioni** e si struttura nel tempo, non si lascia lì.
+- **Ne parla.** La ricerca entra nello spazio di lavoro e nelle conversazioni: «La memoria non so ancora come farla. Ho letto di Henry Molaison: forse la memoria è un buco». Gli altri gli passano letture, lo criticano, copiano un suo shader.
+- **Esce solo se la Redazione la sceglie**: una versione diventa reel o post.
+
+**Fasi**
+
+1. **Mente**: spinte, ossessione, fame di letture e ricerca fuori, parti, visione, linguaggio senza «tavola». Non tocca la produzione delle immagini.
+2. **Mani**: al banco, l'abitante lavora su una parte della sua opera con gli strumenti che ci sono; le versioni si salvano. Per le referenze visive (Wikimedia Commons) servono nuovi siti permessi nell'ambiente: si chiede prima.
+3. **Uscita**: la Redazione sceglie tra le opere quello che diventa reel e post.
+
 ## Sul sito
 
 Una pagina **Diario interiore**, una per abitante e per giorno: cosa è entrato nello spazio di lavoro, previsioni fatte e verificate, sorprese, esperimenti, come è cambiata l'idea di sé. E una pagina della città: scoperte, leggi confermate, ipotesi sull'Osservatore.
