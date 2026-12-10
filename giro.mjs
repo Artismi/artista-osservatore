@@ -278,6 +278,8 @@ try {
     if (chiave && conf.token && conf.token !== segreto) writeFileSync(join(MEM, 'ig.enc'), cifra(conf.token))
   } catch {}
   log('memoria salvata')
+  // l'esame: gli abitanti sono più o meno intelligenti dei giorni prima? (non ferma il giro)
+  try { for (const r of execFileSync(process.execPath, [new URL('./esame.mjs', import.meta.url).pathname], { env: { ...process.env, MEMORIA: MEM }, encoding: 'utf8' }).trim().split('\n')) log(r) } catch (e) { log('esame non riuscito: ' + (e instanceof Error ? e.message.split('\n')[0] : e)) }
   await fine(0)
 } catch (e) {
   console.error('giro fallito:', e)
