@@ -23,7 +23,8 @@ const ERRORI = [
   [/\b(ha|hanno) (andat|venut|nat|mort|partit|arrivat|tornat|diventat|cadut|uscit|entrat)\w*/, 'ausiliare sbagliato'],
   [/\b(\w{4,}) \1\b/i, 'parola ripetuta'],
   [/«\s*»|\(\s*\)|\s[,.]/, 'punteggiatura vuota'],
-  [/\b(il|la|i|le) (due|tre|quattro|cinque|sei|sette|otto|nove|dieci|venti\w*|cento\w*|quasi|anche)\b/, 'articolo davanti a un numero'],
+  [/\b(il|lo|la) (due|tre|quattro|cinque|sei|sette|otto|nove|dieci|venti\w*|cento\w*|quasi|anche|nel\w*)\b/, 'articolo singolare davanti a un plurale'],
+  [/«\w+:\w+»/, 'etichetta interna detta a voce'],
 ]
 const sbagliate = frasi.map(t => ERRORI.find(([re]) => re.test(t))).filter(Boolean)
 const mosse = {}; for (const f of fr) { const m = f.mossa.split(':').pop(); mosse[m] = (mosse[m] ?? 0) + 1 }
