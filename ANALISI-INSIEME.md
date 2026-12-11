@@ -114,3 +114,37 @@ Ogni passo si misura su un'uscita vera, con il giro di prova.
 - **Peso della memoria:** disegni grandi per 200 abitanti. Va tenuto solo il migliore per ricerca, compresso.
 - **Regole scritte a mano:** il piano del quadrupede, gli scopi delle azioni e alcune soglie sono ancora numeri miei. Vanno portati sulla descrizione e sull'enciclopedia.
 - **Niente live:** nulla di questo è su `main`. Il live gira ancora l'app di tre giorni fa.
+
+## 8. L'architettura decisa con Andrea (11 dicembre)
+
+- **La tavola è l'unità.** Gli abitanti ragionano in tavole, non in opere. Ognuno ha le sue *tavole vive*.
+  - Ci torna sopra per farle esprimere meglio il suo concetto.
+  - Ne fa altre collegate (una serie sua).
+  - Ci mette dentro le animazioni: le animazioni sono parte della ricerca, non una cosa del reel.
+- **La giornata è libera.** Niente ciclo imposto né sequenza fissa. Ognuno ha davanti tutte le azioni possibili, nell'ordine e quante volte vuole, e sceglie guardando il suo stato. Le azioni:
+  - iniziare una tavola;
+  - tornarci sopra;
+  - disegnare o farsi un elemento;
+  - portarne uno nella tavola di un altro;
+  - animarla;
+  - collegarla;
+  - leggere, pensare, discutere.
+
+  Tutto quello che c'è già (la vecchia catena di strumenti, la tavola a strati, la tavola di concetto, l'atelier, gli occhi della seduta, le regole del regista) diventa strumento e metro da capire e usare, non un binario.
+- **L'assemblea è fissa, ogni giorno.**
+  1. Facilitatore a rotazione, ordine del giorno, parola per alzata di mano.
+  2. Ognuno racconta cosa ha fatto e perché.
+  3. Commenti, legami tra tavole, competenze che si passano.
+  4. Decisioni per consenso.
+- **Pubblicare è co-progettazione.** Conoscono il calendario e si prendono il tempo in anticipo. Il reel lo progettano insieme:
+  - scelgono tavole di più persone che raccontano una storia;
+  - decidono i passaggi: un elemento animato in mezzo, una trasformazione tra due elementi simili, il lavoro sui fondi, cose animate in più;
+  - fanno la musica e animano tutto in relazione a lei.
+
+  È design partecipato per comunicare con l'esterno: cosa stanno capendo, la loro visione politica, artistica, filosofica.
+- **Ordine di lavoro:**
+  1. tavola viva;
+  2. giornata libera;
+  3. assemblea quotidiana;
+  4. pubblicazione co-progettata (tavole scelte, passaggi, musica);
+  5. la vecchia sequenza imposta esce dal giro e resta come uno strumento.
