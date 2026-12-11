@@ -1,0 +1,3 @@
+module.exports=[46330,a=>{"use strict";let b={w:{bordi:2.22,tinte:2.25,vuoto:-.78},b:-1.58,n:0};function c(a,c){let d=a.gusto??b,e=d.b;for(let[a,b]of Object.entries(d.w))e+=b*(c[a]??0);return 1/(1+Math.exp(-e))}function d(a,e,f,g=.08){let h=a.gusto??(a.gusto={w:{...b.w},b:b.b,n:0}),i=Math.max(0,Math.min(1,f))-c(a,e),j=g/Math.sqrt(1+h.n/10);for(let a of Object.keys(e))!(a in h.w)&&.3>Math.abs(i)||(h.w[a]=(h.w[a]??0)+j*i*(e[a]??0));h.b+=j*i,h.n++}a.s(["GUSTO0",0,b,"gusto",()=>c,"impara",()=>d])}];
+
+//# sourceMappingURL=src_lib_studio-agent_eyes_gusto_ts_35c20bc8._.js.map
