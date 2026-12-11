@@ -51,7 +51,7 @@ Questo file continua `PASSAGGIO-ABITANTI.md`, `PASSAGGIO-CITTA.md` e `PASSAGGIO-
   - La sorgente è in `src/lib/studio-agent/`.
   - Si sincronizza nell'app con `cd apps/artista && node scripts/sync.mjs`.
   - Controllo dei tipi: `cd apps/artista && node scripts/sync.mjs && npx tsc --noEmit -p tsconfig.json`.
-- **Enciclopedia:** ramo **`enciclopedia`** di mader, commit `bf0b15d`, nato da `biblioteca`.
+- **Enciclopedia:** ramo **`enciclopedia`** di mader, in testa `00a0813`, nato da `biblioteca`.
   - **Non è ancora unito a `biblioteca`:** era la domanda aperta.
   - L'ha fatto un'altra sessione ("Copibolo: enciclopedia come rete di significato").
 - **Build e giro:** `Artismi/artista-osservatore`, ramo **`claude/cool-keller-f00qpb`**. Qui ci sono l'analisi, le build di prova e questo file.
@@ -103,6 +103,20 @@ Questo file continua `PASSAGGIO-ABITANTI.md`, `PASSAGGIO-CITTA.md` e `PASSAGGIO-
   - 37.297 incipit di Wikipedia in italiano, in `public/lessico/enciclopedia.json.gz` (6,6 MB, caricato a parte).
   - Funzioni, tutte a regole: `voce`, `definizione`, `genere`, `parti` (con quantità), `attributi`, `luoghi`, `funzioni`, `somiglianze`, `rimandi`, `catenaGeneri`, `partiEreditate`, `attributiEreditati`, `riassunto`.
   - **Limite:** gli incipit sono tassonomici. Per il cavallo non dicono "quattro zampe", "criniera", "coda". Circa un terzo dei nomi non ha voce.
+- `reader/descrizione.ts` (ramo `enciclopedia`, commit `00a0813`):
+  - Si carica con `loadDescrizioni()`, poi `descrizione(parola, schema?)` oppure `descrivi(parola)`.
+  - **Restituisce:** genere e catena, definizioni, parti con quantità, dove stanno e da dove vengono (anche se ereditate), attributi, aggettivi tipici, luoghi, funzioni, e se la descrizione è propria o solo ereditata.
+  - **Tre strati di fonti:**
+    1. Le sezioni descrittive di Wikipedia (Descrizione, Morfologia, Anatomia, Habitat…): 13.345 voci in `descrizioni.json.gz`, 6,4 MB.
+    2. Il Wikizionario: 17.601 nomi in `dizionario.json.gz`, 1 MB.
+    3. L'eredità dal genere più vicino, più i rimandi inversi del dizionario (criniera = «crini del collo del cavallo» → il cavallo ha la criniera sul collo).
+  - **Esempi:** cavallo → pelo, 4 zampe, 1 coda, 4 zoccoli, garrese, criniera sul collo. Ragno → 8 zampe, cheliceri. Sedia → piano, 4 gambe, schienale; legno, paglia, plastica.
+  - **Limiti:**
+    - ci sono ancora alcune regole fisse (quadrupede → 4 zampe);
+    - le parti ereditate dal lessico sono generiche;
+    - le misure prese dai template di Wikipedia hanno perso l'unità;
+    - qualche luogo o funzione è rumoroso.
+  - Mancano ancora i verbi come azioni del corpo.
 
 **Il corpo per concetto (il lavoro più recente)**
 - `hands/corpo.ts`:
@@ -155,11 +169,10 @@ Questo file continua `PASSAGGIO-ABITANTI.md`, `PASSAGGIO-CITTA.md` e `PASSAGGIO-
   - Tang (h8), haniwa (h5) e il cavallo col cavaliere (h11) sono cavalli veri.
 
 ## Prossimi passi proposti
-1. **Enciclopedia più utile per la forma:**
-   - aggiungere per animali, piante e oggetti le sezioni di Wikipedia Morfologia, Anatomia, Descrizione e Comportamento;
-   - aggiungere il Wikizionario per i verbi ("brucare: mangiare l'erba", "impennarsi: alzarsi sulle zampe posteriori");
-   - poi unire `enciclopedia` a `biblioteca`.
-   - Avevo chiesto se farlo e non avevi ancora risposto.
+1. **Enciclopedia:**
+   - le descrizioni della forma ci sono già (`descrizione.ts`);
+   - mancano i verbi come azioni ("brucare: mangiare l'erba", "impennarsi: alzarsi sulle zampe posteriori");
+   - poi unire `enciclopedia` a `biblioteca`: l'unione aspetta il mio ok.
 2. **Piani del corpo e scopi delle azioni dal testo, non scritti a mano.**
    - Quante zampe, coda, criniera, corna, ali.
    - Le azioni come verbi collegati alla cosa: dove sta l'erba, chi appoggia, cosa si alza.
