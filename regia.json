@@ -1,0 +1,327 @@
+{
+ "regia": {
+  "maglia": 24.328,
+  "scala": 3.16,
+  "respiro": 1.171,
+  "passo": 13,
+  "storto": 0.603,
+  "strade": 1.388,
+  "gesti": 0.637,
+  "pittura": 0.525,
+  "alberi": 409.082
+ },
+ "voto": 0.5976,
+ "parti": {
+  "intenzione": 0.5,
+  "criteri": 0.445,
+  "novita": 0.312,
+  "wundt": 1,
+  "progresso": 0.803,
+  "struttura": 0.494,
+  "rumore": 0.152,
+  "leggibilita": 1,
+  "materia": 0.742
+ },
+ "storia": [
+  {
+   "quando": "2026-12-11T15:10:05.719Z",
+   "voto": 0.6394,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T15:27:43.960Z",
+   "voto": 0.626,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T16:08:01.255Z",
+   "voto": 0.6328,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T16:29:23.721Z",
+   "voto": 0.6341,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T16:53:06.352Z",
+   "voto": 0.6207,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T17:20:06.768Z",
+   "voto": 0.598,
+   "cambiato": "passo e respiro"
+  },
+  {
+   "quando": "2026-12-11T17:41:15.242Z",
+   "voto": 0.6328,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T18:06:19.893Z",
+   "voto": 0.6276,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T18:29:33.548Z",
+   "voto": 0.6104,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T18:51:48.719Z",
+   "voto": 0.6075,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T19:09:00.767Z",
+   "voto": 0.6259,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T19:30:53.952Z",
+   "voto": 0.6295,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T19:55:42.070Z",
+   "voto": 0.608,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T20:16:58.451Z",
+   "voto": 0.5962,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2026-12-11T20:40:55.513Z",
+   "voto": 0.6241,
+   "cambiato": "gesti e storto"
+  },
+  {
+   "quando": "2026-12-11T21:08:54.763Z",
+   "voto": 0.6392,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T21:29:19.577Z",
+   "voto": 0.6149,
+   "cambiato": "respiro e scala"
+  },
+  {
+   "quando": "2026-12-11T21:54:30.433Z",
+   "voto": 0.6196,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T22:15:32.789Z",
+   "voto": 0.6173,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T22:39:21.813Z",
+   "voto": 0.6289,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2026-12-11T23:05:53.767Z",
+   "voto": 0.6245,
+   "cambiato": "alberi e maglia"
+  },
+  {
+   "quando": "2026-12-11T23:27:29.230Z",
+   "voto": 0.6315,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-11T23:48:16.202Z",
+   "voto": 0.6234,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T00:09:05.178Z",
+   "voto": 0.6381,
+   "cambiato": "storto e maglia"
+  },
+  {
+   "quando": "2026-12-12T00:33:36.968Z",
+   "voto": 0.6195,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T00:56:17.086Z",
+   "voto": 0.6188,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T01:22:59.762Z",
+   "voto": 0.622,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T01:44:11.558Z",
+   "voto": 0.6245,
+   "cambiato": "scala e maglia"
+  },
+  {
+   "quando": "2026-12-12T02:05:09.389Z",
+   "voto": 0.6033,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T02:25:46.191Z",
+   "voto": 0.6078,
+   "cambiato": "maglia e passo"
+  },
+  {
+   "quando": "2026-12-12T02:45:52.699Z",
+   "voto": 0.6082,
+   "cambiato": "storto e strade"
+  },
+  {
+   "quando": "2026-12-12T03:04:09.935Z",
+   "voto": 0.6112,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T03:28:43.756Z",
+   "voto": 0.6237,
+   "cambiato": "pittura e maglia"
+  },
+  {
+   "quando": "2026-12-12T03:52:22.822Z",
+   "voto": 0.6353,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T04:18:54.830Z",
+   "voto": 0.6028,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T04:40:22.733Z",
+   "voto": 0.6111,
+   "cambiato": "passo e respiro"
+  },
+  {
+   "quando": "2026-12-12T04:58:09.139Z",
+   "voto": 0.5967,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T05:17:43.938Z",
+   "voto": 0.6235,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T05:40:04.708Z",
+   "voto": 0.6164,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T06:01:21.254Z",
+   "voto": 0.6031,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T06:20:32.557Z",
+   "voto": 0.6158,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T06:48:29.489Z",
+   "voto": 0.6208,
+   "cambiato": "gesti e pittura"
+  },
+  {
+   "quando": "2026-12-12T07:13:00.853Z",
+   "voto": 0.603,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T07:35:12.462Z",
+   "voto": 0.5991,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T07:51:52.415Z",
+   "voto": 0.6032,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T08:12:29.972Z",
+   "voto": 0.5983,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T08:36:01.092Z",
+   "voto": 0.5955,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T08:50:51.896Z",
+   "voto": 0.624,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2026-12-12T09:12:12.197Z",
+   "voto": 0.6065,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T09:36:56.862Z",
+   "voto": 0.6013,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2026-12-12T09:58:27.909Z",
+   "voto": 0.6093,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2026-12-12T10:24:55.408Z",
+   "voto": 0.6136,
+   "cambiato": "scala e maglia"
+  },
+  {
+   "quando": "2026-12-12T10:50:27.762Z",
+   "voto": 0.6236,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T11:09:27.749Z",
+   "voto": 0.5799,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T11:28:20.863Z",
+   "voto": 0.6053,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T11:46:02.143Z",
+   "voto": 0.5917,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2026-12-12T12:05:29.514Z",
+   "voto": 0.5831,
+   "cambiato": "respiro e pittura"
+  },
+  {
+   "quando": "2026-12-12T12:26:20.180Z",
+   "voto": 0.6024,
+   "cambiato": "respiro e scala"
+  },
+  {
+   "quando": "2026-12-12T12:52:14.429Z",
+   "voto": 0.5935,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2026-12-12T13:20:11.920Z",
+   "voto": 0.5976,
+   "cambiato": "passo e scala"
+  }
+ ]
+}
