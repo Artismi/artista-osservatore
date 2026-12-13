@@ -101,7 +101,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/claude/mader/apps/artista",
+    "outputFileTracingRoot": "/home/user/mader/apps/artista",
     "cacheComponents": false,
     "cacheLife": {
       "default": {
@@ -158,7 +158,7 @@
       "proxyPrefetch": "flexible",
       "optimisticClientCache": true,
       "manualClientBasePath": false,
-      "cpus": 1,
+      "cpus": 3,
       "memoryBasedWorkersCount": false,
       "imgOptConcurrency": null,
       "imgOptTimeoutInSeconds": 7,
@@ -294,11 +294,11 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "turbopack": {
-      "root": "/home/claude/mader/apps/artista"
+      "root": "/home/user/mader/apps/artista"
     },
     "distDirRoot": ".next"
   },
-  "appDir": "/home/claude/mader/apps/artista",
+  "appDir": "/home/user/mader/apps/artista",
   "relativeAppDir": "",
   "files": [
     ".next/routes-manifest.json",
