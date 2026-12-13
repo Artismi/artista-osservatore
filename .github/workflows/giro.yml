@@ -17,7 +17,7 @@ permissions:
 jobs:
   giro:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - name: inizio
         run: echo "INIZIO=$(date +%s)" >> $GITHUB_ENV
