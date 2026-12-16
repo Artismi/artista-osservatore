@@ -74,6 +74,11 @@ let browser
 try {
   browser = await chromium.launch({ channel: process.env.CHROME ? undefined : 'chrome', executablePath: process.env.CHROME || undefined, headless: true, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] })
   const pg = await browser.newPage({ viewport: { width: 1400, height: 1000 } })
+  // i giudizi di Andrea: memoria/giudizi.json, [{ id, voto: 1 | -1, nota? }]; le tavole giudicate (le loro immagini in
+  // memoria/img) entrano nel corpus dell'occhio vero, le approvate come riferimento buono, le rifiutate come cattivo
+  try { const gz = JSON.parse(readFileSync(join(MEM, 'giudizi.json'), 'utf8')), du = id => { const f = join(MEM, 'img', `${id}.jpg`); return existsSync(f) ? 'data:image/jpeg;base64,' + readFileSync(f).toString('base64') : null }
+    const G = { buone: gz.filter(g => g.voto > 0).map(g => du(g.id)).filter(Boolean), cattive: gz.filter(g => g.voto < 0).map(g => du(g.id)).filter(Boolean) }
+    if (G.buone.length || G.cattive.length) { await pg.addInitScript(v => { window.__giudizi = JSON.parse(v) }, JSON.stringify(G)); log(`Giudizi di Andrea: ${G.buone.length} approvate, ${G.cattive.length} rifiutate, nel corpus dell'occhio.`) } } catch { /* nessun giudizio */ }
   if (process.env.NUVOLA) await pg.addInitScript(() => { window.__nuvola = true })
   if (process.env.OFFICINA) await pg.addInitScript(() => { window.__officina = true })
   if (process.env.TAVOLE) await pg.addInitScript(() => { window.__tavole = true })
