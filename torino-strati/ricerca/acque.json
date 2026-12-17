@@ -1,0 +1,1517 @@
+{
+ "elementi": [
+  {
+   "id": "molassi",
+   "nome": "Canale dei Molassi (tratto terminale del Gran canale della Città)",
+   "tipo": "canale",
+   "epoca_da": "XIV sec. (concessione datata 1615)",
+   "epoca_a": "1962 circa (interramento)",
+   "stato": "tombato/scomparso",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.669566,
+      45.086286
+     ],
+     [
+      7.67535,
+      45.08629
+     ],
+     [
+      7.67717,
+      45.086014
+     ],
+     [
+      7.679549,
+      45.084493
+     ],
+     [
+      7.681419,
+      45.083415
+     ],
+     [
+      7.681951,
+      45.082979
+     ],
+     [
+      7.68209,
+      45.08269
+     ],
+     [
+      7.68321,
+      45.08115
+     ],
+     [
+      7.683931,
+      45.080872
+     ],
+     [
+      7.684025,
+      45.080549
+     ],
+     [
+      7.683841,
+      45.080039
+     ],
+     [
+      7.683298,
+      45.079371
+     ],
+     [
+      7.683445,
+      45.078866
+     ],
+     [
+      7.683593,
+      45.078706
+     ],
+     [
+      7.6846,
+      45.078547
+     ],
+     [
+      7.686964,
+      45.080477
+     ]
+    ]
+   },
+   "descrizione": "Tratto finale del Gran canale: dalla Fucina delle canne di Valdocco (~2 km) passava tra strada del Fortino e via Borgo Dora, superata via Mameli attraversava coperto gli isolati di corso Giulio Cesare e raggiungeva i molini della Città (Molassi) fuori Porta Palazzo. L'andamento curvo dei fabbricati di via Borgo Dora ne conserva la traccia; gli ultimi 140 m scoperti furono interrati per il nuovo mercato e il canale sparì intorno al 1960-62. Polilinea indicativa tra punti nominati.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale dei Molassi",
+     "url": "https://www.icanaliditorino.it/il-canale-dei-molassi"
+    },
+    {
+     "titolo": "MuseoTorino - Canale dei Molassi (ramo del canale Pellerina-Martinetto)",
+     "url": "https://www.museotorino.it/view/s/06be5c78be7249368d12193b81e7b329"
+    },
+    {
+     "titolo": "MuseoTorino - Canale dei Molassi (medievale)",
+     "url": "https://www.museotorino.it/view/s/0c544dc772c44b9eb580e696258eb3fc"
+    },
+    {
+     "titolo": "Landscapefor Atlas - Canale dei Molassi, il secondo tratto",
+     "url": "https://atlas.landscapefor.eu/category/speciali/poi/15432-canale-dei-molassi/11730-il-secondo-tratto-del-canale/"
+    }
+   ],
+   "geo": "incroci OSM (strada del Fortino e via Borgo Dora come proxy; raccordi Fucina-Fortino e Giulio Cesare-molini stimati)"
+  },
+  {
+   "id": "molini_dora",
+   "nome": "Molini della Città (Molini Dora / Molassi)",
+   "tipo": "presa",
+   "epoca_da": "medioevo",
+   "epoca_a": "XX sec. (demoliti)",
+   "stato": "scomparso",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.686964,
+     45.080477
+    ]
+   },
+   "descrizione": "Mulini civici sulla riva destra della Dora fuori Porta Palazzo, presso l'attuale ponte Mosca, mossi dal canale dei Molassi; nel bacino antistante confluiva il canale della Fucina. Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - I molini Dora o Molassi",
+     "url": "https://www.icanaliditorino.it/i-molini-dora-o-molassi"
+    },
+    {
+     "titolo": "MuseoTorino - I Molassi, ex mulini della città",
+     "url": "https://www.museotorino.it/view/s/b7bbe0c145d5414780900b6464a2051f"
+    }
+   ],
+   "geo": "stima su via OSM (lungo Dora Savona, 60 m a valle di ponte Mosca)"
+  },
+  {
+   "id": "frisetto",
+   "nome": "Scaricatore del Frisetto",
+   "tipo": "sbocco",
+   "epoca_da": "XVIII sec.",
+   "epoca_a": "1889-90 (integrato nel nuovo canale del Regio Parco); copertura completata fine anni '20 del Novecento",
+   "stato": "tombato",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.690512,
+     45.076565
+    ]
+   },
+   "descrizione": "Sbocco in Dora del canale dei Molassi circa 200 m a valle dei mulini (via Genè angolo lungo Dora Savona). Nel 1889-90 le acque furono fatte passare sotto il letto della Dora verso un nuovo canale sotto via Foggia. Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Lo scaricatore, il Frisetto e la fabbrica di colla",
+     "url": "https://www.icanaliditorino.it/scaricatore-del-frisetto"
+    }
+   ],
+   "geo": "incroci OSM (via Gene / lungo Dora Savona)"
+  },
+  {
+   "id": "regio_parco_1889",
+   "nome": "Canale del Regio Parco - condotto coperto di via Foggia (1887-1889)",
+   "tipo": "canale",
+   "epoca_da": "1887",
+   "epoca_a": "anni '60 del Novecento (soppressione)",
+   "stato": "tombato",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.690512,
+      45.076565
+     ],
+     [
+      7.691459,
+      45.07697
+     ],
+     [
+      7.691459,
+      45.07697
+     ],
+     [
+      7.6976,
+      45.07968
+     ]
+    ]
+   },
+   "descrizione": "Nella ristrutturazione del 1887-1889 un sifone sotto la Dora e un condotto in muratura coperto di circa 730 m lungo via Foggia sostituirono i due rami settecenteschi, fino all'angolo occidentale del Cimitero Monumentale dove i rami si riunivano. Tracciato indicativo.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale del Regio Parco",
+     "url": "https://www.icanaliditorino.it/canale-del-regio-parco"
+    },
+    {
+     "titolo": "MuseoTorino - Canale del Regio Parco",
+     "url": "https://www.museotorino.it/view/s/75e6a26d03fe48f1b75e8cdaba21f58c"
+    }
+   ],
+   "geo": "incroci OSM (via Foggia)"
+  },
+  {
+   "id": "regio_parco_corso",
+   "nome": "Canale del Regio Parco - asta lungo corso Regio Parco fino alla Manifattura Tabacchi",
+   "tipo": "canale",
+   "epoca_da": "1758",
+   "epoca_a": "anni '60 del Novecento (soppressione)",
+   "stato": "in parte a cielo aperto (resti presso il cimitero e la Manifattura)",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.6976,
+      45.07968
+     ],
+     [
+      7.700871,
+      45.079729
+     ],
+     [
+      7.714793,
+      45.093147
+     ]
+    ]
+   },
+   "descrizione": "Scavato dal 1758 per muovere le peste da tabacco della Regia Manifattura (Feroggio). Riuniti i rami presso il Cimitero generale, correva lungo corso Regio Parco; MuseoTorino segnala l'alveo ancora visibile lungo il corso presso il cimitero, il PRG prevede una fascia di inedificabilita. Un forum segnala che correrebbe sulla via parallela fino a corso Novara: allineamento esatto da verificare.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Canale del Regio Parco",
+     "url": "https://www.museotorino.it/view/s/75e6a26d03fe48f1b75e8cdaba21f58c"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    },
+    {
+     "titolo": "Regio Parco - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Regio_Parco"
+    },
+    {
+     "titolo": "Città di Torino - Relazione illustrativa allegato 10bis (PRG)",
+     "url": "http://geoportale.comune.torino.it/web/sites/default/files/mediafiles/01_relazione_illustrativa_allegato_10bis.pdf"
+    }
+   ],
+   "geo": "incroci OSM (corso Regio Parco da corso Novara a via Bologna)"
+  },
+  {
+   "id": "regio_parco_ramo_parco",
+   "nome": "Canale del Regio Parco - ramo del Parco (presa al ponte delle Benne)",
+   "tipo": "canale",
+   "epoca_da": "1758 circa",
+   "epoca_a": "1884-1889 (soppresso)",
+   "stato": "scomparso",
+   "certezza": "D",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.69196,
+      45.075681
+     ],
+     [
+      7.692635,
+      45.076137
+     ],
+     [
+      7.692915,
+      45.076081
+     ],
+     [
+      7.695132,
+      45.077296
+     ],
+     [
+      7.695279,
+      45.077222
+     ],
+     [
+      7.696228,
+      45.077561
+     ],
+     [
+      7.696719,
+      45.077878
+     ],
+     [
+      7.698691,
+      45.078771
+     ],
+     [
+      7.699297,
+      45.079142
+     ],
+     [
+      7.700146,
+      45.079517
+     ],
+     [
+      7.700871,
+      45.079729
+     ]
+    ]
+   },
+   "descrizione": "Primo ramo realizzato: derivava dalla Dora in sponda sinistra presso il ponte delle Benne (oggi ponte di corso Regio Parco) e raggiungeva il Cimitero generale. Soppresso con la ristrutturazione ottocentesca; consegnato al Comune nel 1884. Tracciato ipotetico tra presa e cimitero (D).",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale del Regio Parco",
+     "url": "https://www.icanaliditorino.it/canale-del-regio-parco"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "incroci OSM (corso Regio Parco come proxy di un tracciato ipotetico)"
+  },
+  {
+   "id": "regio_parco_presa",
+   "nome": "Presa/traversa del canale del Regio Parco (ponte delle Benne)",
+   "tipo": "diga",
+   "epoca_da": "XVIII sec.",
+   "epoca_a": "",
+   "stato": "esistente (traversa con centrale idroelettrica, secondo Wikipedia)",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.69196,
+     45.075681
+    ]
+   },
+   "descrizione": "Presa sulla Dora all'altezza del ponte di corso Regio Parco; secondo Wikipedia sulla traversa sorge oggi una centrale idroelettrica. Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    },
+    {
+     "titolo": "MuseoTorino - Canale del Regio Parco",
+     "url": "https://www.museotorino.it/view/s/75e6a26d03fe48f1b75e8cdaba21f58c"
+    }
+   ],
+   "geo": "incroci OSM (ponte di corso Regio Parco)"
+  },
+  {
+   "id": "regio_parco_ramo_vanchiglia",
+   "nome": "Canale del Regio Parco - ramo di Vanchiglia",
+   "tipo": "canale",
+   "epoca_da": "seconda metà XVIII sec.",
+   "epoca_a": "1884-1889 (soppresso; tratto colmato dal Comune)",
+   "stato": "scomparso",
+   "certezza": "D",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.691564,
+     45.07551
+    ]
+   },
+   "descrizione": "Prosecuzione del canale dei Molassi oltre i mulini, scavato dopo il ramo del Parco, portava la maggior parte dell'acqua (circa 5.800 l/s). Il Comune colmò il tratto ex scaricatore per la viabilità e l'ingresso del Camposanto. Tracciato non documentato nelle fonti lette: solo punto indicativo (D).",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Via Lorenzo Martini in Vanchiglia",
+     "url": "https://www.icanaliditorino.it/via-martini-in-vanchiglia"
+    },
+    {
+     "titolo": "I canali di Torino - Il canale del Regio Parco",
+     "url": "https://www.icanaliditorino.it/canale-del-regio-parco"
+    }
+   ],
+   "geo": "stima (punto simbolico in sponda destra presso il ponte di corso Regio Parco)"
+  },
+  {
+   "id": "vanchiglia_sotterraneo",
+   "nome": "Bealera/canale sotterraneo di via Vanchiglia",
+   "tipo": "canale",
+   "epoca_da": "medioevo (bealera di Vanchiglia)",
+   "epoca_a": "",
+   "stato": "tombato",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.69495,
+      45.06403
+     ],
+     [
+      7.695001,
+      45.065146
+     ],
+     [
+      7.701865,
+      45.070487
+     ]
+    ]
+   },
+   "descrizione": "Fin dal medioevo la bealera di Vanchiglia, collettore degli scarichi cittadini e del fossato, irrigava i prati di Vanchiglia. La bealera proveniente da piazza Vittorio scorre coperta sotto via Vanchiglia; vi confluisce il condotto che passa per via Lorenzo Martini e un tratto di via Santa Giulia. Tracciato lungo via Vanchiglia indicativo, punto finale non documentato.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Via Lorenzo Martini in Vanchiglia",
+     "url": "https://www.icanaliditorino.it/via-martini-in-vanchiglia"
+    },
+    {
+     "titolo": "I canali di Torino - I canali dell'Arsenale e di Vanchiglia",
+     "url": "https://www.icanaliditorino.it/canale-dell-arsenale-e-vanchiglia"
+    }
+   ],
+   "geo": "incroci OSM (via Vanchiglia da piazza Vittorio a corso Regina Margherita; estremo nord non documentato)"
+  },
+  {
+   "id": "arsenale",
+   "nome": "Canale dell'Arsenale",
+   "tipo": "canale",
+   "epoca_da": "XVIII sec.",
+   "epoca_a": "",
+   "stato": "tombato (alveo sotterraneo conservato secondo mappatura Regione Piemonte)",
+   "certezza": "D",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.674045,
+      45.076186
+     ],
+     [
+      7.679676,
+      45.068022
+     ],
+     [
+      7.679776,
+      45.063481
+     ],
+     [
+      7.693354,
+      45.066135
+     ]
+    ]
+   },
+   "descrizione": "Maggiore dei canali uscenti dal casotto partitore di porta Susina; muoveva gli ordigni dell'Arsenale militare, poi correva ai piedi delle fortificazioni sud-occidentali e alla porta di Po piegava a nord-est disperdendosi nei terreni (Vanchiglia). Solo i capisaldi (partitore, Arsenale, porta di Po) sono documentati; il percorso intermedio e ipotetico.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - I canali dell'Arsenale e di Vanchiglia",
+     "url": "https://www.icanaliditorino.it/canale-dell-arsenale-e-vanchiglia"
+    }
+   ],
+   "geo": "stima (capisaldi su incroci OSM, percorso intermedio ipotetico)"
+  },
+  {
+   "id": "partitore_porta_susina",
+   "nome": "Casotto partitore di porta Susina",
+   "tipo": "presa",
+   "epoca_da": "1712 (spostato da via San Dalmazzo)",
+   "epoca_a": "",
+   "stato": "scomparso",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.674045,
+     45.076186
+    ]
+   },
+   "descrizione": "Partitore che divideva in citta le acque del canale di Torino, ricostruito nel 1712 di fronte ai quartieri militari di porta Susina (San Celso e San Daniele); prima stava in via San Dalmazzo. L'acqua entrava in citta scavalcando il fossato su un acquedotto in legno. Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale di Torino",
+     "url": "https://www.icanaliditorino.it/il-canale-di-torino"
+    }
+   ],
+   "geo": "incroci OSM (corso Valdocco / via del Carmine, davanti ai quartieri militari; approssimato)"
+  },
+  {
+   "id": "canale_torino",
+   "nome": "Canale di Torino (dal Martinetto a porta Susina)",
+   "tipo": "canale",
+   "epoca_da": "medioevo",
+   "epoca_a": "",
+   "stato": "tombato",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.657176,
+      45.083529
+     ],
+     [
+      7.658186,
+      45.083012
+     ],
+     [
+      7.658947,
+      45.082758
+     ],
+     [
+      7.659419,
+      45.082329
+     ],
+     [
+      7.659574,
+      45.082411
+     ],
+     [
+      7.660287,
+      45.081984
+     ],
+     [
+      7.660611,
+      45.08201
+     ],
+     [
+      7.661121,
+      45.081814
+     ],
+     [
+      7.665937,
+      45.07971
+     ],
+     [
+      7.668942,
+      45.07758
+     ],
+     [
+      7.674045,
+      45.076186
+     ]
+    ]
+   },
+   "descrizione": "Ramo del Gran canale che dal Martinetto portava parte dell'acqua della Pellerina verso porta Susina attraversando San Donato, alimentando la rete urbana (doire, Arsenale, Valentino). Tracciato indicativo lungo l'asse di via San Donato.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale di Torino",
+     "url": "https://www.icanaliditorino.it/il-canale-di-torino"
+    },
+    {
+     "titolo": "Landscapefor - Il canale che non c'e piu (Borgo San Donato)",
+     "url": "https://atlas.landscapefor.eu/category/luoghi-di-borgo/poi/15763-borgo-san-donato/12326-il-canale-che-non-ce-piu/"
+    }
+   ],
+   "geo": "incroci OSM (via San Donato come proxy)"
+  },
+  {
+   "id": "pellerina",
+   "nome": "Canale della Pellerina (primo tratto del Gran canale della Città)",
+   "tipo": "canale",
+   "epoca_da": "XIV sec. (concessione 1615; muro partitore datato 1901)",
+   "epoca_a": "",
+   "stato": "in parte attivo/tombato (copertura su corso Appio Claudio approvata 1925)",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.6285,
+      45.0885
+     ],
+     [
+      7.636,
+      45.086
+     ],
+     [
+      7.644,
+      45.0835
+     ],
+     [
+      7.65,
+      45.081
+     ],
+     [
+      7.657176,
+      45.083529
+     ]
+    ]
+   },
+   "descrizione": "Derivato dalla Dora con una traversa (ficca) presso la fine di corso Appio Claudio, raggiungeva i mulini del Martinetto dove si divideva in canale di Torino e canale del Martinetto. Nel 1925 fu approvata la copertura del tratto su corso Appio Claudio. Tracciato intermedio ipotetico.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale della Pellerina",
+     "url": "https://www.icanaliditorino.it/il-canale-della-pellerina"
+    },
+    {
+     "titolo": "MuseoTorino - Canale della Pellerina",
+     "url": "https://www.museotorino.it/view/s/66a003e0dbd544f6b44751c64b0a7367"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "stima (presa fuori area coperta, invariata; estremo Martinetto da incroci OSM)"
+  },
+  {
+   "id": "diga_pellerina",
+   "nome": "Ficca (traversa) della Pellerina",
+   "tipo": "diga",
+   "epoca_da": "XIV-XVII sec., piu volte ricostruita",
+   "epoca_a": "",
+   "stato": "esistente (traversa a tracimazione, usata per idroelettrico)",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6285,
+     45.0885
+    ]
+   },
+   "descrizione": "Traversa sulla Dora che alimenta il Gran canale, piu volte distrutta dalle piene; oggi usata a scopo idroelettrico. Posizione approssimata alla fine di corso Appio Claudio.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale della Pellerina",
+     "url": "https://www.icanaliditorino.it/il-canale-della-pellerina"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "stima (fuori area coperta, invariata)"
+  },
+  {
+   "id": "martinetto",
+   "nome": "Canale del Martinetto",
+   "tipo": "canale",
+   "epoca_da": "1707",
+   "epoca_a": "dopo il 1960 (copertura)",
+   "stato": "tombato",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.657176,
+      45.083529
+     ],
+     [
+      7.6626,
+      45.085785
+     ],
+     [
+      7.665705,
+      45.086864
+     ],
+     [
+      7.665776,
+      45.086879
+     ],
+     [
+      7.665928,
+      45.086986
+     ],
+     [
+      7.666268,
+      45.087054
+     ],
+     [
+      7.6693,
+      45.086723
+     ],
+     [
+      7.66955,
+      45.086709
+     ],
+     [
+      7.66989,
+      45.086732
+     ],
+     [
+      7.670674,
+      45.086615
+     ],
+     [
+      7.67168,
+      45.08533
+     ]
+    ]
+   },
+   "descrizione": "Costruito nel 1707 per spostare i mulini del Martinetto; correva parallelo alla Dora tra via Sondrio e via Avellino, poi lungo via Fagnano, via Treviso e corso Rosai fino a via Caserta, dove riceveva il canale Meana diventando canale dei Molini/Molassi (circa 1.450 m). Nel 1937 era scoperto lungo via Fagnano; nel 1960 solo un breve tratto tra corso Svizzera e via Bellotti Bon. Tracciato indicativo.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Canale del Martinetto",
+     "url": "https://www.museotorino.it/view/s/f651cb78aa3047c2a3e5ddc5c4f4b31c"
+    },
+    {
+     "titolo": "I canali di Torino - Il canale del Martinetto",
+     "url": "https://www.icanaliditorino.it/il-canale-del-martinetto"
+    }
+   ],
+   "geo": "incroci OSM (via Fagnano, via Treviso, corso Rosai)"
+  },
+  {
+   "id": "meana",
+   "nome": "Canale Meana",
+   "tipo": "canale",
+   "epoca_da": "1754 (meta Settecento)",
+   "epoca_a": "",
+   "stato": "attivo (alimenta centrale idroelettrica Environment Park)",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.668112,
+      45.084589
+     ],
+     [
+      7.669566,
+      45.086286
+     ]
+    ]
+   },
+   "descrizione": "Derivato da una traversa sulla Dora presso l'ansa di corso Umbria, correva per circa 650 m parallelo al Martinetto e lo raggiungeva davanti alla Fucina delle canne; oggi alimenta una centrale nell'Environment Park (Parco Dora). Posizione indicativa.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale Meana",
+     "url": "https://www.icanaliditorino.it/il-canale-meana"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "stima (presa presso corso Umbria, termine alla Fucina; tracciato non rilevato)"
+  },
+  {
+   "id": "fucina_canne",
+   "nome": "Fucina delle canne / Fabbrica d'armi di Valdocco (nodo idraulico)",
+   "tipo": "presa",
+   "epoca_da": "XVIII sec.",
+   "epoca_a": "",
+   "stato": "scomparso (area Environment Park)",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.669566,
+     45.086286
+    ]
+   },
+   "descrizione": "Opificio militare tra corso Gamba, corso Rosai e via Livorno dove confluivano Martinetto e Meana e da cui partiva il canale dei Molassi. Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il Gran canale della Città",
+     "url": "https://www.icanaliditorino.it/il-gran-canale"
+    }
+   ],
+   "geo": "incroci OSM (baricentro corso Gamba / corso Rosai / via Livorno)"
+  },
+  {
+   "id": "michelotti",
+   "nome": "Canale Michelotti (canale dei molini della Madonna del Pilone)",
+   "tipo": "canale",
+   "epoca_da": "1816-1817",
+   "epoca_a": "anni '30 del Novecento (interrato; copertura approvata 1925)",
+   "stato": "scomparso (sedime = Parco Michelotti)",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.6978,
+      45.0636
+     ],
+     [
+      7.698756,
+      45.062838
+     ],
+     [
+      7.698892,
+      45.063048
+     ],
+     [
+      7.699702,
+      45.063672
+     ],
+     [
+      7.701352,
+      45.064333
+     ],
+     [
+      7.702545,
+      45.064657
+     ],
+     [
+      7.704512,
+      45.065395
+     ],
+     [
+      7.705061,
+      45.065706
+     ],
+     [
+      7.70649,
+      45.066249
+     ],
+     [
+      7.707239,
+      45.066449
+     ],
+     [
+      7.707648,
+      45.066701
+     ],
+     [
+      7.70889,
+      45.067181
+     ],
+     [
+      7.713507,
+      45.068059
+     ],
+     [
+      7.730584,
+      45.075204
+     ],
+     [
+      7.73127,
+      45.076232
+     ]
+    ]
+   },
+   "descrizione": "Unico canale derivato dal Po a Torino: alimentato dalla diga ad arco di Ignazio Michelotti a valle del ponte Vittorio Emanuele I, scorreva sulla sponda destra parallelo al fiume e vicino a corso Casale fino alla Madonna del Pilone, dove si rigettava nel Po (2.750 m, poi 3.436 m con il prolungamento). Interrato negli anni Trenta con le macerie della vecchia via Roma; il tratto iniziale coincide con il Parco Michelotti. Polilinea indicativa, punto terminale approssimato.",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale Michelotti",
+     "url": "https://www.icanaliditorino.it/il-canale-michelotti"
+    },
+    {
+     "titolo": "MuseoTorino - Canale dei mulini detto Michelotti",
+     "url": "https://www.museotorino.it/view/s/f0ca38435bef423683a7e4820e82260f"
+    },
+    {
+     "titolo": "TorinoXL - Il canale Michelotti diventato parco",
+     "url": "https://www.torinoxl.com/il-michelotti-prima-canale-poi-parco/"
+    },
+    {
+     "titolo": "Comune di Torino - Parco Michelotti",
+     "url": "https://www.comune.torino.it/vivere-comune/luoghi/parco-michelotti"
+    }
+   ],
+   "geo": "incroci OSM (corso Casale come proxy: il canale correva tra corso e Po)"
+  },
+  {
+   "id": "diga_michelotti",
+   "nome": "Diga (traversa) Michelotti sul Po",
+   "tipo": "diga",
+   "epoca_da": "1816-1817 (rialzata 1881 e 1910)",
+   "epoca_a": "",
+   "stato": "da verificare (muro scaricatore in sponda destra rimosso dal 1935)",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6968,
+     45.0646
+    ]
+   },
+   "descrizione": "Diga ad arco sul Po poco a valle del ponte Vittorio Emanuele I, costruita da Ignazio Michelotti in sostituzione della diga dei Molini per alimentare il canale omonimo; rialzata e rinforzata nel 1881 e nel 1910. Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Canale dei mulini detto Michelotti",
+     "url": "https://www.museotorino.it/view/s/f0ca38435bef423683a7e4820e82260f"
+    },
+    {
+     "titolo": "Ignazio Michelotti - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Ignazio_Michelotti"
+    }
+   ],
+   "geo": "stima (in alveo a valle del ponte Vittorio Emanuele I)"
+  },
+  {
+   "id": "mulino_pilone",
+   "nome": "Mulino delle catene / molini della Madonna del Pilone",
+   "tipo": "presa",
+   "epoca_da": "1474 (mulino natante); molino del canale dal 1779",
+   "epoca_a": "inizio XX sec.",
+   "stato": "scomparso",
+   "certezza": "C",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.73127,
+     45.076232
+    ]
+   },
+   "descrizione": "Presso la Madonna del Pilone operava dal XV secolo un mulino natante (delle catene), legato al miracolo del 1644; poi i molini alimentati dal canale Michelotti. Posizione approssimata alla chiesa.",
+   "fonti": [
+    {
+     "titolo": "Il Giornale del Po - Margherita va al mulino",
+     "url": "https://ilgiornaledelpo.it/margherita-va-al-mulino-un-grande-ex-voto-ricorda-a-torino-la-civilta-dei-molini-natanti/"
+    },
+    {
+     "titolo": "Chiesa della Madonna del Pilone - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Chiesa_della_Madonna_del_Pilone"
+    }
+   ],
+   "geo": "incroci OSM (corso Casale presso la Madonna del Pilone)"
+  },
+  {
+   "id": "fossatum_longum_scavo",
+   "nome": "Fossatum longum - tratto di canale rinvenuto in piazza Vittorio Veneto",
+   "tipo": "canale",
+   "epoca_da": "medioevo (citato 1339)",
+   "epoca_a": "",
+   "stato": "scomparso (rinvenuto in scavo 2004-2005)",
+   "certezza": "B",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6952,
+     45.0649
+    ]
+   },
+   "descrizione": "Durante gli scavi del parcheggio sotterraneo di piazza Vittorio Veneto (2004-2005) emerse parte di un canale a cielo aperto che portava al Po l'acqua di un ramo della Dora; e identificato (come una tra piu letture possibili) con il Fossatum longum citato nel 1339. Punto indicativo nella piazza.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - scheda Fossatum longum",
+     "url": "https://www.museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    },
+    {
+     "titolo": "I canali di Torino - Il quadro storico: l'eta medioevale",
+     "url": "https://www.icanaliditorino.it/et%C3%A0-medioevale"
+    },
+    {
+     "titolo": "L'indagine archeologica di piazza Vittorio Veneto (ResearchGate)",
+     "url": "https://www.researchgate.net/publication/337470044"
+    }
+   ],
+   "geo": "stima (centro di piazza Vittorio Veneto da geometria OSM)"
+  },
+  {
+   "id": "fossatum_longum_tracciato",
+   "nome": "Fossatum longum - tracciato ipotetico",
+   "tipo": "canale",
+   "epoca_da": "medioevo",
+   "epoca_a": "eta moderna",
+   "stato": "scomparso",
+   "certezza": "D",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.672479,
+      45.075647
+     ],
+     [
+      7.684604,
+      45.071389
+     ],
+     [
+      7.68691,
+      45.070418
+     ],
+     [
+      7.686934,
+      45.070262
+     ],
+     [
+      7.690383,
+      45.068077
+     ],
+     [
+      7.692185,
+      45.066832
+     ],
+     [
+      7.693212,
+      45.066294
+     ],
+     [
+      7.693354,
+      45.066135
+     ],
+     [
+      7.6978,
+      45.0636
+     ]
+    ]
+   },
+   "descrizione": "Le fonti indicano che il canale seguiva grosso modo l'asse dell'attuale via Garibaldi verso il Po, oppure che un ramo girava lungo le mura meridionali raggiungendo il Po presso la porta Fibellona; le versioni divergono. Polilinea ipotetica lungo via Garibaldi-piazza Castello-via Po (D).",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - scheda Fossatum longum",
+     "url": "https://www.museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    },
+    {
+     "titolo": "Politecnico di Torino - Il fiume di Torino (Dora_compatto.pdf)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2379042/146162/Dora_compatto.pdf"
+    }
+   ],
+   "geo": "incroci OSM (via Garibaldi, via Po; tracciato ipotetico)"
+  },
+  {
+   "id": "doragrossa",
+   "nome": "Doira e canalizzazione sotterranea di via Dora Grossa (via Garibaldi)",
+   "tipo": "fogna",
+   "epoca_da": "medioevo (doira scoperta); canale sotterraneo dopo il 1823 (completato 1830 circa)",
+   "epoca_a": "",
+   "stato": "tombato",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.672479,
+      45.075647
+     ],
+     [
+      7.684604,
+      45.071389
+     ]
+    ]
+   },
+   "descrizione": "Al centro della via correva una doira, canale scoperto piu grande dei rigagnoli delle altre vie, da cui il nome Dora Grossa; dopo il 1823 fu sostituita da un canale sotterraneo che raccoglieva la doira e gli scarichi delle case. Via Garibaldi da piazza Statuto a piazza Castello.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Canalizzazione sotterranea di via Dora Grossa",
+     "url": "https://www.museotorino.it/view/s/22b0a87fdc4f4893a89861fdb6cdb81f"
+    },
+    {
+     "titolo": "I canali di Torino - Le doire e Doragrossa",
+     "url": "https://www.icanaliditorino.it/le-doire-e-doragrossa"
+    },
+    {
+     "titolo": "Via Garibaldi (Torino) - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Via_Garibaldi_(Torino)"
+    }
+   ],
+   "geo": "incroci OSM (via Garibaldi)"
+  },
+  {
+   "id": "collettore_massimo",
+   "nome": "Collettore fognario di corso Massimo d'Azeglio (primo lotto rete a doppia canalizzazione)",
+   "tipo": "fogna",
+   "epoca_da": "1893",
+   "epoca_a": "",
+   "stato": "tombato (rete fognaria)",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.68784,
+      45.059526
+     ],
+     [
+      7.687848,
+      45.05935
+     ],
+     [
+      7.687459,
+      45.058773
+     ],
+     [
+      7.686881,
+      45.058079
+     ],
+     [
+      7.683191,
+      45.053013
+     ],
+     [
+      7.682713,
+      45.052475
+     ],
+     [
+      7.682431,
+      45.051854
+     ],
+     [
+      7.682011,
+      45.051503
+     ],
+     [
+      7.681991,
+      45.050769
+     ],
+     [
+      7.68163,
+      45.050356
+     ],
+     [
+      7.680899,
+      45.04909
+     ],
+     [
+      7.67997,
+      45.04829
+     ]
+    ]
+   },
+   "descrizione": "Dopo il dibattito 1883-1893 Torino adotto una rete a canalizzazione doppia; il primo lotto (1893-1910) comprese il collettore principale su corso Massimo d'Azeglio e le reti di San Salvario e San Secondo. Tracciato lungo il corso, estremi indicativi.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Rete di canalizzazione fognaria",
+     "url": "https://www.museotorino.it/view/s/809b8a79319e4f968add62a30bf695ca"
+    },
+    {
+     "titolo": "L'Ingegneria Civile, agosto 1887",
+     "url": "https://digit.biblio.polito.it/4525/1/08_ING.CIV.ART.IND_1887_AGO.pdf"
+    }
+   ],
+   "geo": "incroci OSM (corso Massimo d'Azeglio da corso Vittorio all'estremo sud)"
+  },
+  {
+   "id": "ceronda_destro",
+   "nome": "Canale Ceronda - ramo destro",
+   "tipo": "canale",
+   "epoca_da": "1872 (1871-1873)",
+   "epoca_a": "",
+   "stato": "tombato (interrato fin dall'origine); tratto finale forse alimentato dalla Pellerina",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.668237,
+      45.078595
+     ],
+     [
+      7.669275,
+      45.080105
+     ],
+     [
+      7.671231,
+      45.080492
+     ],
+     [
+      7.671313,
+      45.08074
+     ],
+     [
+      7.682157,
+      45.077137
+     ],
+     [
+      7.682773,
+      45.07703
+     ],
+     [
+      7.685909,
+      45.075995
+     ],
+     [
+      7.68639,
+      45.075739
+     ],
+     [
+      7.690038,
+      45.074524
+     ],
+     [
+      7.690022,
+      45.074475
+     ],
+     [
+      7.690163,
+      45.074247
+     ],
+     [
+      7.690559,
+      45.074059
+     ],
+     [
+      7.691444,
+      45.07318
+     ],
+     [
+      7.691592,
+      45.072727
+     ],
+     [
+      7.691898,
+      45.072521
+     ],
+     [
+      7.693224,
+      45.070949
+     ],
+     [
+      7.693756,
+      45.070496
+     ],
+     [
+      7.6941,
+      45.070816
+     ],
+     [
+      7.694262,
+      45.070978
+     ],
+     [
+      7.699756,
+      45.067434
+     ],
+     [
+      7.700937,
+      45.066709
+     ]
+    ]
+   },
+   "descrizione": "Superata la Dora con un ponte-canale presso via Borsi, scendeva sotterraneo per via San Donato, via Bonzanigo, via Pinelli, corso Principe Oddone, corso Regina Margherita, via Cottolengo, via Fiochetto, corso San Maurizio e via degli Artisti fino al Po, alimentando le manifatture di San Donato e Vanchiglia. Polilinea molto indicativa tra le vie elencate.",
+   "fonti": [
+    {
+     "titolo": "Città di Torino - Torino Turistica, scheda canali",
+     "url": "http://www.comune.torino.it/servizionline/schede/specchi.php?context=torinoTuristica&submitAction=homeIndice&corpo=dettaglio&id=25&idRoot=1&refLanguage=it&refScheda=61"
+    },
+    {
+     "titolo": "MuseoTorino - Canale Ceronda",
+     "url": "https://www.museotorino.it/view/s/5556696080184c43aceb8cf7ad4f4510"
+    },
+    {
+     "titolo": "I canali di Torino - Il canale Ceronda",
+     "url": "https://www.icanaliditorino.it/il-canale-ceronda"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "incroci OSM (via Bonzanigo, corso Regina Margherita, corso San Maurizio, via degli Artisti; tratto ponte-canale/via San Donato omesso)"
+  },
+  {
+   "id": "ceronda_sinistro",
+   "nome": "Canale Ceronda - ramo sinistro",
+   "tipo": "canale",
+   "epoca_da": "1869-1871",
+   "epoca_a": "1924 (deviato) / dismesso",
+   "stato": "tombato/scomparso",
+   "certezza": "C",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.672458,
+      45.095315
+     ],
+     [
+      7.67417,
+      45.093309
+     ],
+     [
+      7.674595,
+      45.092652
+     ],
+     [
+      7.674862,
+      45.092586
+     ],
+     [
+      7.675146,
+      45.092069
+     ],
+     [
+      7.675541,
+      45.091567
+     ],
+     [
+      7.676436,
+      45.091008
+     ],
+     [
+      7.676895,
+      45.090597
+     ],
+     [
+      7.676789,
+      45.08997
+     ],
+     [
+      7.677935,
+      45.090043
+     ],
+     [
+      7.677935,
+      45.090043
+     ],
+     [
+      7.678492,
+      45.089673
+     ],
+     [
+      7.679011,
+      45.089201
+     ],
+     [
+      7.683333,
+      45.084629
+     ],
+     [
+      7.68336,
+      45.084489
+     ],
+     [
+      7.684982,
+      45.083012
+     ],
+     [
+      7.686834,
+      45.081573
+     ],
+     [
+      7.687256,
+      45.081414
+     ],
+     [
+      7.688552,
+      45.080469
+     ],
+     [
+      7.689289,
+      45.079699
+     ],
+     [
+      7.691459,
+      45.07697
+     ]
+    ]
+   },
+   "descrizione": "Dal torrente Ceronda presso Altessano raggiungeva Lucento e, per via Verolengo, via Giachino, corso Mortara, via Cecchi e lungo Dora Firenze (altre fonti: Borgaro, Mortara, Cecchi, Carmagnola, Aosta, Pisa), alimentava industrie tessili di Aurora e finiva nel canale del Regio Parco e quindi in Dora. Deviato nel 1924, centrale all'angolo corso Mortara/via Livorno. Polilinea indicativa.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Canale Ceronda",
+     "url": "https://www.museotorino.it/view/s/5556696080184c43aceb8cf7ad4f4510"
+    },
+    {
+     "titolo": "Città di Torino - Torino Turistica, scheda canali",
+     "url": "http://www.comune.torino.it/servizionline/schede/specchi.php?context=torinoTuristica&submitAction=homeIndice&corpo=dettaglio&id=25&idRoot=1&refLanguage=it&refScheda=61"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "incroci OSM (via Giachino, corso Mortara, via Cecchi, lungo Dora Firenze; una delle due versioni del tracciato)"
+  },
+  {
+   "id": "ponte_canale_ceronda",
+   "nome": "Ponte-canale della Ceronda sulla Dora",
+   "tipo": "presa",
+   "epoca_da": "1872",
+   "epoca_a": "",
+   "stato": "esistente in parte (spalla sinistra demolita; riconvertito a pista ciclabile secondo Wikipedia)",
+   "certezza": "D",
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6509,
+     45.0941
+    ]
+   },
+   "descrizione": "Ponte-canale in muratura a due archi dell'ing. Pecco con cui il ramo destro scavalcava la Dora presso via Borsi; spalla sinistra demolita per il raccordo alle Ferriere Fiat. Posizione non verificata (D).",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Ponte canale sulla Dora, gia della Ceronda",
+     "url": "https://www.museotorino.it/view/s/2be14be5ecb24670b52a2f0d3becfb50"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "stima (estremo sud di via Borsi; posizione sulla Dora non verificata)"
+  },
+  {
+   "id": "lucento_vecchia",
+   "nome": "Bealera vecchia di Lucento",
+   "tipo": "bealera",
+   "epoca_da": "medioevo",
+   "epoca_a": "disattivata (data non nota)",
+   "stato": "dismessa/tombata",
+   "certezza": "D",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.649549,
+      45.094784
+     ],
+     [
+      7.64969,
+      45.094951
+     ],
+     [
+      7.651434,
+      45.094893
+     ],
+     [
+      7.654429,
+      45.09517
+     ],
+     [
+      7.65652,
+      45.095261
+     ],
+     [
+      7.659659,
+      45.095112
+     ],
+     [
+      7.662463,
+      45.095354
+     ],
+     [
+      7.663321,
+      45.095322
+     ],
+     [
+      7.663465,
+      45.095224
+     ],
+     [
+      7.663995,
+      45.095371
+     ],
+     [
+      7.664897,
+      45.095218
+     ],
+     [
+      7.664945,
+      45.095356
+     ],
+     [
+      7.666285,
+      45.095336
+     ],
+     [
+      7.666848,
+      45.095198
+     ],
+     [
+      7.668356,
+      45.095351
+     ],
+     [
+      7.669541,
+      45.09508
+     ],
+     [
+      7.669769,
+      45.0954
+     ],
+     [
+      7.670956,
+      45.095206
+     ],
+     [
+      7.672458,
+      45.095315
+     ],
+     [
+      7.67895,
+      45.0898
+     ]
+    ]
+   },
+   "descrizione": "Presa in Dora a Collegno (galleria di 550 m sotto il parco del Castello), 12 km; casa del Partitore in via Pianezza 107; un ramo lungo via Verolengo (antica strada di Lucento), poi borgata Vittoria e Barriera di Milano fino a corso Novara. Nel cantiere di piazza Baldissera e riemerso un canale detto 'di Lucento'. Tracciato ipotetico (D).",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - La bealera vecchia di Lucento",
+     "url": "https://www.icanaliditorino.it/bealera-vecchia-di-lucento"
+    },
+    {
+     "titolo": "TorinoCronaca - Piazza Baldissera, spunta l'antico canale Lucento",
+     "url": "https://www.torinocronaca.it/news/torino/618800/piazza-baldissera-lavori-in-ritardo-di-due-mesi-e-ora-nel-cantiere-spunta-l-antico-canale-lucento.html"
+    },
+    {
+     "titolo": "Bealere di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Bealere_di_Torino"
+    }
+   ],
+   "geo": "incroci OSM (via Verolengo fino a via Giachino, poi piazza Baldissera; prosecuzione verso corso Novara non georeferenziata)"
+  },
+  {
+   "id": "valentino",
+   "nome": "Canale (bealera) del Valentino",
+   "tipo": "bealera",
+   "epoca_da": "XIV-XV sec.",
+   "epoca_a": "",
+   "stato": "probabilmente intubato in fognatura bianca",
+   "certezza": "D",
+   "geom": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.671231,
+      45.080492
+     ],
+     [
+      7.669455,
+      45.077957
+     ],
+     [
+      7.669158,
+      45.077468
+     ],
+     [
+      7.678484,
+      45.060033
+     ],
+     [
+      7.686183,
+      45.057272
+     ]
+    ]
+   },
+   "descrizione": "Ramo del canale di Torino staccato in San Donato al partitore del Brusacoer; secondo un documento del 1911 percorreva corso Principe Oddone e corso Duca di Genova, quindi un braccio verso il Valentino e il Po (via Berthollet?) e uno, detto dei Borghesi o di San Salvatore, lungo via Nizza. Aggirava la Cittadella e irrigava San Salvario. Tracciato intermedio ignoto: polilinea ipotetica (D).",
+   "fonti": [
+    {
+     "titolo": "I canali di Torino - Il canale del Valentino",
+     "url": "https://www.icanaliditorino.it/il-canale-del-valentino"
+    },
+    {
+     "titolo": "Lettera Savej - L'incredibile canale che non c'e piu",
+     "url": "https://letterasavej.substack.com/p/lincredibile-canale-che-non-ce-piu"
+    }
+   ],
+   "geo": "stima (tratti su corso Principe Oddone e via Berthollet da OSM, collegamento ipotetico)"
+  }
+ ],
+ "note": "Ricerca del 17/12/2026 basata su risultati di WebSearch e su it.wikipedia (unico dominio leggibile con fetch). I siti icanaliditorino.it, museotorino.it, atlas.landscapefor.eu, anatomiaurbana.polito.it, iris.polito.it, digit.biblio.polito.it, geoportale.comune.torino.it e lastoriasottoipiedi.wordpress.com NON erano raggiungibili da questa sessione: i contenuti sono ricavati dagli estratti dei motori di ricerca, quindi date e vie vanno ricontrollate sulle pagine originali.\nCoordinate: tutte ricavate da conoscenza degli incroci nominati, non da rilievo; precisione stimata 50-200 m (peggio per elementi D). Nessun elemento ha certezza A.\nConflitti noti: date Michelotti (1815-16 vs 1816-17; lunghezza 2.750/3.436 m vs 'circa 3 km'); data Meana (meta '700 vs 1754); stato ramo destro Ceronda (dismesso vs alimentato dalla Pellerina); allineamento del canale Regio Parco (corso Regio Parco vs via parallela).\nNon georeferenziati (fonti solo testuali, posizione troppo vaga): bealera di Grugliasco (presa 1416 ad Alpignano, 17 km, verso Gerbido/Mirafiori e Sangone), bealera Becchia (1,55 km in comune con Grugliasco lungo l'antica strada di Grugliasco), bealera Cossola, bealera nuova di Lucento, bealera Barola, bealera Putea e Canale (Vallette, corso Molise, corso Grosseto, Stura), bealera di Collegno, scaricatore della Sabionera (retro di via Borgo Dora), scaricatore Tarino (Vanchiglia, fine via Montebello), canale di San Salvatore/dei Borghesi, collettore intercomunale SMAT (1984). Fonti: Wikipedia 'Bealere di Torino' e pagine icanaliditorino.it (bealere-ancora-attive-a-torino, storia-e-tracciato-becchia, bealera-cossola-tracciato, bealera-nuova-di-lucento, bealera-putea-e-canale).\nSicurezza: non sono indicati accessi ai canali.\nAggiornamento coordinate: punti ricalcolati su incroci reali della rete stradale Overture/OSM 2026-12 e, dove il canale corre sotto una via, sulla geometria della via (campo 'geo'). Elementi fuori dall'area coperta (lon 7.648-7.735, lat 45.050-45.098) lasciati invariati: presa e diga della Pellerina. Certezze invariate. Correzioni rilevanti rispetto alla stima iniziale: Madonna del Pilone ~1,8 km piu a est (corso Casale/strada cimitero Madonna del Pilone), Manifattura Tabacchi ~650 m piu a est (corso Regio Parco/via Bologna), Fucina delle canne e Martinetto ~400 m piu a nord-est.\nAggiornamento coordinate: punti ricalcolati su incroci reali della rete stradale Overture/OSM 2026-12 e, dove il canale corre sotto una via, sulla geometria della via (campo 'geo'). Elementi fuori dall'area coperta (lon 7.648-7.735, lat 45.050-45.098) lasciati invariati: presa e diga della Pellerina. Certezze invariate. Correzioni rilevanti rispetto alla stima iniziale: Madonna del Pilone ~1,8 km piu a est (corso Casale/strada cimitero Madonna del Pilone), Manifattura Tabacchi ~650 m piu a est (corso Regio Parco/via Bologna), Fucina delle canne e Martinetto ~400 m piu a nord-est.\nAggiornamento coordinate: punti ricalcolati su incroci reali della rete stradale Overture/OSM 2026-12 e, dove il canale corre sotto una via, sulla geometria della via (campo 'geo'). Elementi fuori dall'area coperta (lon 7.648-7.735, lat 45.050-45.098) lasciati invariati: presa e diga della Pellerina. Certezze invariate. Correzioni rilevanti rispetto alla stima iniziale: Madonna del Pilone ~1,8 km piu a est (corso Casale/strada cimitero Madonna del Pilone), Manifattura Tabacchi ~650 m piu a est (corso Regio Parco/via Bologna), Fucina delle canne e Martinetto ~400 m piu a nord-est.\nAggiornamento coordinate: punti ricalcolati su incroci reali della rete stradale Overture/OSM 2026-12 e, dove il canale corre sotto una via, sulla geometria della via (campo 'geo'). Elementi fuori dall'area coperta (lon 7.648-7.735, lat 45.050-45.098) lasciati invariati: presa e diga della Pellerina. Certezze invariate. Correzioni rilevanti rispetto alla stima iniziale: Madonna del Pilone ~1,8 km piu a est (corso Casale/strada cimitero Madonna del Pilone), Manifattura Tabacchi ~650 m piu a est (corso Regio Parco/via Bologna), Fucina delle canne e Martinetto ~400 m piu a nord-est."
+}

@@ -1,0 +1,1115 @@
+{
+ "elementi": [
+  {
+   "nome": "Stazione neolitica del Bric della Maddalena (Parco della Rimembranza)",
+   "tipo": "insediamento preistorico",
+   "epoca_da": -5000,
+   "epoca_a": -3500,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.721667,
+     45.031111
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "chiuso (area archeologica nel parco, nessun resto visibile segnalato)",
+   "descrizione": "Tracce di una stazione neolitica emerse durante i lavori del Parco della Rimembranza e segnalate da P. Barocelli; e' indicata come il piu' importante rinvenimento preromano nel territorio comunale di Torino. Nella stessa area anche una necropoli di eta' imperiale. Le date sono un intervallo generico 'Neolitico', non datazioni del sito.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino (PDF libro 151 p.212)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0212.pdf"
+    },
+    {
+     "titolo": "MuseoTorino - scheda scavi/Soprintendenza",
+     "url": "https://museotorino.it/view/s/02de5c4011b44c54a8ae845ad8bcb083"
+    },
+    {
+     "titolo": "Colle della Maddalena (coordinate) - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Colle_della_Maddalena_(Colline_del_Po)"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Bric San Vito di Pecetto - abitato taurino dell'eta' del Ferro",
+   "tipo": "insediamento protostorico (Taurini)",
+   "epoca_da": -600,
+   "epoca_a": -200,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.749949,
+     45.016883
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "chiuso",
+   "descrizione": "Sito dell'eta' del Ferro sulla collina di Pecetto Torinese, scavato e pubblicato nel volume 'Taurini sul confine: il Bric San Vito di Pecetto nell'eta' del Ferro' (a cura di F.M. Gambari, CELID 2008). ATTENZIONE: coordinata = centro del comune di Pecetto, non la cima del Bric; epoche = arco cronologico dei Taurini (VII-III sec. a.C.), non datazione di scavo.",
+   "fonti": [
+    {
+     "titolo": "Taurini sul confine: il Bric San Vito di Pecetto nell'eta' del Ferro (Zenon DAI)",
+     "url": "https://zenon.dainst.org/Record/000809541/Details"
+    },
+    {
+     "titolo": "MuseoTorino - scheda scavi/Soprintendenza",
+     "url": "https://museotorino.it/view/s/02de5c4011b44c54a8ae845ad8bcb083"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Capoluogo dei Taurini distrutto da Annibale (Taurasia) - ipotesi di localizzazione",
+   "tipo": "insediamento protostorico (non localizzato)",
+   "epoca_da": -300,
+   "epoca_a": -218,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.704,
+     45.079
+    ]
+   },
+   "quota": null,
+   "certezza": "D",
+   "accesso": "distrutto / mai individuato",
+   "descrizione": "Polibio e Appiano ricordano la presa del centro principale dei Taurini da parte di Annibale nel 218 a.C. dopo tre giorni d'assedio. Nessuna traccia archeologica e' mai emersa nel perimetro urbano: gli abitati indigeni noti sono in collina. Il punto (confluenza Po-Dora, Vanchiglietta) riproduce solo un'ipotesi riportata da Wikipedia, non confermata dall'archeologia.",
+   "fonti": [
+    {
+     "titolo": "Taurini - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Taurini"
+    },
+    {
+     "titolo": "Appian, War against Hannibal 1 (Livius.org)",
+     "url": "https://www.livius.org/sources/content/appian/appian-war-against-hannibal/appian-war-against-hannibal-1"
+    },
+    {
+     "titolo": "MuseoTorino, Storia illustrata di Torino (PDF p.24)",
+     "url": "https://www.museotorino.it/resources/pdf/books/115/files/assets/common/downloads/page0024.pdf"
+    },
+    {
+     "titolo": "Ecole francaise de Rome (OpenEdition) - capitolo su Torino",
+     "url": "https://books.openedition.org/efr/3252"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Cinta muraria di Augusta Taurinorum",
+   "tipo": "mura urbiche",
+   "epoca_da": 1,
+   "epoca_a": 1536,
+   "geometria": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.684198,
+       45.067968
+      ],
+      [
+       7.685778,
+       45.070944
+      ],
+      [
+       7.686806,
+       45.07288
+      ],
+      [
+       7.685495,
+       45.074718
+      ],
+      [
+       7.6847,
+       45.075
+      ],
+      [
+       7.678822,
+       45.077086
+      ],
+      [
+       7.674792,
+       45.071265
+      ],
+      [
+       7.67809,
+       45.070113
+      ],
+      [
+       7.681769,
+       45.068829
+      ],
+      [
+       7.68305,
+       45.068375
+      ],
+      [
+       7.684198,
+       45.067968
+      ]
+     ]
+    ]
+   },
+   "quota": "piano romano ca. 1,8-2 m sotto il piano stradale ottocentesco (dato di Promis/fonti ottocentesche per via Doragrossa); quota rispetto al piano attuale non verificata",
+   "certezza": "C",
+   "accesso": "in parte visibile (Porta Palatina, torre via della Consolata, sotterranei Museo Egizio e Palazzo Madama)",
+   "descrizione": "Recinto quadrangolare di ca. 2.875 m di perimetro (45-50 ha) con angolo nord-est smussato, cinque torri angolari ottagonali e torri intermedie ogni ~70 m. Vertici da OSM: NW = via della Consolata/via Giulio; lato sud lungo via Santa Teresa (estremo ovest OSM, incrocio con via Maria Vittoria) e via Maria Vittoria (incrocio con via Roma). Stime e ipotesi: SW = prolungamento di via della Consolata oltre via Garibaldi fino alla retta di via Santa Teresa (la via non arriva fin li', nessuna fonte colloca l'angolo); SE = retta di via Accademia delle Scienze x retta di via Maria Vittoria (angolo del Museo Egizio); lato est passante per la porta in Palazzo Madama; lato nord da via Giulio a Porta Palatina; smusso NE (Giardini Reali) puramente schematico, 70 m a est di Porta Palatina e 230 m a nord di Palazzo Madama.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    },
+    {
+     "titolo": "Catalogo ICCD - torre angolare NW, cinta di Augusta Taurinorum",
+     "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD11441430"
+    },
+    {
+     "titolo": "MuseoTorino - scheda mura romane",
+     "url": "https://museotorino.it/view/s/70e628f18ca248f4a5b938ae2b7a129f"
+    },
+    {
+     "titolo": "Carlo Promis e antica Torino (PoliTo, PDF)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2501655/57691/Carlo-Promis-e-antica-Torino.pdf"
+    },
+    {
+     "titolo": "Digital 3D reconstruction ... fortified wall of Turin (PoliTo)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2636947/97421/Digital%203D%20reconstruction%20for%20the%20multiscale%20investigation%20on%20the%20Drawing%20of%20the%20fortified%20wall%20of%20Turin.pdf"
+    }
+   ],
+   "geo": "incroci OSM + stima"
+  },
+  {
+   "nome": "Porta Palatina (Porta Principalis Dextera, Porta Doranea)",
+   "tipo": "porta urbica",
+   "epoca_da": -27,
+   "epoca_a": 2026,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6847,
+     45.075
+    ]
+   },
+   "quota": "basolato originale conservato davanti alla porta (quota non indicata nelle fonti consultate)",
+   "certezza": "A",
+   "accesso": "visitabile (parco archeologico, piazza Cesare Augusto)",
+   "descrizione": "Porta nord del cardo, la piu' importante testimonianza romana della citta': due torri a sedici lati e corpo centrale con due fornici carrai e due pedonali. Torre destra e interturrio romani, torre sinistra ricostruita nel 1404; restauri d'Andrade (inizio '900) e isolamento 1934-38; parco archeologico 2006.",
+   "fonti": [
+    {
+     "titolo": "Porta Palatina - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Porta_Palatina"
+    },
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    }
+   ],
+   "geo": "stima (coordinate Wikipedia)"
+  },
+  {
+   "nome": "Porta Praetoria (o Decumana) inglobata in Palazzo Madama",
+   "tipo": "porta urbica",
+   "epoca_da": -27,
+   "epoca_a": 2026,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.685778,
+     45.070944
+    ]
+   },
+   "quota": null,
+   "certezza": "A",
+   "accesso": "visitabile (Palazzo Madama, piano interrato e corte)",
+   "descrizione": "Porta orientale sul decumano, verso il Po, con due torri a sedici lati poi inglobate nella casaforte e nel castello degli Acaja; le fonti la chiamano Praetoria o, per altri storici, Decumana.",
+   "fonti": [
+    {
+     "titolo": "Palazzo Madama (Torino) - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Palazzo_Madama_(Torino)"
+    },
+    {
+     "titolo": "Palazzo Madama - Origini",
+     "url": "https://palazzomadamatorino.it/en/palazzo-madama/history/origin-1200"
+    },
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    }
+   ],
+   "geo": "stima (coordinate Wikipedia)"
+  },
+  {
+   "nome": "Porta Marmorea - ipotesi 1 (via Santa Teresa / via San Tommaso)",
+   "tipo": "porta urbica",
+   "epoca_da": -27,
+   "epoca_a": 1600,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.680566,
+     45.069243
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "distrutto",
+   "descrizione": "Porta sud del cardo (Principalis Sinistra), allo sbocco di via San Tommaso in via Santa Teresa secondo MuseoTorino; coerente con l'asse del cardo. Abbattuta con l'espansione seicentesca (anno di fine indicativo).",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino (PDF libro 528 p.758)",
+     "url": "https://museotorino.it/resources/pdf/books/528/files/assets/common/downloads/page0758.pdf"
+    },
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Porta Marmorea - ipotesi 2 (via Santa Teresa / via San Francesco d'Assisi)",
+   "tipo": "porta urbica",
+   "epoca_da": -27,
+   "epoca_a": 1600,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.678813,
+     45.069859
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "distrutto",
+   "descrizione": "Collocazione alternativa riportata da Wikipedia it (angolo via Santa Teresa / via San Francesco d'Assisi, presso piazza San Carlo); e' circa 150 m a ovest dell'asse del cardo.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Porta Segusina (Porta Decumana / Porta Susina)",
+   "tipo": "porta urbica",
+   "epoca_da": -27,
+   "epoca_a": 1585,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.676777,
+     45.074132
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "distrutto (lapide commemorativa in via della Consolata)",
+   "descrizione": "Porta ovest del decumano verso la Valle di Susa, all'angolo tra via Garibaldi e via della Consolata presso piazza Savoia. Resti demoliti nel 1585 (Wikipedia riporta anche 1537). Punto calcolato all'incrocio.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    },
+    {
+     "titolo": "MuseoTorino (PDF libro 528 p.758)",
+     "url": "https://museotorino.it/resources/pdf/books/528/files/assets/common/downloads/page0758.pdf"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Torre angolare nord-ovest (via della Consolata / via Giulio)",
+   "tipo": "torre angolare",
+   "epoca_da": 1,
+   "epoca_a": 2026,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.678822,
+     45.077086
+    ]
+   },
+   "quota": "si conserva solo la fondazione",
+   "certezza": "B",
+   "accesso": "visibile dall'esterno",
+   "descrizione": "Resti di una delle cinque torri angolari con tratti di mura, presso la chiesa della Consolata tra via Giulio e via della Consolata; riscoperta nel 1884, base quadrata in opera cementizia di 9,10 m di lato. La torre medievale soprastante (poi campanile) non e' romana.",
+   "fonti": [
+    {
+     "titolo": "Catalogo ICCD - torre angolare NW, cinta di Augusta Taurinorum",
+     "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD11441430"
+    },
+    {
+     "titolo": "MuseoTorino - scheda mura romane",
+     "url": "https://museotorino.it/view/s/70e628f18ca248f4a5b938ae2b7a129f"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Angolo sud-est delle mura (sotterranei Museo Egizio)",
+   "tipo": "mura / torre angolare",
+   "epoca_da": 1,
+   "epoca_a": 2026,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.684198,
+     45.067968
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "chiuso o visibile solo dall'interno del museo (non verificato)",
+   "descrizione": "Resti delle mura romane nelle sale sotterranee del Museo Egizio; l'angolo del Museo Egizio e quello della Consolata sono usati per ricavare le dimensioni del recinto. Coordinata = centro del Museo Egizio. Punto = incrocio stimato tra il prolungamento di via Accademia delle Scienze e la retta di via Maria Vittoria.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    },
+    {
+     "titolo": "MuseoTorino - scheda mura romane",
+     "url": "https://museotorino.it/view/s/70e628f18ca248f4a5b938ae2b7a129f"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Decumanus maximus (via Garibaldi)",
+   "tipo": "strada romana",
+   "epoca_da": -27,
+   "epoca_a": 2026,
+   "geometria": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.676777,
+      45.074132
+     ],
+     [
+      7.676808,
+      45.074121
+     ],
+     [
+      7.676823,
+      45.074116
+     ],
+     [
+      7.677521,
+      45.073867
+     ],
+     [
+      7.678041,
+      45.07369
+     ],
+     [
+      7.678978,
+      45.073356
+     ],
+     [
+      7.679461,
+      45.073186
+     ],
+     [
+      7.679892,
+      45.073033
+     ],
+     [
+      7.679912,
+      45.073025
+     ],
+     [
+      7.679936,
+      45.073017
+     ],
+     [
+      7.680894,
+      45.072682
+     ],
+     [
+      7.680928,
+      45.07267
+     ],
+     [
+      7.680938,
+      45.072667
+     ],
+     [
+      7.680965,
+      45.072656
+     ],
+     [
+      7.680985,
+      45.072649
+     ],
+     [
+      7.681653,
+      45.072414
+     ],
+     [
+      7.682605,
+      45.072078
+     ],
+     [
+      7.683099,
+      45.071904
+     ],
+     [
+      7.683543,
+      45.071748
+     ],
+     [
+      7.6836,
+      45.071728
+     ],
+     [
+      7.683607,
+      45.071725
+     ],
+     [
+      7.683647,
+      45.071711
+     ],
+     [
+      7.684576,
+      45.071398
+     ],
+     [
+      7.684604,
+      45.071389
+     ],
+     [
+      7.685778,
+      45.070944
+     ]
+    ]
+   },
+   "quota": "basolato visto nel 1980 sotto via Garibaldi all'imbocco da piazza Castello (ora non visibile); larghezza ca. 12,40 m; pavimentazione citata a 1,85 m sotto il piano stradale del 1869",
+   "certezza": "B",
+   "accesso": "chiuso (sotto la strada)",
+   "descrizione": "Asse est-ovest tra Porta Praetoria e Porta Segusina, oggi via Garibaldi (gia' via Dora Grossa); basoli poligonali di gneiss della Valle di Susa. Nel medioevo divenne canale a cielo aperto. Geometria = via Garibaldi reale (OSM) tra via della Consolata e piazza Castello, prolungata fino alla porta in Palazzo Madama.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    },
+    {
+     "titolo": "MuseoTorino, Torino. I luoghi della citta (PDF p.803)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0803.pdf"
+    },
+    {
+     "titolo": "MuseoTorino (PDF libro 151 p.806)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0806.pdf"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Cardo maximus (via Porta Palatina / via San Tommaso)",
+   "tipo": "strada romana",
+   "epoca_da": -27,
+   "epoca_a": 2026,
+   "geometria": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.6847,
+      45.075
+     ],
+     [
+      7.683445,
+      45.07342
+     ],
+     [
+      7.683437,
+      45.073399
+     ],
+     [
+      7.683428,
+      45.073377
+     ],
+     [
+      7.683154,
+      45.072896
+     ],
+     [
+      7.682956,
+      45.072633
+     ],
+     [
+      7.682895,
+      45.072536
+     ],
+     [
+      7.682605,
+      45.072078
+     ],
+     [
+      7.682156,
+      45.071372
+     ],
+     [
+      7.682145,
+      45.071354
+     ],
+     [
+      7.68214,
+      45.071346
+     ],
+     [
+      7.68193,
+      45.07105
+     ],
+     [
+      7.68174,
+      45.070775
+     ],
+     [
+      7.681679,
+      45.070702
+     ],
+     [
+      7.681674,
+      45.070695
+     ],
+     [
+      7.681665,
+      45.070681
+     ],
+     [
+      7.681622,
+      45.070608
+     ],
+     [
+      7.681611,
+      45.070591
+     ],
+     [
+      7.681598,
+      45.070572
+     ],
+     [
+      7.681563,
+      45.070517
+     ],
+     [
+      7.681385,
+      45.070284
+     ],
+     [
+      7.681317,
+      45.070203
+     ],
+     [
+      7.68129,
+      45.07017
+     ],
+     [
+      7.681278,
+      45.070155
+     ],
+     [
+      7.681222,
+      45.070084
+     ],
+     [
+      7.681218,
+      45.070079
+     ],
+     [
+      7.681159,
+      45.070005
+     ],
+     [
+      7.681144,
+      45.069987
+     ],
+     [
+      7.681137,
+      45.069978
+     ],
+     [
+      7.681099,
+      45.069932
+     ],
+     [
+      7.681042,
+      45.06986
+     ],
+     [
+      7.680645,
+      45.06935
+     ],
+     [
+      7.680599,
+      45.069285
+     ],
+     [
+      7.680566,
+      45.069243
+     ]
+    ]
+   },
+   "quota": null,
+   "certezza": "B",
+   "accesso": "basolato visibile solo davanti a Porta Palatina",
+   "descrizione": "Asse nord-sud dalla Porta Palatina alla Porta Marmorea, oggi via Porta Palatina e via San Tommaso; incrocia il decumano a circa un terzo della sua lunghezza da est. Il foro si apriva probabilmente verso piazza Palazzo di Citta'.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    },
+    {
+     "titolo": "Porta Palatina - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Porta_Palatina"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Teatro romano",
+   "tipo": "edificio per spettacoli",
+   "epoca_da": -13,
+   "epoca_a": 399,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6858,
+     45.0737
+    ]
+   },
+   "quota": null,
+   "certezza": "B",
+   "accesso": "visitabile (Musei Reali, Museo di Antichita')",
+   "descrizione": "Teatro di eta' augustea (ca. 13 a.C.), ampliato in eta' flavia a ca. 3.000 posti e abbandonato a fine IV secolo. Riscoperto 1899-1906 durante la costruzione della Manica Nuova di Palazzo Reale, settore della cavea visibile. Punto approssimato.",
+   "fonti": [
+    {
+     "titolo": "Teatro romano di Torino - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Teatro_romano_di_Torino"
+    },
+    {
+     "titolo": "MuseoTorino (PDF libro 151 p.290)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0290.pdf"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Necropoli nord-occidentale (corso Valdocco / via Cernaia / via Bertola)",
+   "tipo": "necropoli",
+   "epoca_da": 1,
+   "epoca_a": 400,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.674045,
+     45.076186
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "distrutto/chiuso",
+   "descrizione": "Sepolture fuori dalle mura lungo il lato nord-ovest: tombe tra corso Valdocco e via del Carmine, strutture semicircolari con pavimento marmoreo (1895) e sepolture tra le vie Perrone, Juvarra, Bertrandi, Bertola e Cernaia. Punto = incrocio corso Valdocco/via del Carmine (tombe citate), l'area si estende a sud fino a via Cernaia.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - scheda siti archeologici urbani",
+     "url": "https://museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    },
+    {
+     "titolo": "MuseoTorino (PDF libro 151 p.205)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0205.pdf"
+    },
+    {
+     "titolo": "Quaderni SAP 2 - Torino, via Bertola 48",
+     "url": "https://www.sabap-al.beniculturali.it/images/Digital%20Library/QSAP/QUADERNI/2/04_Q2_Torino,%20via%20Bertola%2048%20nuovi%20uffici%20Reale%20Group.pdf"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Piazza San Carlo - necropoli ed edificio romano (scavi parcheggio 2004-05)",
+   "tipo": "ritrovamento",
+   "epoca_da": 1,
+   "epoca_a": 400,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.68257,
+     45.0677
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "chiuso",
+   "descrizione": "Lo scavo per il parcheggio interrato e la pedonalizzazione ha messo in luce una piccola necropoli e i resti di un edificio di eta' romana, fuori dalla porta Marmorea. Coordinata = centro della piazza.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - scheda scavi/Soprintendenza",
+     "url": "https://museotorino.it/view/s/02de5c4011b44c54a8ae845ad8bcb083"
+    },
+    {
+     "titolo": "MuseoTorino - scheda siti archeologici urbani",
+     "url": "https://museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Piazza Vittorio Veneto - magazzino pubblico romano (scavi Vittorio Park 2004-05)",
+   "tipo": "ritrovamento",
+   "epoca_da": 1,
+   "epoca_a": 400,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6945,
+     45.065
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "chiuso",
+   "descrizione": "Un grande magazzino pubblico romano e' emerso tra 2004 e 2005 in un settore della piazza, nello scavo per il parcheggio Vittorio Park. Nella piazza e' emerso anche un canale a cielo aperto che portava al Po acque derivate dalla Dora (datazione da verificare). Coordinata approssimata.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - scheda scavi/Soprintendenza",
+     "url": "https://museotorino.it/view/s/02de5c4011b44c54a8ae845ad8bcb083"
+    },
+    {
+     "titolo": "MuseoTorino - scheda siti archeologici urbani",
+     "url": "https://museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Piazza Emanuele Filiberto - strutture murarie nel parcheggio",
+   "tipo": "ritrovamento",
+   "epoca_da": null,
+   "epoca_a": null,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6808,
+     45.0772
+    ]
+   },
+   "quota": null,
+   "certezza": "D",
+   "accesso": "inglobate nel parcheggio (non verificato)",
+   "descrizione": "Una petizione cita opere murarie inglobate nel parcheggio, come in piazza San Carlo; datazione e natura non verificate su fonte scientifica.",
+   "fonti": [
+    {
+     "titolo": "Petizione 'Salviamo la Cittadella sotterranea' (fonte non scientifica)",
+     "url": "https://www.change.org/p/salviamo-la-cittadella-sotterranea-di-torino"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Parcheggio di via Roma (Roma-Carlo Felice) - resti di mura esposti",
+   "tipo": "ritrovamento",
+   "epoca_da": null,
+   "epoca_a": null,
+   "geometria": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       7.680035,
+       45.064216
+      ],
+      [
+       7.680131,
+       45.064345
+      ],
+      [
+       7.680393,
+       45.064713
+      ],
+      [
+       7.680428,
+       45.064761
+      ],
+      [
+       7.680469,
+       45.064818
+      ],
+      [
+       7.680845,
+       45.065328
+      ],
+      [
+       7.680941,
+       45.065463
+      ],
+      [
+       7.68124,
+       45.065886
+      ],
+      [
+       7.681259,
+       45.065911
+      ],
+      [
+       7.681626,
+       45.066416
+      ],
+      [
+       7.681642,
+       45.066437
+      ],
+      [
+       7.681673,
+       45.06648
+      ],
+      [
+       7.681709,
+       45.06653
+      ],
+      [
+       7.681733,
+       45.066562
+      ],
+      [
+       7.681831,
+       45.066694
+      ],
+      [
+       7.682124,
+       45.067093
+      ],
+      [
+       7.682146,
+       45.067123
+      ]
+     ],
+     [
+      [
+       7.684643,
+       45.0706
+      ],
+      [
+       7.684582,
+       45.070513
+      ],
+      [
+       7.684552,
+       45.070471
+      ],
+      [
+       7.684209,
+       45.069986
+      ],
+      [
+       7.684173,
+       45.069936
+      ],
+      [
+       7.683715,
+       45.069293
+      ],
+      [
+       7.6837,
+       45.069273
+      ],
+      [
+       7.683686,
+       45.069253
+      ],
+      [
+       7.683661,
+       45.069218
+      ],
+      [
+       7.683637,
+       45.069185
+      ],
+      [
+       7.683633,
+       45.069179
+      ],
+      [
+       7.683612,
+       45.06915
+      ],
+      [
+       7.683103,
+       45.068448
+      ],
+      [
+       7.683081,
+       45.068417
+      ],
+      [
+       7.68305,
+       45.068375
+      ],
+      [
+       7.683026,
+       45.068344
+      ]
+     ]
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "in parte visibili negli accessi pedonali",
+   "descrizione": "Nello scavo del parcheggio sotto il lato ovest di via Roma, tra piazza Carlo Felice e piazza Castello, sono stati trovati resti di mura, alcuni esposti negli accessi. La fonte non ne precisa l'epoca (romana o fortificazioni moderne). Linea indicativa del tratto.",
+   "fonti": [
+    {
+     "titolo": "Augusta Taurinorum - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Augusta_Taurinorum"
+    }
+   ],
+   "geo": "OSM (asse stradale)"
+  },
+  {
+   "nome": "Domus di via Barbaroux",
+   "tipo": "ritrovamento (abitazione)",
+   "epoca_da": 50,
+   "epoca_a": 300,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.680714,
+     45.071853
+    ]
+   },
+   "quota": "sotto un tavolato ligneo provvisorio dal 1996 (profondita' non indicata)",
+   "certezza": "C",
+   "accesso": "chiuso",
+   "descrizione": "Resti di una domus di eta' imperiale conservati dal 1996 sotto un tavolato provvisorio. Le date sono un intervallo generico 'eta' imperiale'; punto approssimato.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino, Torino. I luoghi della citta (PDF p.803)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0803.pdf"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Collettore fognario sotto il decumano (piazza Castello / via Garibaldi)",
+   "tipo": "fognatura",
+   "epoca_da": 1,
+   "epoca_a": 400,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.684577,
+     45.071109
+    ]
+   },
+   "quota": "sotto il basolato del decumano",
+   "certezza": "C",
+   "accesso": "chiuso",
+   "descrizione": "Nel 1901 e' stato trovato un collettore fognario sotto il basolato all'imbocco di via Garibaldi da piazza Castello. Del sistema fognario e dell'acquedotto (eta' I-II sec. d.C., alimentato da una derivazione della Dora secondo uno studio sugli acquedotti piemontesi) non si conosce un tracciato verificato.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino, Torino. I luoghi della citta (PDF p.803)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0803.pdf"
+    },
+    {
+     "titolo": "Gli acquedotti romani in Piemonte e Valle d'Aosta (UniTo)",
+     "url": "https://iris.unito.it/bitstream/2318/1645009.3/1/Gli%20acquedotti%20romani%20in%20Piemonte%20e%20Valle%20d%e2%80%99Aosta.pdf"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Basiliche paleocristiane sotto il Duomo (Salvatore, San Giovanni, Santa Maria de dompno)",
+   "tipo": "complesso episcopale",
+   "epoca_da": 350,
+   "epoca_a": 1491,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6848,
+     45.0733
+    ]
+   },
+   "quota": "strutture riportate ai loro piani e coperte da solaio con lucernario (piazza San Giovanni)",
+   "certezza": "B",
+   "accesso": "visitabile (percorso Musei Reali dal 23/04/2024; altri resti nel Museo Diocesano)",
+   "descrizione": "Tre chiese del IV-VII secolo: il Salvatore (vescovo Massimo, meta' IV sec.) e le gemelle San Giovanni e Santa Maria (V-VI sec.), rifatte in forme romaniche dopo il 1000 e demolite dal 1491 per il Duomo di Domenico della Rovere. Scavi d'Andrade-Bertea a inizio '900, Soprintendenza negli anni '90, area ai Musei Reali dal 2021.",
+   "fonti": [
+    {
+     "titolo": "Musei Reali - Basilica del Salvatore, storia e scavi (doc)",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2024/04/03_BASILICA-SALVATORE_Storia-monumento-e-scavi_dott.ssa-Ratto.doc"
+    },
+    {
+     "titolo": "Musei Reali - relazione di progetto (doc)",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2024/04/04_BASILICA_SALVATORE_relazione-di-progetto_arch.-Masino.doc"
+    },
+    {
+     "titolo": "Greppi, Piazza Duomo prima del Duomo (UniTo)",
+     "url": "https://iris.unito.it/retrieve/e2e76ecc-c175-473d-9386-c0418bf5642e/Greppi%20Piazza%20Duomo%20prima%20del%20Duomo%20cap%203.pdf"
+    }
+   ],
+   "geo": "stima"
+  },
+  {
+   "nome": "Casaforte e castello degli Acaja (Palazzo Madama)",
+   "tipo": "castello",
+   "epoca_da": 1276,
+   "epoca_a": 1418,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.685778,
+     45.070944
+    ]
+   },
+   "quota": null,
+   "certezza": "A",
+   "accesso": "visitabile (Palazzo Madama - Museo Civico d'Arte Antica)",
+   "descrizione": "La porta romana orientale divenne una fortezza; i marchesi di Monferrato la trasformarono in casaforte (1276). Filippo I d'Acaja la ampliò a castello (1317-1320 circa) e Ludovico d'Acaja, circa un secolo dopo, le diede pianta quadrata con corte e quattro torri angolari; nel frattempo fu aperta la vicina Porta Fibellona. Fine epoca = estinzione degli Acaja (1418).",
+   "fonti": [
+    {
+     "titolo": "Palazzo Madama (Torino) - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Palazzo_Madama_(Torino)"
+    },
+    {
+     "titolo": "Palazzo Madama - Origini",
+     "url": "https://palazzomadamatorino.it/en/palazzo-madama/history/origin-1200"
+    },
+    {
+     "titolo": "Cultura.gov.it - Palazzo Madama",
+     "url": "https://cultura.gov.it/luogo/palazzo-madama-museo-civico-d-arte-antica"
+    }
+   ],
+   "geo": "stima (coordinate Wikipedia)"
+  },
+  {
+   "nome": "Borgo Dora (burgum ad pillonos)",
+   "tipo": "borgo extra moenia",
+   "epoca_da": 1100,
+   "epoca_a": 1600,
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.683327,
+     45.07996
+    ]
+   },
+   "quota": null,
+   "certezza": "C",
+   "accesso": "quartiere attuale (tessuto medievale non conservato)",
+   "descrizione": "Borgo nord fuori dalla Porta Palatina/Doranea verso la Dora, citato nei documenti come 'burgum ad pillonos', forse dai piloni di un ponte sulla Dora di possibile origine romana. Nel Quattrocento vi giravano i mulini comunali sui canali della Dora. Le date sono indicative.",
+   "fonti": [
+    {
+     "titolo": "Borgo Dora - Wikipedia it",
+     "url": "https://it.wikipedia.org/wiki/Borgo_Dora"
+    },
+    {
+     "titolo": "MuseoTorino (PDF libro 151 p.735)",
+     "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0735.pdf"
+    }
+   ],
+   "geo": "stima"
+  }
+ ],
+ "note": "Coordinate WGS84 [lon,lat]. Le porte esistenti (Palatina, Palazzo Madama), il Museo Egizio, Pecetto, Borgo Dora, piazza San Carlo e Colle della Maddalena usano le coordinate delle voci di Wikipedia it, cioe' i centroidi dei monumenti e non l'esatto resto archeologico. Geometrie corrette sulla rete stradale reale Overture/OSM (2026-12) fornita dal coordinatore: il campo 'geo' indica 'incroci OSM' (punto o linea su strade/incroci reali), 'stima' (prolungamenti, centroidi Wikipedia o punti approssimati) o una combinazione. Gli incroci OSM corrispondono alla posizione attuale delle strade: il muro romano puo' trovarsi a qualche metro di distanza (ad esempio sul filo degli isolati). Le quote del piano romano sono dati ottocenteschi: ca. 1,85 m (Promis 1869) e circa 2 m in via Doragrossa sotto il piano di allora. Non ho trovato una quota rispetto al piano attuale: va presa dalla Carta archeologica sul Geoportale del Comune o dai Quaderni della Soprintendenza. Non verificati e quindi non inseriti: insediamenti protostorici a Superga e al Monte dei Cappuccini (MuseoTorino cita il Monte dei Cappuccini solo come punto topografico di eta' romana), l'anfiteatro (fuori le mura, demolito verso il 1660, posizione discordante), il tracciato dell'acquedotto, Borgo Po e i borghi meridionale e occidentale. Il centro taurino distrutto nel 218 a.C. non e' mai emerso sotto la citta' (fonte: Ecole francaise de Rome tramite snippet). Il campo 'accesso' degli elementi con 'non verificato' va controllato. Gli anni di fine 2026 indicano che l'elemento esiste ancora oggi."
+}

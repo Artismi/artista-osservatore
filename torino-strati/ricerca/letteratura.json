@@ -1,0 +1,1099 @@
+{
+ "elementi": [
+  {
+   "nome": "Antiche ghiacciaie di Porta Palazzo (Regie Ghiacciaie)",
+   "tipo": "ghiacciaia",
+   "epoca_da": "fine XVII sec.",
+   "epoca_a": "1950",
+   "accesso": "su prenotazione",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.68111,
+     45.076436
+    ]
+   },
+   "geo": "centroide piazza Emanuele Filiberto",
+   "certezza": "A",
+   "descrizione": "Ghiacciaie pubbliche documentate dalla fine del Seicento nell'area detta 'bastione/contrada delle ghiacciaie', alimentate in inverno dal ghiaccio formato nei fossati derivati dalla Dora. Ricostruite nell'Ottocento (progetto 1821 a cupola tronco-conica; nuove ghiacciaie sotto l'isolato di Santa Matilde, B. Panizza 1845), dismesse nel 1950; resti visibili presso il parcheggio interrato e visitabili con i tour guidati 'Torino Sotterranea'.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino – Antica ghiacciaia di piazza Emanuele Filiberto",
+     "url": "https://www.museotorino.it/view/s/5c479342c97e4b70b1fea6ef3462dd6f"
+    },
+    {
+     "titolo": "Luca Buggio – 'Freezer pubblici' barocchi",
+     "url": "https://www.lucabuggio.it/freezer-pubblici-barocchi/"
+    },
+    {
+     "titolo": "PiemonteGo – Le Ghiacciaie di Porta Palazzo",
+     "url": "https://www.piemontego.it/monumenti/torino-le-ghiacciaie-di-porta-palazzo"
+    },
+    {
+     "titolo": "Mentelocale – Torino Sotterranea tour",
+     "url": "https://www.mentelocale.it/torino/140886-torino-sotterranea-tour-guidato-segreti-nascosti-citta.htm"
+    }
+   ]
+  },
+  {
+   "nome": "Chiesa inferiore del Duomo e sepolcreto (Museo Diocesano)",
+   "tipo": "cripta",
+   "epoca_da": "tarda antichità",
+   "epoca_a": "XVI sec.",
+   "accesso": "visitabile",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6854,
+     45.0732
+    ]
+   },
+   "geo": "stima (Duomo, piazza San Giovanni)",
+   "certezza": "A",
+   "descrizione": "Sotto la cattedrale rinascimentale (1491) si trova la chiesa inferiore, oggi Museo Diocesano (aperto 2008, nuovo percorso 2024). Gli scavi hanno rivelato un sepolcreto con tombe alla cappuccina e fosse terragne attivo dalla tarda antichità al XV secolo, poi trasferito all'interno della chiesa inferiore (lastre con stemmi e croci dipinte), e le sepolture di vescovi e Savoia.",
+   "fonti": [
+    {
+     "titolo": "Diocesi di Torino – Il Museo Diocesano di Torino (PDF)",
+     "url": "https://www.diocesi.torino.it/museodiocesano/wp-content/uploads/sites/21/2017/07/Il-Museo-Diocesano-di-Torino.pdf"
+    },
+    {
+     "titolo": "Brochure Museo Diocesano",
+     "url": "https://diocesi.torino.it/wp-content/uploads/2017/07/Brochure-Museo-Diocesano-di-Torino.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Area archeologica della Basilica del Salvatore (prima cattedrale)",
+   "tipo": "scavo archeologico",
+   "epoca_da": "fine IV sec.",
+   "epoca_a": "XI-XV sec.",
+   "accesso": "visitabile",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6853,
+     45.0736
+    ]
+   },
+   "geo": "stima (tra Duomo e Manica Nuova di Palazzo Reale)",
+   "certezza": "A",
+   "descrizione": "Resti della prima cattedrale paleocristiana dedicata al Salvatore (fine IV sec.) e delle chiese gemelle di San Giovanni e Santa Maria, ricostruite in età romanica dal vescovo Landolfo. Scavata da d'Andrade e Bertea a inizio Novecento e di nuovo negli anni '90; percorso aperto dai Musei Reali dal 23 aprile 2024.",
+   "fonti": [
+    {
+     "titolo": "Finestre sull'Arte – apre il percorso archeologico della Basilica del Salvatore",
+     "url": "https://www.finestresullarte.info/archeologia/musei-reali-torino-apre-inedito-percorso-archeologico-basilica-paleocristiana-del-salvatore"
+    },
+    {
+     "titolo": "Musei Reali – S. Ratto, Storia del monumento e scavi (doc)",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2024/04/03_BASILICA-SALVATORE_Storia-monumento-e-scavi_dott.ssa-Ratto.doc"
+    },
+    {
+     "titolo": "Musei Reali – Relazione di progetto arch. Masino (doc)",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2024/04/04_BASILICA_SALVATORE_relazione-di-progetto_arch.-Masino.doc"
+    }
+   ]
+  },
+  {
+   "nome": "Cripta della Consolata (Cappella delle Grazie) e strutture romaniche di Sant'Andrea",
+   "tipo": "cripta",
+   "epoca_da": "X-XI sec.",
+   "epoca_a": "XVII sec.",
+   "accesso": "su prenotazione",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.678822,
+     45.077086
+    ]
+   },
+   "geo": "incrocio via della Consolata / via C.I. Giulio",
+   "certezza": "A",
+   "descrizione": "L'antica cripta della chiesa romanica di Sant'Andrea (attribuita all'epoca di Arduino d'Ivrea) corrisponde all'attuale Cappella delle Grazie, inglobata nel santuario guariniano (1678). Indagini dal 2008 con le Soprintendenze hanno rimesso in luce strutture romaniche nel mezzanino; i sotterranei sono aperti solo con visite guidate.",
+   "fonti": [
+    {
+     "titolo": "Greppi, Delmastro 2015 (IRIS UniTo)",
+     "url": "https://iris.unito.it/bitstream/2318/1874446/1/Greppi%20Delmastro15.pdf"
+    },
+    {
+     "titolo": "Diocesi di Torino – scheda convegno Consolata",
+     "url": "https://www.diocesi.torino.it/wp-content/uploads/2017/03/SCHEDA2-iniznov-percartellastampa.pdf"
+    },
+    {
+     "titolo": "Somewhere – Sotterranei segreti: la Consolata",
+     "url": "https://www.somewhere.it/sotterranei-segreti-la-consolata-di-torino"
+    }
+   ]
+  },
+  {
+   "nome": "Cripta-ossario dei Caduti della Gran Madre di Dio",
+   "tipo": "cripta",
+   "epoca_da": "1932",
+   "epoca_a": "oggi",
+   "accesso": "visitabile",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.699073,
+     45.062378
+    ]
+   },
+   "geo": "centroide piazza Gran Madre di Dio",
+   "certezza": "A",
+   "descrizione": "Cripta progettata nel 1932 da Giovanni Ricci sotto la chiesa neoclassica, ospita l'ossario dei 3851 caduti torinesi della Grande Guerra (sistemazione 1933-1940).",
+   "fonti": [
+    {
+     "titolo": "izi.travel – Chiesa della Gran Madre di Dio",
+     "url": "https://izi.travel/browse/b43c6e9f-d9c5-464f-8b92-98baf2efeb8d/it"
+    },
+    {
+     "titolo": "GuidaTorino – Gran Madre",
+     "url": "https://www.guidatorino.com/?p=117"
+    }
+   ]
+  },
+  {
+   "nome": "Ex cimitero di San Pietro in Vincoli – tombe sotterranee sotto i portici",
+   "tipo": "sepolcreto",
+   "epoca_da": "1777",
+   "epoca_a": "1882 (chiuso def. XX sec.)",
+   "accesso": "su prenotazione",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.680309,
+     45.079243
+    ]
+   },
+   "geo": "incrocio via San Pietro in Vincoli / via Cottolengo",
+   "certezza": "A",
+   "descrizione": "Primo cimitero sabaudo fuori le mura (F. Dellala di Beinasco, 1777): fosse comuni nel cortile centrale e tombe private nei sotterranei voltati sotto il portico (lapide della famiglia Deconsiglio sopra l'accesso). Dismesso dopo l'apertura del Cimitero Generale, restaurato nel 1988, oggi sede di eventi.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino – Cimitero di San Pietro in Vincoli",
+     "url": "https://www.museotorino.it/view/s/c2931e7bb37b4d48b43796c02fcbfd02"
+    },
+    {
+     "titolo": "Comune di Torino – Ex Cimitero di San Pietro in Vincoli",
+     "url": "https://www.comune.torino.it/vivere-comune/luoghi/ex-cimitero-san-pietro-vincoli"
+    },
+    {
+     "titolo": "La Civetta di Torino – Il Cimitero di San Pietro in Vincoli",
+     "url": "https://www.lacivettaditorino.it/il-cimitero-di-san-pietro-in-vincoli/"
+    }
+   ]
+  },
+  {
+   "nome": "Cimitero di San Lazzaro ('della Rocca')",
+   "tipo": "sepolcreto",
+   "epoca_da": "1777",
+   "epoca_a": "1829",
+   "accesso": "distrutto",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.693555,
+     45.063257
+    ]
+   },
+   "geo": "stima (corso Cairoli / via della Rocca)",
+   "certezza": "C",
+   "descrizione": "Cimitero gemello di San Pietro in Vincoli (Dellala di Beinasco), presso il Po, detto 'Cimitero della Rocca'; sepolture cessate dopo il 1829 e area urbanizzata. Ubicazione precisa da verificare.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino – Torino 1880 / cimiteri (pdf p.62)",
+     "url": "https://museotorino.it/resources/pdf/books/528/files/assets/common/downloads/page0062.pdf"
+    },
+    {
+     "titolo": "Atlante di Torino – Cimiteri",
+     "url": "http://www.atlanteditorino.it/monografie/cimiteri.html"
+    }
+   ]
+  },
+  {
+   "nome": "Cucine e ghiacciaie di Palazzo Reale (piano interrato)",
+   "tipo": "ghiacciaia",
+   "epoca_da": "XVII sec.",
+   "epoca_a": "XIX sec.",
+   "accesso": "su prenotazione",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6862,
+     45.0727
+    ]
+   },
+   "geo": "stima (Palazzo Reale)",
+   "certezza": "A",
+   "descrizione": "Le cucine storiche al piano interrato di Palazzo Reale, con ghiacciaie e ambienti di servizio, sono visitabili con percorsi guidati dei Musei Reali ('Dalla cucina alla tavola del re').",
+   "fonti": [
+    {
+     "titolo": "cultura.gov.it – Dalla cucina alla tavola del re",
+     "url": "https://cultura.gov.it/evento/dalla-cucina-alla-tavola-del-re"
+    },
+    {
+     "titolo": "Musei Reali – percorso di visita (PDF)",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2023/02/MR_visita-completa_rid.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Scavi archeologici di Palazzo Madama (Porta Decumana e corte medievale)",
+   "tipo": "scavo archeologico",
+   "epoca_da": "I sec. a.C.",
+   "epoca_a": "XV sec.",
+   "accesso": "su prenotazione",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.685828,
+     45.070546
+    ]
+   },
+   "geo": "centroide piazza Castello",
+   "certezza": "A",
+   "descrizione": "Indagini di Alfredo d'Andrade (1884) e successive hanno rimesso in luce murature della porta romana, basoli e una scala elicoidale; i livelli del fossato ospitano il Lapidario medievale. Visite guidate agli scavi ('Scendere nella storia').",
+   "fonti": [
+    {
+     "titolo": "CoopCulture – Scendere nella storia: visita agli scavi di Palazzo Madama",
+     "url": "https://www.coopculture.it/en/products/scendere-nella-storia-visita-agli-scavi-archeologici-di-palazzo-madama/"
+    },
+    {
+     "titolo": "Palazzo Madama – Origin 1200",
+     "url": "https://palazzomadamatorino.it/en/palazzo-madama/history/origin-1200"
+    }
+   ]
+  },
+  {
+   "nome": "Domus romana di via delle Orfane (complesso Quadrato)",
+   "tipo": "scavo archeologico",
+   "epoca_da": "I sec. d.C.",
+   "epoca_a": "III sec. d.C.",
+   "accesso": "visitabile",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.679032,
+     45.075122
+    ]
+   },
+   "geo": "incrocio via delle Orfane / via San Domenico",
+   "certezza": "A",
+   "descrizione": "Ambienti di una domus di età imperiale scoperti nel 2017 durante il recupero di un ex convento; restaurati dal CCR La Venaria Reale e aperti nel 2022 nel cortile del complesso Quadrato (ingresso via delle Orfane 20).",
+   "fonti": [
+    {
+     "titolo": "Turismo Torino – Domus Romana via delle Orfane",
+     "url": "https://turismotorino.org/fr/visita/cosa-fare-e-vedere/musei-e-cultura/domus-romana-via-delle-orfane"
+    },
+    {
+     "titolo": "CCR Venaria – cartella stampa Via delle Orfane 1",
+     "url": "https://www.centrorestaurovenaria.it/wp-content/uploads/2024/04/Cartella-stampa-completa-Via-delle-Orfane-1.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Scavo di piazza San Carlo (edificio romano e piccola necropoli)",
+   "tipo": "scavo archeologico",
+   "epoca_da": "età romana",
+   "epoca_a": "età romana",
+   "accesso": "distrutto",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.682584,
+     45.067736
+    ]
+   },
+   "geo": "centroide piazza San Carlo",
+   "certezza": "A",
+   "descrizione": "Durante i lavori per il parcheggio interrato (2004-2005) emersero i resti di un edificio romano e una piccola necropoli; pubblicato da L. Pejrani Baricco nei Quaderni SAP 21 (2006). Area rinterrata/sostituita dal parcheggio.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino – scheda piazza San Carlo",
+     "url": "https://museotorino.it/view/s/02de5c4011b44c54a8ae845ad8bcb083"
+    }
+   ]
+  },
+  {
+   "nome": "Magazzino pubblico romano e fossatum longum di piazza Vittorio",
+   "tipo": "scavo archeologico",
+   "epoca_da": "età romana",
+   "epoca_a": "medioevo",
+   "accesso": "distrutto",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.69522,
+     45.064945
+    ]
+   },
+   "geo": "centroide piazza Vittorio Veneto",
+   "certezza": "A",
+   "descrizione": "Scavo preventivo 2004-2005 per il parcheggio Vittorio Park: grande magazzino pubblico (horreum) di età romana e tratto del canale 'fossatum longum' che portava al Po acque derivate dalla Dora.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino – Magazzino di piazza Vittorio",
+     "url": "https://museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    }
+   ]
+  },
+  {
+   "nome": "Oratorio di S. Filippo Neri, via Maria Vittoria 7c – strutture romane e impianti ottocenteschi",
+   "tipo": "scavo archeologico",
+   "epoca_da": "età romana",
+   "epoca_a": "XIX sec.",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.685523,
+     45.067483
+    ]
+   },
+   "geo": "stima (via Maria Vittoria presso via Carlo Alberto)",
+   "certezza": "A",
+   "descrizione": "Scavo pubblicato da Ratto, Gianasso, Occelli nei Quaderni di Archeologia del Piemonte 1 (2017), pp. 285-288: strutture di età romana e impianti ottocenteschi nell'isolato di San Filippo.",
+   "fonti": [
+    {
+     "titolo": "Gianasso et al. 2017, Quaderni (IRIS PoliTo)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2734016/247780/E.Gianasso_2017_Quad.Sopr.Archeo_Isolato%20S.Filippo.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Cortile di Palazzo San Liborio, via Bellezia",
+   "tipo": "scavo archeologico",
+   "epoca_da": "età romana",
+   "epoca_a": "altomedioevo",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.681433,
+     45.075995
+    ]
+   },
+   "geo": "stima (via Bellezia)",
+   "certezza": "B",
+   "descrizione": "Indagini nel cortile del palazzo (Greppi, Gabucci, Subbrizio, Barello 2011): stratigrafie pluri-fase, abitazioni altomedievali in materiali leggeri e sepolture sparse entro la città.",
+   "fonti": [
+    {
+     "titolo": "Greppi et al., Indagini archeologiche nel cortile di Palazzo S. Liborio (HAL)",
+     "url": "https://halshs.archives-ouvertes.fr/halshs-01113569v1/file/03_greppi%20et%20al.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Via Bertola 48 – scavo in un isolato urbano (sede Reale Group)",
+   "tipo": "scavo archeologico",
+   "epoca_da": "età romana",
+   "epoca_a": "età moderna",
+   "accesso": "distrutto",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.676592,
+     45.071666
+    ]
+   },
+   "geo": "incrocio via Bertola / via San Dalmazzo",
+   "certezza": "A",
+   "descrizione": "Scavo dell'estate 2014 nell'ex area Iren prima della nuova sede Reale Group: fasi romane di un'insula di Augusta Taurinorum (Ratto, Navigato, Quaderni di Archeologia del Piemonte 2).",
+   "fonti": [
+    {
+     "titolo": "SABAP-AL Digital Library – Q2, Torino via Bertola 48",
+     "url": "https://www.sabap-al.beniculturali.it/images/Digital Library/QSAP/QUADERNI/2/04_Q2_Torino, via Bertola 48 nuovi uffici Reale Group.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Rifugio antiaereo di Palazzo Civico",
+   "tipo": "altro",
+   "epoca_da": "1940",
+   "epoca_a": "1945",
+   "accesso": "su prenotazione",
+   "profondita_m": 10,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.681435,
+     45.072997
+    ]
+   },
+   "geo": "centroide piazza Palazzo di Città",
+   "certezza": "A",
+   "descrizione": "Ricovero scavato nel 1940 sotto il cortile del Municipio per i dipendenti comunali (~50 persone), circa 10 m sotto terra, con uscita in galleria in mattoni di circa 30 m; visite guidate gratuite su prenotazione.",
+   "fonti": [
+    {
+     "titolo": "GuidaTorino – Rifugio antiaereo di Palazzo Civico",
+     "url": "https://www.guidatorino.com/?p=11972"
+    },
+    {
+     "titolo": "MuseoTorino – Rifugio antiaereo di Palazzo Civico (PDF)",
+     "url": "https://www.museotorino.it/pdfs/38/93/84/cd/389384cdcea1425792e2cd9fc1f85438.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Rifugio antiaereo di piazza Risorgimento",
+   "tipo": "altro",
+   "epoca_da": "1942",
+   "epoca_a": "1945",
+   "accesso": "su prenotazione",
+   "profondita_m": 12,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.652796,
+     45.079365
+    ]
+   },
+   "geo": "centroide piazza Risorgimento",
+   "certezza": "A",
+   "descrizione": "Uno dei maggiori ricoveri pubblici cittadini (circa 550-700 m², tre gallerie parallele, ~12 m di profondità), riaperto nel 1995 e gestito come luogo del Museo Diffuso della Resistenza.",
+   "fonti": [
+    {
+     "titolo": "Museo Diffuso – Luogo rifugio antiaereo (PDF)",
+     "url": "https://museodiffusotorino.it/documenti/luogo_rifugioantiaereo.pdf"
+    },
+    {
+     "titolo": "Museo Diffuso – D-LUOGO RIFUGIO ANTIAEREO (PDF)",
+     "url": "https://museodiffusotorino.it/documenti/D - LUOGO_RIFUGIO ANTIAEREO.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Rifugio antiaereo del Museo Diffuso (Palazzo dei Quartieri Militari)",
+   "tipo": "altro",
+   "epoca_da": "1940",
+   "epoca_a": "1945",
+   "accesso": "visitabile",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.673416,
+     45.075317
+    ]
+   },
+   "geo": "stima (corso Valdocco 4/A)",
+   "certezza": "B",
+   "descrizione": "Ricovero antiaereo ritrovato durante i restauri dei Quartieri Militari juvarriani e integrato nel percorso permanente del Museo Diffuso della Resistenza.",
+   "fonti": [
+    {
+     "titolo": "Museo Diffuso – informazioni generali",
+     "url": "https://museodiffusotorino.it/GeneralInformation"
+    }
+   ]
+  },
+  {
+   "nome": "Ricoveri antiaerei in galleria del Monte dei Cappuccini e di Parco Leopardi",
+   "tipo": "galleria",
+   "epoca_da": "1940",
+   "epoca_a": "1945",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6978,
+     45.0596
+    ]
+   },
+   "geo": "stima",
+   "certezza": "B",
+   "descrizione": "Ricoveri scavati nella collina durante la Seconda guerra mondiale; gli ingressi, oggi murati, sono ancora riconoscibili (censimento nella tesi PoliTo di F.R. Pagliano).",
+   "fonti": [
+    {
+     "titolo": "Pagliano, Dall'ombra alla luce (webthesis PoliTo)",
+     "url": "https://webthesis.biblio.polito.it/6644/1/tesi.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Gallerie di contromina della Cittadella (Museo Pietro Micca)",
+   "tipo": "galleria",
+   "epoca_da": "1572-1706",
+   "epoca_a": "1706",
+   "accesso": "visitabile",
+   "profondita_m": 14,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6692,
+     45.0731
+    ]
+   },
+   "geo": "stima (via Guicciardini 7/A)",
+   "certezza": "A",
+   "descrizione": "Sistema di gallerie di contromina su due livelli (circa 14 km in origine) progettato da A. Bertola; circa 1,5 km visitabili. Il museo nacque dopo la scoperta (1958) della scala tra le due gallerie da parte del gen. Guido Amoretti; nel 2023 il Politecnico ha esplorato con un robot tratti ignoti.",
+   "fonti": [
+    {
+     "titolo": "FAI – Museo Pietro Micca",
+     "url": "https://fondoambiente.it/luoghi/museo-pietro-micca"
+    },
+    {
+     "titolo": "MuseoTorino – Museo Pietro Micca",
+     "url": "https://www.museotorino.it/view/s/6dd47de040954268a292ad38fd90c55b"
+    },
+    {
+     "titolo": "Luca Buggio – La Cittadella di Torino: i sotterranei",
+     "url": "http://www.lucabuggio.it/la-cittadella-di-torino-i-sotterranei/"
+    }
+   ]
+  },
+  {
+   "nome": "Area archeologica del Rivellino degli Invalidi (parcheggio corso Galileo Ferraris)",
+   "tipo": "scavo archeologico",
+   "epoca_da": "XVI-XVII sec.",
+   "epoca_a": "XIX sec.",
+   "accesso": "su prenotazione",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.674511,
+     45.071171
+    ]
+   },
+   "geo": "incrocio corso Galileo Ferraris / via Cernaia",
+   "certezza": "A",
+   "descrizione": "Murature seicentesche delle opere esterne della Cittadella emerse durante lo scavo del parcheggio interrato di corso Galileo Ferraris (lavori sospesi nel 2016 dopo proteste); prima porzione recuperata delle fortificazioni di superficie, gestita dal Museo Pietro Micca.",
+   "fonti": [
+    {
+     "titolo": "Artribune – Nuova Area archeologica della Cittadella",
+     "url": "https://www.artribune.com/?p=555879"
+    },
+    {
+     "titolo": "Artribune – Nuova area archeologica (sotto terra) in centro",
+     "url": "https://www.artribune.com/?p=556252"
+    },
+    {
+     "titolo": "Il Fatto Quotidiano 2016 – parcheggi e patrimonio",
+     "url": "https://www.ilfattoquotidiano.it/2016/06/17/a-torino-costruiscono-parcheggi-senza-rispetto-per-il-patrimonio-storico/2834602/"
+    }
+   ]
+  },
+  {
+   "nome": "Pozzo Grande ('cisternone') della Cittadella",
+   "tipo": "cisterna",
+   "epoca_da": "1565",
+   "epoca_a": "XIX sec.",
+   "accesso": "distrutto",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6725,
+     45.0715
+    ]
+   },
+   "geo": "stima",
+   "certezza": "B",
+   "descrizione": "Pozzo a due rampe elicoidali indipendenti sovrapposte progettato da F. Paciotto (1565-1567) sul modello di Orvieto, per l'approvvigionamento idrico in caso d'assedio; demolito con la Cittadella, la posizione è indicativa.",
+   "fonti": [
+    {
+     "titolo": "Piemonte Italia – Cittadella / pozzo",
+     "url": "https://piemonteitalia.eu/en/node/243590"
+    },
+    {
+     "titolo": "Change.org – Salviamo la Cittadella sotterranea",
+     "url": "https://www.change.org/p/salviamo-la-cittadella-sotterranea-di-torino"
+    }
+   ]
+  },
+  {
+   "nome": "Volte sotterranee dell'Arsenale (Scuola di Applicazione)",
+   "tipo": "galleria",
+   "epoca_da": "1736",
+   "epoca_a": "oggi",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.678785,
+     45.0668
+    ]
+   },
+   "geo": "incrocio via dell'Arsenale / via dell'Arcivescovado",
+   "certezza": "B",
+   "descrizione": "Il palazzo dell'Arsenale (1736, Carlo Emanuele III) conserva grandi volte sotterranee collegate alla superficie da ampie rampe; area militare non aperta al pubblico salvo eventi.",
+   "fonti": [
+    {
+     "titolo": "Esercito – Brochure Comando per la Formazione (PDF)",
+     "url": "https://teatroregio.torino.it/sites/default/files/uploads/inline-files/02%20Brochure%20Comando%20per%20la%20Formazione.pdf"
+    },
+    {
+     "titolo": "Gianasso 2018 – Accademia e Genio militare (IRIS PoliTo)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2704787/222220/E.Gianasso_2018_Storia%20urbanistica_Accademia%20Genio%20militare.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Reali Tombe di Casa Savoia (cripta di Superga)",
+   "tipo": "cripta",
+   "epoca_da": "1731",
+   "epoca_a": "oggi",
+   "accesso": "visitabile",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.7676,
+     45.0805
+    ]
+   },
+   "geo": "stima (fuori copertura)",
+   "certezza": "A",
+   "descrizione": "Cripta sotterranea della basilica juvarriana con 62 sepolture sabaude; visita guidata (circa 45 min).",
+   "fonti": [
+    {
+     "titolo": "Basilica di Superga – Royal Tombs",
+     "url": "https://www.basilicadisuperga.com/en/?p=557"
+    },
+    {
+     "titolo": "cultura.gov.it – Basilica di Superga",
+     "url": "https://cultura.gov.it/luogo/basilica-di-superga"
+    }
+   ]
+  },
+  {
+   "nome": "Tracce della chiesa primitiva e sepolture di San Domenico",
+   "tipo": "scavo archeologico",
+   "epoca_da": "XIII sec.",
+   "epoca_a": "XVIII sec.",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.681978,
+     45.074238
+    ]
+   },
+   "geo": "incrocio via San Domenico / via Milano",
+   "certezza": "C",
+   "descrizione": "Il volume 'Il San Domenico di Torino' riferisce tracce di una chiesa primitiva emerse in scavi; le sepolture sotto il pavimento non sono documentate nelle fonti consultate.",
+   "fonti": [
+    {
+     "titolo": "Il San Domenico di Torino, parte II (digit PoliTo)",
+     "url": "https://digit.biblio.polito.it/1087/9/Il_San_Domenico_di_Torino_%2B_indice_PARTE_II.pdf"
+    }
+   ]
+  },
+  {
+   "nome": "Galleria difensiva sotto via Saluzzo verso il Valentino",
+   "tipo": "galleria",
+   "epoca_da": "XVII-XVIII sec.",
+   "epoca_a": "?",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.680641,
+     45.061927
+    ]
+   },
+   "geo": "stima (via Saluzzo, posizione indicativa)",
+   "certezza": "C",
+   "descrizione": "Segnalata da Luca Buggio come galleria di collegamento/rifornimento diretta al Castello del Valentino; non trovato riscontro in fonti archeologiche ufficiali.",
+   "fonti": [
+    {
+     "titolo": "Luca Buggio – Torino sotterranea",
+     "url": "http://www.lucabuggio.it/torino-sotterranea/"
+    }
+   ]
+  },
+  {
+   "nome": "Grotte alchemiche di piazza Castello",
+   "tipo": "grotta",
+   "epoca_da": "?",
+   "epoca_a": "?",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.685828,
+     45.070546
+    ]
+   },
+   "geo": "centroide piazza Castello",
+   "certezza": "D",
+   "descrizione": "Tradizione non verificata: la letteratura esoterica colloca tre 'grotte alchemiche' sotto piazza Castello/Palazzo Madama (o sotto il Museo Egizio, o la farmacia Bosco di via Garibaldi); nessuna fonte archeologica le documenta.",
+   "fonti": [
+    {
+     "titolo": "Turismo Torino – Torino tra magia ed esoterismo",
+     "url": "https://turismotorino.org/en/visit/territory/torino-metropoli/torino/torino-between-magic-and-esotericism"
+    },
+    {
+     "titolo": "National Geographic – A mystic's guide to Turin",
+     "url": "https://www.nationalgeographic.com/travel/article/a-mystics-guide-to-turin-italys-capital-of-the-occult"
+    }
+   ]
+  },
+  {
+   "nome": "Passaggio segreto Palazzo Reale – Duomo",
+   "tipo": "passaggio",
+   "epoca_da": "?",
+   "epoca_a": "?",
+   "accesso": "chiuso",
+   "profondita_m": null,
+   "geom": {
+    "type": "Point",
+    "coordinates": [
+     7.6859,
+     45.073
+    ]
+   },
+   "geo": "stima",
+   "certezza": "D",
+   "descrizione": "Tradizione non verificata di un tunnel sotterraneo; documentato è solo il collegamento in quota tra il piano nobile di Palazzo Reale e la Cappella della Sindone sopra il presbiterio del Duomo.",
+   "fonti": [
+    {
+     "titolo": "SIGEC – scheda Palazzo Reale/Cappella della Sindone",
+     "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD12195342"
+    }
+   ]
+  }
+ ],
+ "bibliografia": [
+  {
+   "titolo": "Ad inferos. I mondi del sotterraneo per la rivalutazione culturale del territorio",
+   "autore": "AA.VV. (docenti UniTo, progetto tutTO sotTO)",
+   "anno": "2020 ca.",
+   "tipo": "libro/atti",
+   "url": "https://iris.unito.it/retrieve/e27ce432-7cc9-2581-e053-d805fe0acbaa/Ad%20inferos%20pdf%20editoriale.pdf",
+   "note": "Esito del progetto tutTO sotTO (UniTo 2017-2019, Fondazione CRT); convegno 10-11 ott. 2019"
+  },
+  {
+   "titolo": "Convegno 'Ad inferos: luoghi, percorsi e narrazioni sottotraccia' – programma",
+   "autore": "Università di Torino",
+   "anno": "2019",
+   "tipo": "atti di convegno",
+   "url": "https://www.unito.it/sites/default/files/convegno_ad_inferos_10-11_ottobre_2019_programma.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Tutto sotto, sotto zero (antologia)",
+   "autore": "progetto tutTO sotTO, UniTo",
+   "anno": "2019 ca.",
+   "tipo": "antologia narrativa",
+   "url": "https://iris.unito.it/retrieve/3046e0a7-fb91-49cf-88f0-73d8f4cacca5/TUTTO%20SOTTO_SOTTO%20ZERO_Unito.pdf",
+   "note": "Narrativa ambientata nella Torino sotterranea"
+  },
+  {
+   "titolo": "Sotto mentite spoglie (antologia)",
+   "autore": "a cura di E. Chiabotto",
+   "anno": "2020 ca.",
+   "tipo": "antologia narrativa",
+   "url": "https://iris.unito.it/retrieve/4fdf10b6-ca15-43a6-8bf3-884967b88163/Estratto_SOTTOMENTITESPOGLIE.pdf",
+   "note": "Legata a tutTO sotTO"
+  },
+  {
+   "titolo": "Alla scoperta della Torino sotterranea (ricoveri antiaerei)",
+   "autore": "Politecnico di Torino",
+   "anno": "2021",
+   "tipo": "articolo",
+   "url": "https://iris.polito.it/retrieve/handle/11583/2907780/613867",
+   "note": "Circa 800 ricoveri; non raggiungibile in questa sessione"
+  },
+  {
+   "titolo": "Dall'ombra alla luce. Valorizzazione dei ricoveri di protezione antiaerea nel caso torinese",
+   "autore": "F.R. Pagliano",
+   "anno": "2017",
+   "tipo": "tesi magistrale PoliTo",
+   "url": "https://webthesis.biblio.polito.it/6644/1/tesi.pdf",
+   "note": "Censimento ricoveri pubblici; Monte dei Cappuccini, Parco Leopardi"
+  },
+  {
+   "titolo": "Torino, via Maria Vittoria 7c. Oratorio di S. Filippo Neri. Strutture di età romana e impianti ottocenteschi",
+   "autore": "S. Ratto, E. Gianasso, F. Occelli",
+   "anno": "2017",
+   "tipo": "Quaderni di Archeologia del Piemonte 1, pp. 285-288",
+   "url": "https://iris.polito.it/retrieve/handle/11583/2734016/247780/E.Gianasso_2017_Quad.Sopr.Archeo_Isolato%20S.Filippo.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Torino, via Bertola 48: nuovi uffici Reale Group. Scavo in un isolato urbano",
+   "autore": "S. Ratto, S. Navigato",
+   "anno": "2018",
+   "tipo": "Quaderni di Archeologia del Piemonte 2",
+   "url": "https://www.sabap-al.beniculturali.it/images/Digital Library/QSAP/QUADERNI/2/04_Q2_Torino, via Bertola 48 nuovi uffici Reale Group.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Notiziario Torino – Quaderni di Archeologia del Piemonte 1",
+   "autore": "SABAP-TO",
+   "anno": "2017",
+   "tipo": "notiziario scavi",
+   "url": "https://www.sabap-al.beniculturali.it/images/Digital Library/QSAP/QUADERNI/1/14_Q1_NotiziarioTorino.pdf",
+   "note": "Non raggiungibile in questa sessione"
+  },
+  {
+   "titolo": "Notiziario Torino – Quaderni 2",
+   "autore": "SABAP-TO",
+   "anno": "2018",
+   "tipo": "notiziario scavi",
+   "url": "https://www.sabap-al.beniculturali.it/images/Digital Library/QSAP/QUADERNI/2/07_Q2_NotiziarioTorino.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Notiziario prov. Torino – Quaderni 4",
+   "autore": "SABAP-TO",
+   "anno": "2020",
+   "tipo": "notiziario scavi",
+   "url": "http://www.sabap-to.beniculturali.it/Editoria/QUADERNI/4/10_Q4_Notiziario%20prov%20Torino.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Notiziario prov. Torino – Quaderni 6",
+   "autore": "SABAP-TO",
+   "anno": "2022",
+   "tipo": "notiziario scavi",
+   "url": "http://www.sabap-to.beniculturali.it/Editoria/QUADERNI/6/PAG%20169-208_Q6_Notiziario%20prov%20TO.pdf",
+   "note": "Include S. Salvatore di Torino"
+  },
+  {
+   "titolo": "Notiziario prov. Torino – Quaderni 7",
+   "autore": "SABAP-TO",
+   "anno": "2023",
+   "tipo": "notiziario scavi",
+   "url": "http://www.sabap-to.beniculturali.it/Editoria/QUADERNI/7/PAG%20105-132_Q7_Notiziario%20prov%20TO.pdf",
+   "note": "Cita indagine 2004 nelle cantine della 'Casa del Maresciallo delle Carceri' (non georiferita)"
+  },
+  {
+   "titolo": "L'indagine archeologica di piazza San Carlo a Torino",
+   "autore": "L. Pejrani Baricco",
+   "anno": "2006",
+   "tipo": "Quaderni della Soprintendenza Archeologica del Piemonte 21, pp. 119-135",
+   "url": "",
+   "note": "Citato in bibliografia, testo non reperito online"
+  },
+  {
+   "titolo": "Indagini archeologiche nel cortile di Palazzo S. Liborio",
+   "autore": "P. Greppi, A. Gabucci, M. Subbrizio, F. Barello",
+   "anno": "2011",
+   "tipo": "articolo",
+   "url": "https://halshs.archives-ouvertes.fr/halshs-01113569v1/file/03_greppi%20et%20al.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Il complesso della Consolata: strutture romaniche",
+   "autore": "P. Greppi, Delmastro",
+   "anno": "2015",
+   "tipo": "articolo",
+   "url": "https://iris.unito.it/bitstream/2318/1874446/1/Greppi%20Delmastro15.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Piazza Duomo prima del Duomo (cap. 6)",
+   "autore": "P. Greppi",
+   "anno": "",
+   "tipo": "capitolo",
+   "url": "https://iris.unito.it/retrieve/ca94e052-59ef-4e6a-8c9b-c6194be55d1c/Greppi%20Piazza%20Duomo%20prima%20del%20Duomo%20cap%206.pdf",
+   "note": "Riguarda Milano, utile come confronto"
+  },
+  {
+   "titolo": "Verifica preventiva dell'interesse archeologico – Metro 1 tratta 3 Collegno-Cascine Vica",
+   "autore": "E. Gianasso et al.",
+   "anno": "2020",
+   "tipo": "Atti e Rassegna Tecnica LXXIV 2-3, pp. 81-92",
+   "url": "https://iris.polito.it/bitstream/11583/2899314/1/E.Gianasso_2020_ART_LXXIV-2-3_metro%201.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Corpus Domini (AISU 2015)",
+   "autore": "E. Gianasso",
+   "anno": "2015",
+   "tipo": "atti AISU",
+   "url": "https://iris.polito.it/retrieve/handle/11583/2694041/179544/E.Gianasso_AISU%202015_C16_Corpus%20Domini.pdf",
+   "note": "Nessuna cripta documentata"
+  },
+  {
+   "titolo": "Storia urbanistica: Accademia e Genio militare",
+   "autore": "E. Gianasso",
+   "anno": "2018",
+   "tipo": "articolo",
+   "url": "https://iris.polito.it/retrieve/handle/11583/2704787/222220/E.Gianasso_2018_Storia%20urbanistica_Accademia%20Genio%20militare.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Archeologia urbana a Torino (canepa)",
+   "autore": "Canepa",
+   "anno": "",
+   "tipo": "articolo",
+   "url": "https://iris.polito.it/retrieve/handle/11583/2501568/57641/canepa.pdf",
+   "note": "Registro scavi Soprintendenza/Città"
+  },
+  {
+   "titolo": "Relazione archeologica – ghiacciaie settecentesche (geoportale Comune di Torino, l219)",
+   "autore": "SABAP-TO",
+   "anno": "",
+   "tipo": "relazione di scavo",
+   "url": "http://geoportale.comune.torino.it/web/sites/default/files/mediafiles/l219-rep-20_relazione.pdf",
+   "note": "Struttura interrata 'probabile ghiacciaia' (us 11) e sistema di ghiacciaie del XVIII sec.; sito non identificato"
+  },
+  {
+   "titolo": "Valutazione rischio archeologico (Studium, F. Occelli) – dd 2969/2022",
+   "autore": "Studium s.a.s.",
+   "anno": "2022",
+   "tipo": "relazione",
+   "url": "http://geoportale.comune.torino.it/web/sites/default/files/mediafiles/dd_2969_2022_-_allegato_ndeg_27.0_-_dd-2969-2022-all_27-all_27_valut_rischio_archeologico_timbrato.pdf",
+   "note": "Segnala piccolo vano interrato in via don Sales, forse ghiacciaia"
+  },
+  {
+   "titolo": "Torino sacra (parte III, V)",
+   "autore": "",
+   "anno": "",
+   "tipo": "libro digitalizzato",
+   "url": "https://digit.biblio.polito.it/3468/11/torinosacra_PARTE_V.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Il San Domenico di Torino",
+   "autore": "",
+   "anno": "",
+   "tipo": "libro digitalizzato",
+   "url": "https://digit.biblio.polito.it/1087/9/Il_San_Domenico_di_Torino_%2B_indice_PARTE_II.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Chiesa dei Santi Martiri / I Santi Martiri: una chiesa nella storia di Torino",
+   "autore": "",
+   "anno": "2000",
+   "tipo": "libro",
+   "url": "https://digit.biblio.polito.it/1070/1/Chiesa_santi_martiri-indice.pdf",
+   "note": "Nessuna cripta documentata nelle fonti"
+  },
+  {
+   "titolo": "Tesi sui cimiteri suburbani di Torino (San Pietro in Vincoli, San Lazzaro)",
+   "autore": "",
+   "anno": "",
+   "tipo": "tesi PoliTo",
+   "url": "https://webthesis.biblio.polito.it/28252/1/tesi.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "La verità storica su Pietro Micca",
+   "autore": "G. Amoretti",
+   "anno": "1975",
+   "tipo": "libro",
+   "url": "",
+   "note": ""
+  },
+  {
+   "titolo": "La scala di Pietro Micca 1958-1998",
+   "autore": "G. Amoretti, P. Petitti (a cura)",
+   "anno": "2000",
+   "tipo": "libro (Omega)",
+   "url": "",
+   "note": ""
+  },
+  {
+   "titolo": "Torino sotterranea (articoli e tour)",
+   "autore": "Luca Buggio",
+   "anno": "2021",
+   "tipo": "blog/resoconto",
+   "url": "http://www.lucabuggio.it/torino-sotterranea/",
+   "note": ""
+  },
+  {
+   "titolo": "'Freezer pubblici' barocchi",
+   "autore": "Luca Buggio",
+   "anno": "",
+   "tipo": "blog",
+   "url": "https://www.lucabuggio.it/freezer-pubblici-barocchi/",
+   "note": ""
+  },
+  {
+   "titolo": "La Cittadella di Torino: i sotterranei",
+   "autore": "Luca Buggio",
+   "anno": "",
+   "tipo": "blog",
+   "url": "http://www.lucabuggio.it/la-cittadella-di-torino-i-sotterranei/",
+   "note": ""
+  },
+  {
+   "titolo": "Gli infernotti: i passaggi segreti nei sotterranei di Torino",
+   "autore": "GuidaTorino",
+   "anno": "",
+   "tipo": "articolo divulgativo",
+   "url": "https://www.guidatorino.com/?p=11810",
+   "note": ""
+  },
+  {
+   "titolo": "La città sotterranea",
+   "autore": "CICAP",
+   "anno": "",
+   "tipo": "articolo",
+   "url": "https://www.cicap.org/articolo/la-citta-sotterranea",
+   "note": "Approccio critico; testo non letto"
+  },
+  {
+   "titolo": "Torino sotterranea: gallerie e cunicoli della città di sotto",
+   "autore": "TorinoToday",
+   "anno": "",
+   "tipo": "articolo",
+   "url": "https://www.torinotoday.it/cronaca/gallerie-torino-sotterranea.html",
+   "note": ""
+  },
+  {
+   "titolo": "Torino svela il volto più nascosto",
+   "autore": "ANSA",
+   "anno": "2013",
+   "tipo": "articolo",
+   "url": "https://www.ansa.it/web/notizie/canali/inviaggio/news/2013/11/20/Torino-svela-volto-piu-nascosto-_9652504.html",
+   "note": ""
+  },
+  {
+   "titolo": "Catasto cavità artificiali Piemonte e Valle d'Aosta – nuove prospettive",
+   "autore": "Paschetto, Barberis",
+   "anno": "2023",
+   "tipo": "articolo",
+   "url": "https://iris.unito.it/handle/2318/2064971",
+   "note": "~290-600 cavità artificiali censite"
+  },
+  {
+   "titolo": "Opera Ipogea – ghiacciaie della Valbormida (confronto)",
+   "autore": "",
+   "anno": "2002",
+   "tipo": "rivista SSI",
+   "url": "https://www.operaipogea.it/wp-content/uploads/2002/12/OpIp-03_2002-4-GhiacciaieValbormida-pr.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Tesi PoliTo – robot nelle gallerie Pietro Micca / contromine",
+   "autore": "",
+   "anno": "",
+   "tipo": "tesi",
+   "url": "https://webthesis.biblio.polito.it/29147/1/tesi.pdf",
+   "note": ""
+  },
+  {
+   "titolo": "Atlante di Torino – Cimiteri",
+   "autore": "Cultor",
+   "anno": "",
+   "tipo": "sito",
+   "url": "http://www.atlanteditorino.it/monografie/cimiteri.html",
+   "note": ""
+  }
+ ],
+ "note": "Ricerca solo tramite WebSearch: WebFetch bloccato per iris.polito.it, iris.unito.it, sabap-al/sabap-to.beniculturali.it (DNS fuori allowlist), quindi i contenuti dei PDF (Quaderni, tesi) sono noti solo dagli snippet. Non documentati nelle fonti trovate: cripte/sepolcreti di Santi Martiri, Corpus Domini, San Lorenzo; sotterranei della Cavallerizza e dell'Accademia Militare; 'Cimitero della Rotonda' (nessun riscontro; forse confusione con San Lazzaro 'della Rocca'). Infernotti: tipologia documentata in generale (tour Torino Sotterranea) ma senza indirizzi pubblicati, quindi non georiferiti. Leggende (grotte alchemiche, passaggio Palazzo Reale-Duomo, percorso San Pietro in Vincoli-via Garibaldi) solo come D. Nessun accesso non ufficiale indicato."
+}

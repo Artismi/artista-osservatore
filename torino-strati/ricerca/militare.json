@@ -1,0 +1,1223 @@
+{
+ "elementi": [
+  {
+   "nome": "Mastio della Cittadella",
+   "tipo": "bastione/mura",
+   "epoca_da": 1564,
+   "epoca_a": 1856,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.675023,
+     45.071238
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "A",
+   "descrizione": "Torrione d'ingresso della Cittadella pentagonale progettata da Francesco Paciotto (1564-1566), all'incrocio tra corso Galileo Ferraris e via Cernaia; unica parte superstite dopo la demolizione decisa nel 1856, restaurato in forme eclettiche da R. Brayda. Ospita il Museo Storico Nazionale d'Artiglieria / mostre.",
+   "fonti": [
+    {
+     "titolo": "Comune di Torino - Mastio della Cittadella",
+     "url": "https://www.comune.torino.it/vivere-comune/luoghi/mastio-della-cittadella"
+    },
+    {
+     "titolo": "Cittadella di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Cittadella_di_Torino"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Cittadella di Torino - area occupata dal pentagono bastionato (approssimata)",
+   "tipo": "bastione/mura",
+   "epoca_da": 1564,
+   "epoca_a": 1856,
+   "accesso": "distrutto",
+   "geometria": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.675023,
+       45.071238
+      ],
+      [
+       7.671956,
+       45.067136
+      ],
+      [
+       7.665124,
+       45.069802
+      ],
+      [
+       7.668154,
+       45.073554
+      ],
+      [
+       7.675023,
+       45.071238
+      ]
+     ]
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "C",
+   "descrizione": "Fortezza pentagonale con cinque bastioni: le fonti MuseoTorino citano San Maurizio, del Principe (Carlo), San Lazzaro, Madonna (Madama) e Duca; il bastione poi detto San Lazzaro compare come Beato Amedeo in un disegno del 1790 e le stampe non concordano sulla posizione di Duca e Madama. Il poligono e' solo un riquadro dell'area indicata dal testo (via Cernaia, corso Bolzano, corso Matteotti, corso Galileo Ferraris), non il tracciato bastionato.",
+   "fonti": [
+    {
+     "titolo": "Cittadella di Torino - Wikipedia",
+     "url": "https://it.wikipedia.org/wiki/Cittadella_di_Torino"
+    },
+    {
+     "titolo": "MuseoTorino (volume digitalizzato) - bastioni della Cittadella",
+     "url": "https://museotorino.it/resources/pdf/books/535/files/assets/common/downloads/page1644.pdf"
+    },
+    {
+     "titolo": "MuseoTorino (volume digitalizzato) - nomi dei bastioni, disegno 1790",
+     "url": "https://museotorino.it/resources/pdf/books/528/files/assets/common/downloads/page0763.pdf"
+    },
+    {
+     "titolo": "Atti Soc. Ingegneri e Architetti in Torino 1894 - Cittadella di Torino",
+     "url": "https://digit.biblio.polito.it/262/1/1894_001b.pdf"
+    }
+   ],
+   "geo": "incroci OSM",
+   "geo_nota": "quadrilatero sugli incroci OSM via Cernaia/c.so Galileo Ferraris, c.so Matteotti/c.so Galileo Ferraris, c.so Bolzano/c.so Matteotti, via Cernaia/c.so Bolzano; riquadro testuale, non il perimetro bastionato"
+  },
+  {
+   "nome": "Gallerie di contromina della Cittadella - Museo Civico Pietro Micca (capitale alta e capitale bassa)",
+   "tipo": "galleria",
+   "epoca_da": 1572,
+   "epoca_a": 1706,
+   "accesso": "su prenotazione",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.66889,
+     45.07295
+    ]
+   },
+   "quota_profondita": "due livelli sovrapposti (capitale alta e capitale bassa); profondita' in metri non verificata",
+   "certezza": "A",
+   "descrizione": "Rete di contromine di quasi 14 km (primo nucleo 1572 per il bastione San Lazzaro, sistema completato 1705 da Antonio Bertola); il museo di via Guicciardini 7a mostra circa 1,5 km su due livelli sovrapposti piu' un ramo della Mezzaluna del Soccorso. Visita solo con personale; nel 2024 Turismo Torino segnalava chiusura per lavori dal 1/4/2024: verificare lo stato.",
+   "fonti": [
+    {
+     "titolo": "Comune di Torino - Museo Civico Pietro Micca e dell'Assedio di Torino del 1706",
+     "url": "https://www.comune.torino.it/musei/en/elenco/pietromicca.shtml"
+    },
+    {
+     "titolo": "Turismo Torino - Museo Civico Pietro Micca",
+     "url": "https://www.turismotorino.org/en/museo-civico-pietro-micca-e-dellassedio-di-torino-del-1706"
+    },
+    {
+     "titolo": "Politecnico - robot per la mappatura delle gallerie",
+     "url": "https://www.polito.it/node/4843"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "via Guicciardini (OSM) tratto tra via Cernaia e il capolinea sud; civico 7a stimato a metà via"
+  },
+  {
+   "nome": "Scala di Pietro Micca",
+   "tipo": "galleria",
+   "epoca_da": 1706,
+   "epoca_a": 1706,
+   "accesso": "su prenotazione",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.66889,
+     45.07295
+    ]
+   },
+   "quota_profondita": "collega capitale alta e capitale bassa",
+   "certezza": "C",
+   "descrizione": "Scala che collegava le due capitali parallele delle contromine, fatta saltare da Pietro Micca nella notte tra 29 e 30 agosto 1706; ritrovata murata nel 1958 da Guido Amoretti e fulcro del percorso del museo (aperto 1961). La coordinata e' quella dell'ingresso del museo, non del punto esatto della scala.",
+   "fonti": [
+    {
+     "titolo": "Comune di Torino - Museo Civico Pietro Micca e dell'Assedio di Torino del 1706",
+     "url": "https://www.comune.torino.it/musei/en/elenco/pietromicca.shtml"
+    },
+    {
+     "titolo": "Pietro Micca - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pietro_Micca"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "coordinata dell'ingresso del museo, punto della scala non noto"
+  },
+  {
+   "nome": "Area archeologica del Rivellino degli Invalidi (parcheggio di corso Galileo Ferraris 14)",
+   "tipo": "parcheggio-archeologico",
+   "epoca_da": 1600,
+   "epoca_a": 1856,
+   "accesso": "su prenotazione",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.67349,
+     45.069187
+    ]
+   },
+   "quota_profondita": "circa 6 m sotto il piano stradale",
+   "certezza": "A",
+   "descrizione": "Opere murarie seicentesche del sistema difensivo della Cittadella (tratto di muro del Rivellino degli Invalidi e resti di un deposito polveri di mina) emerse nello scavo del parcheggio interrato; ingresso autonomo al civico 14, gestione Museo Pietro Micca. Secondo la correzione nota sono le mura della Cittadella tra i bastioni Duca e San Lazzaro, non contromine; nel parcheggio un tratto del muro destro e pannelli sono liberamente visibili.",
+   "fonti": [
+    {
+     "titolo": "Artribune - Nuova area archeologica (sotto terra) in centro a Torino",
+     "url": "https://www.artribune.com/?p=556252"
+    },
+    {
+     "titolo": "Artribune - Nuova Area archeologica della Cittadella",
+     "url": "https://www.artribune.com/?p=555879"
+    },
+    {
+     "titolo": "FAI - Gallerie di Pietro Micca, Fortezza del Pastiss, Rivellino degli Invalidi",
+     "url": "https://fondoambiente.it/luoghi/gallerie-pietro-micca-pastiss-nuovi-ritrovamenti-corso-galileo-ferraris"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "punto medio OSM di corso Galileo Ferraris tra via Cernaia e corso Matteotti; civico 14 non geocodificato"
+  },
+  {
+   "nome": "Fortezza sotterranea del Pastiss",
+   "tipo": "galleria",
+   "epoca_da": 1570,
+   "epoca_a": 1706,
+   "accesso": "chiuso",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.671238,
+     45.067662
+    ]
+   },
+   "quota_profondita": "circa 13 m (allestimento 2017)",
+   "certezza": "C",
+   "descrizione": "Casamatta/opera sotterranea cinquecentesca della Cittadella sotto via Papacino angolo corso Matteotti, aperta al pubblico solo in occasioni straordinarie (mostra di Clemence de La Tour du Pin, 2017).",
+   "fonti": [
+    {
+     "titolo": "FAI - Gallerie di Pietro Micca, Fortezza del Pastiss, Rivellino degli Invalidi",
+     "url": "https://fondoambiente.it/luoghi/gallerie-pietro-micca-pastiss-nuovi-ritrovamenti-corso-galileo-ferraris"
+    },
+    {
+     "titolo": "Artribune - Clemence de La Tour du Pin a Torino (Pastiss)",
+     "url": "https://www.artribune.com/?p=510216"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Cinta bastionata di Torino (dopo ampliamenti 1620, 1673, 1714) - viali sul sedime di mura e spalti",
+   "tipo": "bastione/mura",
+   "epoca_da": 1536,
+   "epoca_a": 1830,
+   "accesso": "distrutto",
+   "geometria": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.690758,
+      45.058471
+     ],
+     [
+      7.690284,
+      45.058772
+     ],
+     [
+      7.689328,
+      45.058853
+     ],
+     [
+      7.689311,
+      45.059076
+     ],
+     [
+      7.68905,
+      45.059248
+     ],
+     [
+      7.688334,
+      45.05937
+     ],
+     [
+      7.6879,
+      45.059514
+     ],
+     [
+      7.687693,
+      45.05967
+     ],
+     [
+      7.686318,
+      45.059998
+     ],
+     [
+      7.685709,
+      45.060145
+     ],
+     [
+      7.685057,
+      45.060518
+     ],
+     [
+      7.684339,
+      45.060866
+     ],
+     [
+      7.683811,
+      45.060978
+     ],
+     [
+      7.682561,
+      45.061253
+     ],
+     [
+      7.681632,
+      45.061777
+     ],
+     [
+      7.681212,
+      45.061789
+     ],
+     [
+      7.680834,
+      45.062089
+     ],
+     [
+      7.68033,
+      45.062228
+     ],
+     [
+      7.679988,
+      45.062324
+     ],
+     [
+      7.679527,
+      45.062557
+     ],
+     [
+      7.679258,
+      45.062597
+     ],
+     [
+      7.678579,
+      45.062944
+     ],
+     [
+      7.678216,
+      45.063044
+     ],
+     [
+      7.67772,
+      45.063149
+     ],
+     [
+      7.677192,
+      45.063335
+     ],
+     [
+      7.676718,
+      45.063512
+     ],
+     [
+      7.676392,
+      45.063622
+     ],
+     [
+      7.675856,
+      45.063648
+     ],
+     [
+      7.675877,
+      45.063999
+     ],
+     [
+      7.675094,
+      45.064105
+     ],
+     [
+      7.674775,
+      45.064411
+     ],
+     [
+      7.674147,
+      45.064428
+     ],
+     [
+      7.67381,
+      45.064588
+     ],
+     [
+      7.673227,
+      45.064592
+     ],
+     [
+      7.672449,
+      45.065044
+     ],
+     [
+      7.671789,
+      45.065248
+     ],
+     [
+      7.671545,
+      45.065335
+     ],
+     [
+      7.671266,
+      45.065653
+     ],
+     [
+      7.670727,
+      45.065753
+     ],
+     [
+      7.670172,
+      45.065879
+     ],
+     [
+      7.669832,
+      45.066003
+     ],
+     [
+      7.669299,
+      45.066147
+     ],
+     [
+      7.667888,
+      45.066682
+     ],
+     [
+      7.666599,
+      45.06715
+     ],
+     [
+      7.666258,
+      45.067284
+     ],
+     [
+      7.665894,
+      45.067422
+     ],
+     [
+      7.665332,
+      45.067608
+     ],
+     [
+      7.664958,
+      45.067581
+     ],
+     [
+      7.664716,
+      45.067985
+     ],
+     [
+      7.664107,
+      45.068061
+     ],
+     [
+      7.663542,
+      45.068253
+     ],
+     [
+      7.663186,
+      45.068393
+     ],
+     [
+      7.662884,
+      45.068492
+     ],
+     [
+      7.663035,
+      45.068627
+     ],
+     [
+      7.662961,
+      45.068892
+     ],
+     [
+      7.663887,
+      45.069746
+     ],
+     [
+      7.664145,
+      45.06995
+     ],
+     [
+      7.663924,
+      45.070166
+     ],
+     [
+      7.664142,
+      45.070377
+     ],
+     [
+      7.664424,
+      45.070964
+     ],
+     [
+      7.665116,
+      45.071724
+     ],
+     [
+      7.664916,
+      45.0719
+     ],
+     [
+      7.665917,
+      45.07247
+     ],
+     [
+      7.665773,
+      45.072714
+     ],
+     [
+      7.665976,
+      45.07298
+     ],
+     [
+      7.666451,
+      45.073291
+     ],
+     [
+      7.666318,
+      45.073463
+     ],
+     [
+      7.666808,
+      45.073705
+     ],
+     [
+      7.666736,
+      45.073976
+     ],
+     [
+      7.666623,
+      45.074277
+     ],
+     [
+      7.666839,
+      45.07445
+     ],
+     [
+      7.667147,
+      45.075018
+     ],
+     [
+      7.667704,
+      45.075605
+     ],
+     [
+      7.667915,
+      45.075796
+     ],
+     [
+      7.668468,
+      45.075908
+     ],
+     [
+      7.668001,
+      45.07632
+     ],
+     [
+      7.668639,
+      45.077054
+     ],
+     [
+      7.669555,
+      45.077622
+     ],
+     [
+      7.669893,
+      45.077762
+     ],
+     [
+      7.670691,
+      45.077765
+     ],
+     [
+      7.670974,
+      45.077943
+     ],
+     [
+      7.671385,
+      45.078093
+     ],
+     [
+      7.672168,
+      45.078256
+     ],
+     [
+      7.672434,
+      45.078327
+     ],
+     [
+      7.673682,
+      45.078397
+     ],
+     [
+      7.673857,
+      45.078744
+     ],
+     [
+      7.67448,
+      45.078751
+     ],
+     [
+      7.675587,
+      45.078943
+     ],
+     [
+      7.67576,
+      45.079107
+     ],
+     [
+      7.675772,
+      45.079263
+     ],
+     [
+      7.676611,
+      45.078987
+     ],
+     [
+      7.679223,
+      45.078112
+     ],
+     [
+      7.679474,
+      45.078029
+     ],
+     [
+      7.679765,
+      45.077925
+     ],
+     [
+      7.68054,
+      45.07767
+     ],
+     [
+      7.681832,
+      45.077245
+     ],
+     [
+      7.682157,
+      45.077137
+     ],
+     [
+      7.68248,
+      45.077078
+     ],
+     [
+      7.682773,
+      45.07703
+     ],
+     [
+      7.683229,
+      45.076878
+     ],
+     [
+      7.683586,
+      45.076761
+     ],
+     [
+      7.683907,
+      45.076655
+     ],
+     [
+      7.684502,
+      45.076457
+     ],
+     [
+      7.684802,
+      45.076361
+     ],
+     [
+      7.685428,
+      45.076154
+     ],
+     [
+      7.685909,
+      45.075995
+     ],
+     [
+      7.686137,
+      45.075877
+     ],
+     [
+      7.686317,
+      45.075769
+     ],
+     [
+      7.686547,
+      45.075687
+     ],
+     [
+      7.686784,
+      45.07561
+     ],
+     [
+      7.68711,
+      45.075503
+     ],
+     [
+      7.688009,
+      45.075203
+     ],
+     [
+      7.689,
+      45.074872
+     ],
+     [
+      7.689272,
+      45.074782
+     ],
+     [
+      7.689538,
+      45.074693
+     ],
+     [
+      7.689842,
+      45.074591
+     ],
+     [
+      7.689715,
+      45.074418
+     ],
+     [
+      7.689838,
+      45.074296
+     ],
+     [
+      7.691388,
+      45.072689
+     ],
+     [
+      7.691525,
+      45.072547
+     ],
+     [
+      7.692394,
+      45.071669
+     ],
+     [
+      7.692564,
+      45.071498
+     ],
+     [
+      7.693204,
+      45.07085
+     ],
+     [
+      7.693623,
+      45.070428
+     ],
+     [
+      7.693761,
+      45.070289
+     ],
+     [
+      7.694603,
+      45.069442
+     ],
+     [
+      7.694759,
+      45.069284
+     ],
+     [
+      7.694883,
+      45.069159
+     ],
+     [
+      7.695096,
+      45.068934
+     ],
+     [
+      7.695684,
+      45.068321
+     ],
+     [
+      7.696511,
+      45.0675
+     ],
+     [
+      7.696646,
+      45.067365
+     ],
+     [
+      7.697069,
+      45.066933
+     ],
+     [
+      7.697221,
+      45.066778
+     ],
+     [
+      7.697546,
+      45.066449
+     ],
+     [
+      7.69786,
+      45.06613
+     ],
+     [
+      7.698,
+      45.065988
+     ],
+     [
+      7.698465,
+      45.065516
+     ],
+     [
+      7.697729,
+      45.064797
+     ],
+     [
+      7.697148,
+      45.064357
+     ],
+     [
+      7.696859,
+      45.064138
+     ],
+     [
+      7.696681,
+      45.064004
+     ],
+     [
+      7.696534,
+      45.06389
+     ],
+     [
+      7.696237,
+      45.063657
+     ],
+     [
+      7.695622,
+      45.063185
+     ],
+     [
+      7.694726,
+      45.062499
+     ],
+     [
+      7.694348,
+      45.062204
+     ],
+     [
+      7.69398,
+      45.062111
+     ],
+     [
+      7.693793,
+      45.061926
+     ],
+     [
+      7.693355,
+      45.0616
+     ],
+     [
+      7.693258,
+      45.061448
+     ],
+     [
+      7.692992,
+      45.061232
+     ],
+     [
+      7.692409,
+      45.060726
+     ],
+     [
+      7.692314,
+      45.060403
+     ],
+     [
+      7.691888,
+      45.06012
+     ],
+     [
+      7.690887,
+      45.058865
+     ],
+     [
+      7.690873,
+      45.058631
+     ],
+     [
+      7.690758,
+      45.058471
+     ],
+     [
+      7.690758,
+      45.058471
+     ]
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "C",
+   "descrizione": "Il perimetro dei grandi viali coincide con l'anello delle fortificazioni: corso Vittorio Emanuele II, corso Inghilterra, corso Principe Eugenio, corso Regina Margherita, corso San Maurizio, lungo Po Cadorna e Diaz, corso Cairoli. Demolizione decretata dopo Marengo (1800), lavori dal 1801 e ancora in corso al 1814; viali alberati tracciati sugli spalti. La linea segue i viali attuali (che corrono sugli spalti), non la linea esatta dei bastioni.",
+   "fonti": [
+    {
+     "titolo": "Associazione Cavour - Come cambia Torino nell'800",
+     "url": "https://www.camillocavour.com/associazione/incotri-cavouriani/come-cambia-torino-nell800-prima-parte/"
+    },
+    {
+     "titolo": "Pozzati/Cattaneo - Dismissione fortificazioni urbane (Politecnico)",
+     "url": "https://iris.polito.it/bitstream/11583/2792672/1/05_Cattaneo_Dismissione%20fortificazioni%20urbane.pdf"
+    },
+    {
+     "titolo": "Digital 3D reconstruction of the fortified wall of Turin (Politecnico)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2636947/97421/Digital%203D%20reconstruction%20for%20the%20multiscale%20investigation%20on%20the%20Drawing%20of%20the%20fortified%20wall%20of%20Turin.pdf"
+    }
+   ],
+   "geo": "incroci OSM",
+   "geo_nota": "geometria reale OSM dei corsi concatenati tra incroci successivi: Vittorio Emanuele II, Inghilterra, Principe Eugenio, Regina Margherita, San Maurizio, lungo Po Cadorna e Diaz, Cairoli (anello chiuso); diradata a 15 m. Tra c.so Inghilterra e c.so Principe Eugenio scarto di 127 m (piazza Statuto/Porta Susa) colmato con segmento rettilineo"
+  },
+  {
+   "nome": "Bastione San Maurizio e Bastion Verde (Giardini Reali)",
+   "tipo": "bastione/mura",
+   "epoca_da": 1536,
+   "epoca_a": null,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6878,
+     45.0738
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "A",
+   "descrizione": "Tratti superstiti della cinta urbana nell'area dei Giardini Reali: bastione di San Maurizio (fronte seicentesco a terrazza) e Bastion Verde cinquecentesco all'angolo nord-est; giardini ad accesso libero, interni/casematte in restauro (progetto Musei Reali 2025). Da non confondere con l'omonimo bastione della Cittadella.",
+   "fonti": [
+    {
+     "titolo": "Musei Reali - Giardini Reali",
+     "url": "https://museireali.beniculturali.it/en/royal-gardens/"
+    },
+    {
+     "titolo": "Musei Reali - Bastion Verde tabelle riassuntive",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2025/11/BASTION_VERDE_tabelle-riassuntive-finali.pdf"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "fuori incroci; da verificare sui Giardini Reali"
+  },
+  {
+   "nome": "Bastioni in corso Regina Margherita (resti emersi 1999-2000)",
+   "tipo": "bastione/mura",
+   "epoca_da": 1536,
+   "epoca_a": 1800,
+   "accesso": "chiuso",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.681455,
+     45.077306
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "C",
+   "descrizione": "Resti dei bastioni occidentale e centrale del fronte nord, demolito dai francesi nel 1800, emersi nel 1999-2000 durante i lavori del sottopasso di corso Regina Margherita (area Porta Palazzo). Posizione approssimata.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Bastioni in corso Regina Margherita",
+     "url": "https://www.museotorino.it/view/s/be7653160b464a91ab7834255cab904e"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "tratto OSM di corso Regina tra via della Consolata e via Milano; posizione dei resti non nota"
+  },
+  {
+   "nome": "Rifugio antiaereo di piazza Risorgimento",
+   "tipo": "rifugio",
+   "epoca_da": 1943,
+   "epoca_a": 1945,
+   "accesso": "su prenotazione",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.652018,
+     45.079478
+    ]
+   },
+   "quota_profondita": "circa 12 m",
+   "certezza": "A",
+   "descrizione": "Ricovero pubblico comunale in cemento armato costruito a fine 1943 (progetto 700 m2 e 4 ingressi, realizzato circa 550 m2), riaperto nel 1995; ingresso tra via Nicola Fabrizi e via Buronzo. Aperture in giornate speciali (Monumenti Aperti nov. 2025, FAI).",
+   "fonti": [
+    {
+     "titolo": "Museo Diffuso della Resistenza - scheda Rifugio antiaereo (piazza Risorgimento)",
+     "url": "https://museodiffusotorino.it/documenti/D - LUOGO_RIFUGIO ANTIAEREO.pdf"
+    },
+    {
+     "titolo": "Monumenti Aperti Torino 2025 - programma",
+     "url": "https://monumentiaperti.com/it/wp-content/uploads/2025/04/TORINO_MA2025_8facc_esec_WEB.pdf"
+    },
+    {
+     "titolo": "Morezzi, Vagnarelli 2020 - War air-raid shelters in Turin between preservation and enhancement (Politecnico)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2907780/613867"
+    }
+   ],
+   "geo": "incroci OSM",
+   "geo_nota": "incrocio via Fabrizi/via Buronzo, scarto 44 m"
+  },
+  {
+   "nome": "Rifugio antiaereo di Palazzo Civico",
+   "tipo": "rifugio",
+   "epoca_da": 1940,
+   "epoca_a": 1945,
+   "accesso": "su prenotazione",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.681435,
+     45.072997
+    ]
+   },
+   "quota_profondita": "circa 10 m sotto il Cortile d'Onore",
+   "certezza": "A",
+   "descrizione": "Rifugio per i dipendenti comunali costruito nel 1940 sotto il cortile del Municipio (via Palazzo di Citta' 1), tra i primi della citta'; visite gratuite su prenotazione con la Presidenza del Consiglio comunale.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Rifugio antiaereo di Palazzo Civico (PDF)",
+     "url": "https://www.museotorino.it/pdfs/38/93/84/cd/389384cdcea1425792e2cd9fc1f85438.pdf"
+    },
+    {
+     "titolo": "Scheda Comune di Torino (visite sale e rifugio Palazzo Civico)",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2025/03/Scheda-Comune-di-Torino.pdf"
+    },
+    {
+     "titolo": "Guida Torino - Rifugio antiaereo di Palazzo Civico",
+     "url": "https://www.guidatorino.com/?p=11972"
+    }
+   ],
+   "geo": "incroci OSM",
+   "geo_nota": "centroide OSM di piazza Palazzo di Città"
+  },
+  {
+   "nome": "Rifugio antiaereo del Museo Diffuso della Resistenza (Palazzo dei Quartieri Militari)",
+   "tipo": "rifugio",
+   "epoca_da": 1940,
+   "epoca_a": 1945,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.674045,
+     45.076186
+    ]
+   },
+   "quota_profondita": "circa 12 m",
+   "certezza": "A",
+   "descrizione": "Rifugio ritrovato durante il restauro del settecentesco Palazzo dei Quartieri Militari (corso Valdocco 4/A), oggi parte del percorso del Museo Diffuso della Resistenza.",
+   "fonti": [
+    {
+     "titolo": "Museo Diffuso della Resistenza - scheda luogo rifugio antiaereo",
+     "url": "https://museodiffusotorino.it/documenti/luogo_rifugioantiaereo.pdf"
+    },
+    {
+     "titolo": "Ministero Cultura - Museo Diffuso della Resistenza",
+     "url": "https://cultura.gov.it/luogo/museo-diffuso-della-resistenza-della-deportazione-della-guerra-dei-diritti-e-delle-liberta"
+    }
+   ],
+   "geo": "incroci OSM"
+  },
+  {
+   "nome": "Rifugio antiaereo della stazione di Porta Nuova",
+   "tipo": "rifugio",
+   "epoca_da": 1940,
+   "epoca_a": 1945,
+   "accesso": "chiuso",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.678935,
+     45.062019
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "C",
+   "descrizione": "Ricovero citato dallo studio del Politecnico come escluso dalle strategie di conservazione e oggi inaccessibile; posizione = stazione, ubicazione interna non nota.",
+   "fonti": [
+    {
+     "titolo": "Morezzi, Vagnarelli 2020 - War air-raid shelters in Turin between preservation and enhancement (Politecnico)",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2907780/613867"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "fronte stazione tra via Nizza e via Sacchi (OSM), spostato ~80 m a sud nel fabbricato"
+  },
+  {
+   "nome": "Antica ghiacciaia di Porta Palazzo (Mercato Centrale)",
+   "tipo": "ghiacciaia",
+   "epoca_da": 1800,
+   "epoca_a": null,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.6837,
+     45.076852
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "B",
+   "descrizione": "Ghiacciaie storiche del mercato di Porta Palazzo, schedate da MuseoTorino; uno spazio restaurato nel complesso Mercato Centrale e' usato per mostre (es. 2024). Datazione precisa non verificata (epoca_da indicativa).",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - Porta Palazzo (elenco luoghi, Antica ghiacciaia)",
+     "url": "https://museotorino.it/view/s/e300df66cf284618a4639f6c04dd1ac8"
+    },
+    {
+     "titolo": "Kosmo - Thermocene al Mercato Centrale",
+     "url": "https://www.kosmomagazine.it/thermocene-esposizione-di-musica-architettura-cinema-e-arte-a-mercato-centrale-torino"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "centroide OSM di piazza della Repubblica; posizione del locale nel Mercato Centrale non nota"
+  },
+  {
+   "nome": "Infernotti di Palazzo Carignano",
+   "tipo": "infernotto",
+   "epoca_da": 1679,
+   "epoca_a": null,
+   "accesso": "chiuso",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.686337,
+     45.068669
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "C",
+   "descrizione": "Locali sotterranei dei palazzi barocchi citati come esempio torinese di infernotti, usati anche come ricoveri improvvisati nel 1940-45; fonte divulgativa, accesso solo con eventuali tour organizzati.",
+   "fonti": [
+    {
+     "titolo": "Guida Torino - Gli infernotti",
+     "url": "https://www.guidatorino.com/?p=11810"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "fronte su via Carlo Alberto tra via Principe Amedeo e via Cesare Battisti (OSM)"
+  },
+  {
+   "nome": "Chiesa inferiore del Duomo - Museo Diocesano (basiliche paleocristiane)",
+   "tipo": "cripta",
+   "epoca_da": 398,
+   "epoca_a": null,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.685367,
+     45.073258
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "A",
+   "descrizione": "Chiesa inferiore rinascimentale del Duomo (fine XV sec.), dal 2008 sede del Museo Diocesano (piazza San Giovanni 4); nei livelli inferiori resti romani e delle tre basiliche del complesso episcopale (Salvatore, San Giovanni, Santa Maria) con mosaico della Fortuna.",
+   "fonti": [
+    {
+     "titolo": "Diocesi di Torino - Il Museo Diocesano",
+     "url": "https://www.diocesi.torino.it/museodiocesano/wp-content/uploads/sites/21/2017/07/Il-Museo-Diocesano-di-Torino.pdf"
+    },
+    {
+     "titolo": "Musei Reali - Basilica del Salvatore, storia e scavi",
+     "url": "https://museireali.beniculturali.it/wp-content/uploads/2024/04/03_BASILICA-SALVATORE_Storia-monumento-e-scavi_dott.ssa-Ratto.doc"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "spostato ~70 m da incrocio OSM via XX Settembre/via della Basilica verso il Duomo"
+  },
+  {
+   "nome": "Cripta delle Grazie (antica cripta di Sant'Andrea) - Santuario della Consolata",
+   "tipo": "cripta",
+   "epoca_da": 1000,
+   "epoca_a": null,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.678822,
+     45.077086
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "A",
+   "descrizione": "Antica cripta della chiesa di Sant'Andrea sotto il santuario, visibile dal loggiato ammezzato realizzato nell'ultimo ampliamento novecentesco; tour sotterranei a pagamento proposti in alcuni periodi. Datazione romanica indicativa.",
+   "fonti": [
+    {
+     "titolo": "Turismo Torino - Santuario della Consolata",
+     "url": "https://www.turismotorino.org/en/experiences/culture/spirituality/places-worship/santuario-della-consolata"
+    },
+    {
+     "titolo": "Turismo Torino - Secret undergrounds La Consolata",
+     "url": "https://turismotorino.org/visit/plan-your-trip/tourist-packages-and-services/secret-undergrounds-la-consolata-of-turin"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "incrocio OSM via della Consolata/via Giulio, santuario adiacente"
+  },
+  {
+   "nome": "Reali Tombe di Casa Savoia - cripta della Basilica di Superga",
+   "tipo": "cripta",
+   "epoca_da": 1774,
+   "epoca_a": null,
+   "accesso": "visitabile",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.7672,
+     45.0801
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "A",
+   "descrizione": "Cripta a croce latina allungata sotto la basilica, lavori affidati nel 1774 a Francesco Martinez e completati nel 1778 per volonta' di Vittorio Amedeo III; 62 sepolture sabaude. Visita guidata a pagamento.",
+   "fonti": [
+    {
+     "titolo": "Basilica di Superga - Royal Tombs",
+     "url": "https://www.basilicadisuperga.com/en/?p=557"
+    },
+    {
+     "titolo": "Turismo Torino - Basilica di Superga, Reali Tombe",
+     "url": "https://turismotorino.org/en/visita/cosa-fare-e-vedere/residenze-reali-sabaude-piemonte/basilica-di-superga-appartamento-e-reali-tombe"
+    }
+   ],
+   "geo": "stima",
+   "geo_nota": "fuori copertura OSM fornita (lat/lon), coordinata della basilica stimata"
+  },
+  {
+   "nome": "Scavo del parcheggio di piazza Vittorio Veneto (Vittorio Park)",
+   "tipo": "parcheggio-archeologico",
+   "epoca_da": -20,
+   "epoca_a": 1706,
+   "accesso": "chiuso",
+   "geometria": {
+    "type": "Point",
+    "coordinates": [
+     7.69522,
+     45.064945
+    ]
+   },
+   "quota_profondita": null,
+   "certezza": "A",
+   "descrizione": "Nello scavo 2004-2005 per il parcheggio interrato emersero un grande magazzino pubblico romano, il canale/fossatum e i resti di 22 individui del primo Settecento, quasi certamente caduti dell'assedio del 1706 (Mercinelli e Smith 2019); non bastioni. Resti documentati, non visitabili.",
+   "fonti": [
+    {
+     "titolo": "MuseoTorino - scheda scavo piazza Vittorio",
+     "url": "https://museotorino.it/view/s/1c37e025da344a8397e320f155ea7b9c"
+    },
+    {
+     "titolo": "Mercinelli, Smith 2019 - Fallen comrades? (Human Remains and Violence)",
+     "url": "https://staffprofiles.bournemouth.ac.uk/display/journal-article/320935"
+    }
+   ],
+   "geo": "incroci OSM",
+   "geo_nota": "centroide OSM di piazza Vittorio Veneto; settore di scavo esatto non noto"
+  }
+ ],
+ "note": "Ricerca svolta solo tramite WebSearch: il fetch diretto e' bloccato per museodiffusotorino.it, webthesis.biblio.polito.it e monumentiaperti.com, quindi i dati provengono dagli estratti dei risultati. Coordinate ricalcolate sulla rete stradale Overture/OSM 2026-12 (campo 'geo': 'incroci OSM' = incrocio o centroide reale; 'stima' = interpolazione o spostamento motivato in 'geo_nota'). Non verificati e quindi esclusi: rifugi pubblici di via Garibaldi, piazza Solferino, piazza Carlo Felice; rifugio della chiesa di San Carlo (citato in modo troncato dallo studio Morezzi-Vagnarelli); cripte di Santi Martiri, San Domenico, Corpus Domini; posizione dei singoli bastioni della Cittadella; tracciato di capitale alta, capitale bassa e galleria magistrale; ricostruzione Magni 1911. Rifugio FAI 'Rifugio storico da raccontare' (area industriale Dubosh / Pinin Farina) senza indirizzo, escluso. Capienza ricoveri pubblici al 15/12/1944: 46.402 posti; oltre 40 rifugi pubblici comunali (fonti Museo Diffuso, Monumenti Aperti). Elenco completo dei ricoveri: tesi Pagliano 2017 (censimento p.112, tabelle p.170) e Archivio Storico della Citta' di Torino."
+}
