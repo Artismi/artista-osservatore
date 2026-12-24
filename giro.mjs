@@ -83,6 +83,8 @@ try {
   pg.setDefaultTimeout(0)
   await pg.goto(BASE, { waitUntil: 'load' })
   await pg.waitForFunction(() => window.__artista, null, { timeout: 60000 })
+  // per le prove: un modo di reel chiesto da fuori (es. REEL_MODO=viva per la tavola viva); nel live non si usa
+  if (process.env.REEL_MODO) await pg.evaluate(m => { window.__reelModo = m }, process.env.REEL_MODO)
 
   // la memoria
   // l'archivio sta compresso (archivio.json.gz): in chiaro ha passato i 100 MB, il limite di GitHub per un file
