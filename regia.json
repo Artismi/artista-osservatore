@@ -1,0 +1,327 @@
+{
+ "regia": {
+  "maglia": 40,
+  "scala": 3.6,
+  "respiro": 1.013,
+  "passo": 13,
+  "storto": 0.953,
+  "strade": 0.963,
+  "gesti": 1.062,
+  "pittura": 1.236,
+  "alberi": 591.342
+ },
+ "voto": 0.6123,
+ "parti": {
+  "intenzione": 0.5,
+  "criteri": 0.581,
+  "novita": 0.277,
+  "wundt": 0.986,
+  "progresso": 0.789,
+  "struttura": 0.5,
+  "rumore": 0.175,
+  "leggibilita": 1,
+  "materia": 0.706
+ },
+ "storia": [
+  {
+   "quando": "2027-01-01T08:01:22.200Z",
+   "voto": 0.5854,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T08:40:25.869Z",
+   "voto": 0.5752,
+   "cambiato": "maglia e respiro"
+  },
+  {
+   "quando": "2027-01-01T09:05:29.692Z",
+   "voto": 0.5778,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T09:31:06.238Z",
+   "voto": 0.5993,
+   "cambiato": "gesti e maglia"
+  },
+  {
+   "quando": "2027-01-01T09:57:27.492Z",
+   "voto": 0.5912,
+   "cambiato": "passo e maglia"
+  },
+  {
+   "quando": "2027-01-01T10:23:19.023Z",
+   "voto": 0.591,
+   "cambiato": "maglia e pittura"
+  },
+  {
+   "quando": "2027-01-01T10:43:38.968Z",
+   "voto": 0.5951,
+   "cambiato": "maglia e strade"
+  },
+  {
+   "quando": "2027-01-01T11:14:47.195Z",
+   "voto": 0.6203,
+   "cambiato": "scala e alberi"
+  },
+  {
+   "quando": "2027-01-01T11:46:55.252Z",
+   "voto": 0.6147,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T12:18:06.761Z",
+   "voto": 0.6246,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T12:41:26.330Z",
+   "voto": 0.6183,
+   "cambiato": "passo e respiro"
+  },
+  {
+   "quando": "2027-01-01T13:12:47.381Z",
+   "voto": 0.6239,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T13:37:34.652Z",
+   "voto": 0.6176,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T14:15:14.054Z",
+   "voto": 0.6027,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2027-01-01T14:38:10.508Z",
+   "voto": 0.6163,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T15:16:30.617Z",
+   "voto": 0.6138,
+   "cambiato": "alberi e maglia"
+  },
+  {
+   "quando": "2027-01-01T15:34:58.373Z",
+   "voto": 0.5749,
+   "cambiato": "storto e respiro"
+  },
+  {
+   "quando": "2027-01-01T16:04:06.375Z",
+   "voto": 0.6075,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T16:34:42.325Z",
+   "voto": 0.6137,
+   "cambiato": "scala e pittura"
+  },
+  {
+   "quando": "2027-01-01T17:15:51.021Z",
+   "voto": 0.6142,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T17:40:53.850Z",
+   "voto": 0.6053,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T18:16:59.836Z",
+   "voto": 0.6057,
+   "cambiato": "pittura e scala"
+  },
+  {
+   "quando": "2027-01-01T18:42:57.598Z",
+   "voto": 0.5998,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T19:06:35.760Z",
+   "voto": 0.606,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T19:29:04.070Z",
+   "voto": 0.6053,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T20:02:21.404Z",
+   "voto": 0.6127,
+   "cambiato": "pittura e respiro"
+  },
+  {
+   "quando": "2027-01-01T20:35:20.845Z",
+   "voto": 0.5828,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T21:09:27.911Z",
+   "voto": 0.5962,
+   "cambiato": "passo e respiro"
+  },
+  {
+   "quando": "2027-01-01T21:32:58.408Z",
+   "voto": 0.6014,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T22:11:08.850Z",
+   "voto": 0.5915,
+   "cambiato": "maglia e passo"
+  },
+  {
+   "quando": "2027-01-01T22:33:49.996Z",
+   "voto": 0.5862,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-01T23:07:14.941Z",
+   "voto": 0.5906,
+   "cambiato": "respiro e gesti"
+  },
+  {
+   "quando": "2027-01-01T23:33:33.035Z",
+   "voto": 0.5867,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T00:09:24.097Z",
+   "voto": 0.6068,
+   "cambiato": "scala e gesti"
+  },
+  {
+   "quando": "2027-01-02T00:35:11.348Z",
+   "voto": 0.6062,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T01:01:17.145Z",
+   "voto": 0.6022,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T01:25:44.466Z",
+   "voto": 0.5955,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T01:58:27.343Z",
+   "voto": 0.5993,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T02:20:30.745Z",
+   "voto": 0.6026,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T02:47:50.548Z",
+   "voto": 0.5925,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T03:16:13.444Z",
+   "voto": 0.5978,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T03:41:46.149Z",
+   "voto": 0.5915,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T04:08:17.151Z",
+   "voto": 0.599,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T04:32:29.255Z",
+   "voto": 0.581,
+   "cambiato": "maglia e scala"
+  },
+  {
+   "quando": "2027-01-02T04:57:21.313Z",
+   "voto": 0.5967,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T05:26:19.089Z",
+   "voto": 0.5992,
+   "cambiato": "respiro e scala"
+  },
+  {
+   "quando": "2027-01-02T06:00:34.708Z",
+   "voto": 0.604,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T06:23:22.530Z",
+   "voto": 0.5919,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T06:59:49.153Z",
+   "voto": 0.6094,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T07:24:58.058Z",
+   "voto": 0.6005,
+   "cambiato": "passo e maglia"
+  },
+  {
+   "quando": "2027-01-02T07:56:33.612Z",
+   "voto": 0.605,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T08:23:11.359Z",
+   "voto": 0.6081,
+   "cambiato": "maglia e gesti"
+  },
+  {
+   "quando": "2027-01-02T08:55:33.034Z",
+   "voto": 0.5966,
+   "cambiato": "scala e strade"
+  },
+  {
+   "quando": "2027-01-02T09:19:23.161Z",
+   "voto": 0.6042,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T09:47:58.702Z",
+   "voto": 0.6084,
+   "cambiato": "maglia e passo"
+  },
+  {
+   "quando": "2027-01-02T10:14:52.939Z",
+   "voto": 0.5979,
+   "cambiato": "scala e respiro"
+  },
+  {
+   "quando": "2027-01-02T10:55:30.616Z",
+   "voto": 0.5953,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T11:18:45.367Z",
+   "voto": 0.6002,
+   "cambiato": "com'era"
+  },
+  {
+   "quando": "2027-01-02T11:50:58.341Z",
+   "voto": 0.5944,
+   "cambiato": "strade e passo"
+  },
+  {
+   "quando": "2027-01-02T12:15:10.931Z",
+   "voto": 0.6123,
+   "cambiato": "respiro e maglia"
+  }
+ ]
+}
